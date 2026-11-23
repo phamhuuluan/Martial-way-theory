@@ -42,7 +42,6 @@ export function PracticeSession({
     index,
     setIndex,
     submitError,
-    isSubmitting,
     submitDraft,
     updateAnswer,
   } = useExamSession({
@@ -69,10 +68,8 @@ export function PracticeSession({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready]);
 
-  if (!ready || !draft || isSubmitting) {
-    return (
-      <ExamLoadingOverlay message={isSubmitting ? 'Đang gửi kết quả…' : 'Đang mở đề…'} />
-    );
+  if (!ready || !draft) {
+    return <ExamLoadingOverlay message="Đang mở đề…" />;
   }
 
   const current = draft.questions[index];
@@ -180,9 +177,7 @@ export function PracticeSession({
 
         <Modal
           open={confirmingFinish}
-          onClose={() => {
-            if (!isSubmitting) setConfirmingFinish(false);
-          }}
+          onClose={() => setConfirmingFinish(false)}
           title="Kết thúc ôn luyện"
         >
           <p className="mb-4 text-sm text-text-secondary">
@@ -190,21 +185,11 @@ export function PracticeSession({
           </p>
           {submitError && <p className="mb-4 text-sm text-error">{submitError}</p>}
           <div className="flex gap-3">
-            <Button
-              variant="secondary"
-              className="flex-1"
-              disabled={isSubmitting}
-              onClick={() => setConfirmingFinish(false)}
-            >
+            <Button variant="secondary" className="flex-1" onClick={() => setConfirmingFinish(false)}>
               Làm tiếp
             </Button>
-            <Button
-              variant="primary"
-              className="flex-1"
-              disabled={isSubmitting}
-              onClick={() => submitDraft(draft, false)}
-            >
-              {isSubmitting ? 'Đang kết thúc...' : 'Kết thúc'}
+            <Button variant="primary" className="flex-1" onClick={() => submitDraft(draft, false)}>
+              Kết thúc
             </Button>
           </div>
         </Modal>

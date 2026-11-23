@@ -3,6 +3,7 @@ import {
   ADMIN_EXAM_CANDIDATE,
   examResultsCallbackUrl,
   parseExamResults,
+  pollExamResult,
   toExamResultRecord,
 } from '@/lib/exam-results';
 import type { ExamAttempt } from '@/types/exam';
@@ -170,5 +171,48 @@ describe('exam results', () => {
     expect(() => parseExamResults({ results: [{ id: 'x' }] })).toThrow(
       'Dữ liệu kết quả không hợp lệ.'
     );
+  });
+
+  it('accepts a lookup that succeeds inside the wait, including after errors', async () => {
+    let now = 0;
+    let calls = 0;
+    const found = await pollExamResult(
+      async () => {
+        calls += 1;
+        if (calls === 1) throw new Error('offline');
+        return calls >= 3;
+      },
+      {
+        budgetMs: 10_000,
+        gapMs: 1_000,
+        now: () => now,
+        sleep: async (ms) => {
+          now += ms;
+        },
+      }
+    );
+    expect(found).toBe(true);
+    expect(calls).toBe(3);
+    expect(now).toBe(2_000);
+  });
+
+  it('stops when the lookup never succeeds before the budget', async () => {
+    let now = 0;
+    let calls = 0;
+    const found = await pollExamResult(
+      async () => {
+        calls += 1;
+        now += 12_000;
+        return false;
+      },
+      {
+        budgetMs: 30_000,
+        gapMs: 1_000,
+        now: () => now,
+        sleep: async () => {},
+      }
+    );
+    expect(found).toBe(false);
+    expect(calls).toBe(3);
   });
 });

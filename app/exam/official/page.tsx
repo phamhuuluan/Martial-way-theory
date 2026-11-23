@@ -16,6 +16,7 @@ export default function ExamOfficialPage() {
         hrefBase="/exam/official"
         showDuration
         clearExitRedirect
+        actionLabel="Vào thi"
       />
     </ExamSection>
   );

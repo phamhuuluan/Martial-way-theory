@@ -50,7 +50,7 @@ export function ExamSection({
           <h2 className="profile-card__title">Lý thuyết võ đạo</h2>
           {!practice && (
             <p className="mb-6 text-sm text-text-secondary">
-              Cảnh báo nếu rời khỏi màn hình phần thi sẽ kết thúc.
+              Rời màn hình hoặc tải lại trang sẽ kết thúc bài thi.
             </p>
           )}
           {children}

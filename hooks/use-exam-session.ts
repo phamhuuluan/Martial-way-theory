@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { isCandidateProfileComplete } from '@/lib/candidate-profile';
 import { getExamAttempt, saveExamAttempt } from '@/lib/exam-attempts';
-import { ADMIN_EXAM_CANDIDATE, postExamResult, toExamResultRecord } from '@/lib/exam-results';
+import { deliverExamResult, queueExamResult } from '@/lib/exam-result-delivery';
+import { ADMIN_EXAM_CANDIDATE } from '@/lib/exam-results';
 import { clearExamDraft, createExamDraft, readExamDraft, writeExamDraft } from '@/lib/exam-draft';
 import { buildExamAttempt, createExamId, selectExamQuestions, selectPracticeQuestions } from '@/lib/exam-paper';
 import { claimExamFinish, exitOfficialExam, officialAttemptPath, peekOfficialExamExitRedirect, releaseExamFinish } from '@/lib/official-exam';
@@ -44,7 +45,6 @@ export function useExamSession({ mode, rankId, beltId, questions, questionCount,
   const [ready, setReady] = useState(false);
   const [index, setIndex] = useState(0);
   const [submitError, setSubmitError] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
   
   const openedRef = useRef(false);
   const submittingRef = useRef(false);
@@ -62,16 +62,15 @@ export function useExamSession({ mode, rankId, beltId, questions, questionCount,
       submittingRef.current = true;
       submitFailedRef.current = false;
       setSubmitError('');
-      setIsSubmitting(true);
 
-      const finish = async () => {
+      try {
         const submittedAt = new Date().toISOString();
         const candidate = isAdmin
           ? ADMIN_EXAM_CANDIDATE
           : profileComplete
             ? resolveCandidate(profile, !isOfficial)
             : source.candidate;
-            
+
         const existingAttempt = getExamAttempt(source.id);
         const attempt = existingAttempt
           ? { ...existingAttempt, candidate, outcome: 'submitted' as const }
@@ -91,35 +90,29 @@ export function useExamSession({ mode, rankId, beltId, questions, questionCount,
               examSessionName: source.examSessionName,
               outcome: 'submitted',
             });
-            
+
         saveExamAttempt(attempt);
-
-        try {
-          await postExamResult(toExamResultRecord(attempt));
-        } catch (error) {
-          if (isOfficial) releaseExamFinish(source.id);
-          submittingRef.current = false;
-          submitFailedRef.current = true;
-          setSubmitError(error instanceof Error ? error.message : 'Không lưu được kết quả. Hãy thử lại.');
-          setIsSubmitting(false);
-          return;
-        }
-
+        queueExamResult(attempt);
         clearExamDraft();
-        const redirectPath = isOfficial 
+        router.push(
+          isOfficial
             ? officialAttemptPath(attempt.id)
-            : `/exam/practice/attempt?id=${encodeURIComponent(attempt.id)}`;
-        router.push(redirectPath);
-      };
-
-      void finish();
+            : `/exam/practice/attempt?id=${encodeURIComponent(attempt.id)}`
+        );
+        void deliverExamResult(attempt.id);
+      } catch (error) {
+        if (isOfficial) releaseExamFinish(source.id);
+        submittingRef.current = false;
+        submitFailedRef.current = true;
+        setSubmitError(error instanceof Error ? error.message : 'Không lưu được kết quả. Hãy thử lại.');
+      }
     },
     [isAdmin, profile, profileComplete, router, isOfficial]
   );
 
   const startExam = useCallback(() => {
     if (!canAttempt) {
-      router.replace('/profile?notice=practice');
+      router.replace(isOfficial ? '/profile?notice=exam' : '/profile?notice=practice');
       return;
     }
     const paper = isOfficial 
@@ -153,7 +146,7 @@ export function useExamSession({ mode, rankId, beltId, questions, questionCount,
   useEffect(() => {
     if (!hydrated || !adminHydrated || openedRef.current) return;
     if (!canAttempt) {
-      router.replace('/profile?notice=practice');
+      router.replace(isOfficial ? '/profile?notice=exam' : '/profile?notice=practice');
       return;
     }
 
@@ -214,7 +207,6 @@ export function useExamSession({ mode, rankId, beltId, questions, questionCount,
     index,
     setIndex,
     submitError,
-    isSubmitting,
     submitDraft,
     updateAnswer,
     submitFailedRef,

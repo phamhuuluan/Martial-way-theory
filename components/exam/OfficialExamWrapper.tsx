@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { OfficialExamGate } from './OfficialExamGate';
 import { OfficialExamSession } from './OfficialExamSession';
 import type { ExamSession } from '@/lib/exam-results';
+import { examDrawCount } from '@/lib/exam-config';
 import { readExamDraft } from '@/lib/exam-draft';
 import type { BeltId } from '@/types';
 import type { ExamBankQuestion } from '@/types/exam';
@@ -40,7 +41,14 @@ export function OfficialExamWrapper({
   }, [rankId]);
 
   if (!session) {
-    return <OfficialExamGate rankName={fullName} onSelectSession={setSession} />;
+    return (
+      <OfficialExamGate
+        rankName={fullName}
+        questionCount={examDrawCount(questionCount, questions.length)}
+        durationMinutes={durationMinutes}
+        onSelectSession={setSession}
+      />
+    );
   }
 
   return (

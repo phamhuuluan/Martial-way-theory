@@ -10,17 +10,22 @@ export function PracticeProfileNotice() {
   const profile = useProgressStore((s) => s.progress.profile);
   const isAdmin = useAdminStore((s) => s.isAdmin);
 
+  const notice = searchParams.get('notice');
+  const fromExam = notice === 'exam';
+
   if (
     isAdmin ||
-    searchParams.get('notice') !== 'practice' ||
+    (notice !== 'practice' && !fromExam) ||
     isCandidateProfileComplete(profile)
   ) {
     return null;
   }
 
   return (
-    <p className="rounded-[var(--radius-md)] border border-unlock/30 bg-unlock/5 px-4 py-3 text-sm text-text-secondary">
-      Bổ sung họ và tên, ngày sinh, CLB, võ đường và HLV hướng dẫn trước khi bắt đầu.
+    <p className="rounded-[var(--radius-md)] border border-unlock/30 bg-unlock/5 px-4 py-3 text-sm leading-relaxed text-text-secondary">
+      {fromExam
+        ? 'Bạn chưa được vào bài thi vì hồ sơ còn thiếu. Hãy bổ sung họ và tên, ngày sinh, CLB, võ đường và HLV hướng dẫn, rồi quay lại mục Thi.'
+        : 'Bổ sung họ và tên, ngày sinh, CLB, võ đường và HLV hướng dẫn trước khi bắt đầu.'}
     </p>
   );
 }

@@ -44,8 +44,8 @@
       "question": "Phật Quang Quyền (PQQ) thành lập vào thời gian nào?",
       "options": [
         "Năm 1992, trong những ngày đầu hình thành chùa Phật Quang.",
-        "Năm 1992, trong thời gian đầu hoàn thiện chùa Phật Quang.",
-        "Năm 1992, trong những ngày đầu xây dựng môn phái Phật Quang Quyền.",
+        "Năm 1991, trong thời gian đầu hoàn thiện chùa Phật Quang.",
+        "Năm 1993, trong những ngày đầu xây dựng môn phái Phật Quang Quyền.",
         "Năm 1992, sau những ngày đầu hình thành chùa Phật Quang."
       ],
       "correctIndex": 0,
@@ -79,10 +79,10 @@
         "Mong muốn phục dựng truyền thống võ học trong Thiền môn.",
         "Giúp Tăng Ni và thanh thiếu niên rèn luyện sức khỏe, đạo đức và bản lĩnh.",
         "Xây dựng thế hệ văn võ song toàn, phụng sự Đạo pháp và dân tộc.",
-        "Xây dựng thế hệ văn võ song toàn, phụng sự Đạo pháp và đất nước.",
-        "Mong muốn phục dựng truyền thống võ học trong Phật giáo.",
-        "Giúp Tăng Ni và thanh thiếu niên rèn luyện sức khỏe, đạo đức và ý chí.",
-        "Võ sư sáng tổ có cơ duyên tham học nhiều bậc tiền bối về võ thuật, từ đó truyền dạy những tinh hoa trong võ học."
+        "Phát triển một hệ thống võ thuật hiện đại, chú trọng thi đấu và nâng cao thành tích thể thao.",
+        "Mong muốn đưa võ thuật trở thành hoạt động giải trí và giao lưu văn hóa trong cộng đồng.",
+        "Xây dựng hệ thống đào tạo võ thuật chuyên sâu, tập trung vào kỹ thuật đối kháng và thi đấu thành tích cao.",
+        "Thành lập một tổ chức võ thuật nhằm quy tụ các võ sĩ tài năng, tổ chức giao lưu và tranh tài giữa các môn phái."
       ],
       "correctIndices": [
         0,
@@ -150,8 +150,8 @@
       "options": [
         "Thể hiện tinh thần hòa bình, đoàn kết và nhắc nhở người võ sinh tu dưỡng nội tâm, không để Tham, Sân, Si chi phối tạo điều xấu ác.",
         "Thể hiện tinh thần hòa bình, đoàn kết và nhắc nhở người võ sinh tu dưỡng nội tâm.",
-        "Thể hiện tinh thần hòa bình và nhắc nhở người võ sinh tu dưỡng nội tâm, không để Tham, Sân, Si chi phối tạo điều xấu ác.",
-        "Thể hiện tinh thần đoàn kết và nhắc nhở người võ sinh tu dưỡng nội tâm, không để Tham, Sân, Si chi phối tạo điều xấu ác."
+        "Biểu trưng cho sự tôn trọng đối thủ, tinh thần thượng võ và ý thức tuân thủ kỷ luật trong luyện tập.",
+        "Thể hiện sự quyết tâm, ý chí kiên cường và tinh thần vượt qua khó khăn trong quá trình học tập võ thuật."
       ],
       "correctIndex": 0,
       "explanation": "Môn phái dùng lối chào, giống như lối chào trong Phật giáo, hai tay chắp vào nhau. Thể hiện tinh thần hòa bình, đoàn kết và nhắc nhở người võ sinh tu dưỡng nội tâm, không để Tham, Sân, Si chi phối tạo điều xấu ác.",
@@ -169,9 +169,9 @@
         "Đi tập đều đặn đúng giờ, nghỉ tập phải xin phép với võ sư hoặc huấn luyện viên phụ trách.",
         "Trong giờ tập phải chăm chỉ luyện tập, không làm việc riêng, đoàn kết, giúp đỡ đồng môn.",
         "Gặp người trên hoặc huynh đệ đồng môn, phải chào theo lối chào của môn phái. Khi đến võ đường và trước khi ra về phải chào tôn ảnh của Thái Tổ Sư, hoặc biểu tượng môn phái.",
-        "Đi tập đều đặn đúng giờ, nghỉ tập phải báo với võ sư hoặc huấn luyện viên phụ trách.",
-        "Trong giờ tập phải chăm chỉ luyện tập, không làm việc riêng, đoàn kết, nhắc nhở đồng môn.",
-        "Gặp người trên hoặc huynh đệ đồng môn, phải chào theo lối chào của môn phái. Khi đến võ đường hoặc trước khi ra về phải chào tôn ảnh của Thái Tổ Sư, hoặc biểu tượng môn phái."
+        "Mỗi võ sinh cần ghi nhớ các bài quyền, bài binh khí và thường xuyên ôn luyện để nâng cao trình độ chuyên môn.",
+        "Trong quá trình tập luyện, mỗi võ sinh nên tập trung hoàn thành phần luyện tập cá nhân, không nhất thiết phải tham gia các hoạt động chung của tập thể.",
+        "Người học võ cần chủ động sắp xếp thời gian cá nhân, có thể đến muộn hoặc nghỉ tập mà không cần thông báo trước."
       ],
       "correctIndices": [
         0,
@@ -194,10 +194,10 @@
         "Rèn luyện khoẻ mạnh, trí tuệ minh mẫn.",
         "Bồi dưỡng đạo đức để học tập, lao động, cống hiến.",
         "Đấu tranh cho lẽ phải và phục vụ tổ quốc.",
-        "Tập võ là để tự vệ, và bảo vệ sức khỏe.",
-        "Rèn luyện khoẻ mạnh, tinh thần minh mẫn.",
-        "Bồi dưỡng đạo đức để rèn luyện, lao động, cống hiến.",
-        "Đấu tranh cho quyền lợi và phục vụ tổ quốc."
+        "Tập võ nhằm nâng cao kỹ năng thi đấu, chinh phục các giải thưởng và danh hiệu cá nhân.",
+        "Học võ để phát triển năng khiếu biểu diễn, tạo dấu ấn trong các chương trình nghệ thuật.",
+        "Tập võ nhằm thỏa mãn niềm đam mê cá nhân.",
+        "Học võ để có cơ hội tham gia các hoạt động giao lưu, trao đổi kinh nghiệm với những người cùng sở thích."
       ],
       "correctIndices": [
         0,
@@ -222,11 +222,11 @@
         "Chỉ dùng võ để tự vệ, bảo vệ người thân.",
         "Đấu tranh cho lẽ phải.",
         "Bảo vệ đạo pháp, và Tổ quốc.",
-        "Không chủ động thượng đài.",
-        "Không gây hấn, hạn chế thử võ với người hoặc môn phái khác.",
-        "Chỉ dùng võ để tự vệ, giúp đỡ người thân.",
-        "Tôn trọng lẽ phải.",
-        "Bảo vệ chánh pháp, và Tổ quốc."
+        "Dùng võ thuật để giải quyết mâu thuẫn.",
+        "Sử dụng võ thuật để khẳng định sức mạnh.",
+        "Đề cao thành tích và danh tiếng cá nhân.",
+        "Chủ động tham gia các cuộc tranh tài võ thuật để khẳng định năng lực cá nhân.",
+        "Thường xuyên giao đấu để nâng cao trình độ."
       ],
       "correctIndices": [
         0,
@@ -251,8 +251,8 @@
         "Quyền sống bị đe dọa.",
         "Bênh vực lẽ phải.",
         "Danh dự của người thân bị xúc phạm.",
-        "Quyền lợi bị đe dọa.",
-        "Lên tiếng cho lẽ phải."
+        "Muốn chứng minh khả năng võ thuật.",
+        "Không kiềm chế được bản thân."
       ],
       "correctIndices": [
         0,
@@ -272,9 +272,9 @@
       "question": "Vì sao Võ sinh Phật Quang Quyền không được phép thượng đài?",
       "options": [
         "Vì thượng đài dễ tạo tâm hiếu thắng, hiếu chiến. Phật Quang Quyền hướng đến rèn luyện đạo đức, xây dựng con người và phụng sự xã hội hơn là thi đấu thể thao.",
-        "Vì thượng đài dễ tạo tâm hiếu thắng. Phật Quang Quyền hướng đến rèn luyện đạo đức, xây dựng con người và phụng sự xã hội hơn là thi đấu thể thao.",
-        "Vì thượng đài dễ tạo tâm hiếu chiến. Phật Quang Quyền hướng đến rèn luyện đạo đức, xây dựng con người và phụng sự xã hội hơn là thi đấu thể thao.",
-        "Vì thượng đài dễ tạo tâm hiếu thắng, hiếu chiến. Phật Quang Quyền hướng đến rèn luyện đạo đức và xây dựng con người hơn là thi đấu thể thao."
+        "Vì thi đấu dễ phát sinh mâu thuẫn, ảnh hưởng đến tình đoàn kết giữa các võ đường và môn phái.",
+        "Vì việc tranh tài trên võ đài không phải là mục tiêu chính trong chương trình huấn luyện của môn phái.",
+        "Vì võ thuật được xem là phương tiện tu dưỡng bản thân, không phải để tranh tài."
       ],
       "correctIndex": 0,
       "explanation": "Vì sao không được thượng đài? Thượng đài dễ tạo tâm hiếu thắng, hiếu chiến. Phật Quang Quyền hướng đến rèn luyện đạo đức, xây dựng con người và phụng sự xã hội hơn là thi đấu thể thao.",
@@ -291,8 +291,8 @@
       "options": [
         "Võ sinh là những người mới tập võ, chưa làm lễ nhập môn.",
         "Môn sinh là những người đã qua một thời gian rèn luyện võ thuật, đạt Hoàng Đai Nhất Cấp; riêng Tu sĩ trong môn phái PQQ thì từ Hồng đai trở đi; được môn phái công nhận về đạo đức và đã làm lễ nhập môn.",
-        "Võ sinh là những người mới tập võ, đang chuẩn bị làm lễ nhập môn.",
-        "Môn sinh là những người đã qua một thời gian rèn luyện võ thuật, đạt Hoàng Đai Nhất Cấp; riêng Tu sĩ trong môn phái PQQ thì từ Hồng đai trở đi; được công nhận về võ thuật và đã làm lễ nhập môn."
+        "Võ sinh là những người đã hoàn thành chương trình huấn luyện cơ bản và được cấp chứng nhận tập luyện.",
+        "Môn sinh là những người đã hoàn thành chương trình huấn luyện cơ bản và được cấp chứng nhận tập luyện."
       ],
       "correctIndices": [
         0,
@@ -312,8 +312,8 @@
       "options": [
         "Đoàn kết, yêu thương, tin cậy, kính trọng nhường nhịn và giúp đỡ lẫn nhau, xem như người thân trong gia đình.",
         "Cùng rèn luyện để trở thành người tốt và hoàn thiện hơn.",
-        "Đoàn kết, yêu thương, tin cậy, kính trọng lẫn nhau, xem như những người bạn trong võ đường.",
-        "Cùng rèn luyện để trở thành người giỏi và tiến bộ hơn."
+        "Tôn trọng nhau trên tinh thần bình đẳng, duy trì mối quan hệ giao lưu trong học tập và sinh hoạt.",
+        "Cùng nhau thi đua, cạnh tranh để khẳng định năng lực và vị thế cá nhân."
       ],
       "correctIndices": [
         0,
@@ -348,9 +348,9 @@
       "question": "Nội dung nào nêu đầy đủ hai lời thề về quan hệ với thầy tổ, huynh đệ và tinh thần lao động giúp đời?",
       "options": [
         "Rất trung thành với thầy tổ, rất tín nghĩa với huynh đệ; yêu thích lao động giúp đời.",
-        "Rất trung thành với thầy tổ, rất tin tưởng huynh đệ; yêu thích lao động giúp đời.",
-        "Rất kính trọng thầy tổ, rất tín nghĩa với huynh đệ; yêu thích lao động giúp đời.",
-        "Rất trung thành với thầy tổ, rất tín nghĩa với huynh đệ; yêu thích rèn luyện giúp đời."
+        "Luôn biết ơn thầy tổ, đoàn kết với huynh đệ; tích cực học tập và rèn luyện bản thân.",
+        "Rất kính trọng thầy tổ, luôn tin tưởng huynh đệ; đề cao tinh thần học hỏi và phụng sự cộng đồng.",
+        "Luôn trung thành với môn phái, hòa thuận với đồng môn; chăm chỉ luyện tập để nâng cao võ thuật."
       ],
       "correctIndex": 0,
       "explanation": "Lời thề thứ năm là rất trung thành với thầy tổ, rất tín nghĩa với huynh đệ. Lời thề thứ sáu là yêu thích lao động giúp đời.",
@@ -384,9 +384,9 @@
         "Phục dựng truyền thống võ học trong Thiền môn.",
         "Giúp Tăng Ni và thanh thiếu niên rèn luyện sức khỏe, đạo đức và bản lĩnh.",
         "Xây dựng thế hệ văn võ song toàn, phụng sự Đạo pháp và dân tộc.",
-        "Phát triển truyền thống võ học trong Thiền môn.",
-        "Giúp Tăng Ni và thanh thiếu niên rèn luyện sức khỏe, đạo đức và ý chí.",
-        "Xây dựng thế hệ văn võ song toàn, phụng sự Đạo pháp và đất nước."
+        "Đưa võ thuật cổ truyền Việt Nam phát triển rộng rãi trong các giải đấu quốc tế.",
+        "Tổ chức các giải đấu nhằm tìm kiếm và phát hiện tài năng võ thuật trẻ.",
+        "Xây dựng mạng lưới giao lưu võ thuật giữa các câu lạc bộ trong và ngoài nước."
       ],
       "correctIndices": [
         0,
@@ -406,9 +406,9 @@
       "question": "Chi tiết nào mô tả đúng quá trình học võ của Võ sư sáng tổ trước khi đúc kết tinh hoa võ học?",
       "options": [
         "Được rèn luyện võ thuật từ thời niên thiếu, không có cơ hội luyện tập một môn võ xuyên suốt và có cơ duyên tham học nhiều bậc tiền bối về võ thuật.",
-        "Được rèn luyện võ thuật từ thời niên thiếu, có cơ hội luyện tập một môn võ xuyên suốt và tham học nhiều bậc tiền bối về võ thuật.",
-        "Được rèn luyện võ thuật khi làm tu sĩ Phật Giáo, không có cơ hội luyện tập một môn võ xuyên suốt và tham học nhiều bậc tiền bối về võ thuật.",
-        "Được rèn luyện võ thuật từ thời niên thiếu, không có cơ hội luyện tập võ thuật xuyên suốt và tham học một bậc tiền bối về võ thuật."
+        "Được đào tạo bài bản trong một môn phái duy nhất và theo đuổi một hệ thống võ thuật cố định.",
+        "Bắt đầu học võ khi trưởng thành và chủ yếu tự nghiên cứu qua sách vở, tài liệu võ thuật.",
+        "Được truyền dạy võ thuật bởi một người thầy duy nhất và chuyên sâu vào một trường phái võ học."
       ],
       "correctIndex": 0,
       "explanation": "Võ sư sáng tổ được rèn luyện võ thuật từ thời niên thiếu, không có cơ hội luyện tập một môn võ xuyên suốt và có cơ duyên tham học nhiều bậc tiền bối về võ thuật.",
@@ -486,9 +486,9 @@
       "question": "Khi gặp người trên hoặc huynh đệ đồng môn, môn sinh cần thực hiện điều nào theo kỷ luật võ đường?",
       "options": [
         "Chào theo lối chào của môn phái.",
-        "Chào theo lối chào của môn phái khi đang trong giờ tập.",
-        "Chào theo lối chào của môn phái khi người trên chào trước.",
-        "Chào theo lối chào của môn phái sau khi vào võ đường."
+        "Cúi đầu thay cho lời chào trong giao tiếp.",
+        "Bắt tay thể hiện sự thân thiện và tôn trọng.",
+        "Đứng nghiêm và giữ im lặng khi gặp người trên."
       ],
       "correctIndex": 0,
       "explanation": "Gặp người trên hoặc huynh đệ đồng môn, phải chào theo lối chào của môn phái.",
@@ -504,9 +504,9 @@
       "question": "Nội dung nào nêu đúng điều cần ghi nhớ về kết quả rèn luyện thân thể và trí tuệ?",
       "options": [
         "Rèn luyện khoẻ mạnh, trí tuệ minh mẫn.",
-        "Rèn luyện dẻo dai, trí tuệ minh mẫn.",
-        "Rèn luyện khoẻ mạnh, tinh thần tỉnh táo.",
-        "Rèn luyện bền bỉ, trí tuệ sáng suốt."
+        "Nâng cao thể lực, phát triển kỹ năng võ thuật.",
+        "Tăng cường sức bền, cải thiện khả năng vận động.",
+        "Phát triển thể chất, nâng cao khả năng tự vệ."
       ],
       "correctIndex": 0,
       "explanation": "Điều cần ghi nhớ là: Rèn luyện khoẻ mạnh, trí tuệ minh mẫn.",
@@ -554,9 +554,9 @@
       "question": "Phương án nào nêu đầy đủ các mục đích được phép khi dùng võ theo quan niệm dụng võ của môn sinh Phật Quang Quyền?",
       "options": [
         "Tự vệ, bảo vệ người thân; đấu tranh cho lẽ phải; bảo vệ đạo pháp và Tổ quốc.",
-        "Tự vệ, giúp đỡ người thân; đấu tranh cho lẽ phải; bảo vệ đạo pháp và Tổ quốc.",
-        "Tự vệ, bảo vệ người thân; tôn trọng lẽ phải; bảo vệ đạo pháp và Tổ quốc.",
-        "Tự vệ, bảo vệ người thân; đấu tranh cho lẽ phải; phụng sự đạo pháp và Tổ quốc."
+        "Rèn luyện bản thân, nâng cao võ thuật; tham gia thi đấu; khẳng định năng lực cá nhân.",
+        "Giữ gìn truyền thống võ học; phát triển môn phái; quảng bá võ thuật đến cộng đồng.",
+        "Bảo vệ bản thân, giữ gìn danh dự; phân định đúng sai; xây dựng uy tín môn phái."
       ],
       "correctIndex": 0,
       "explanation": "Môn sinh chỉ dùng võ để tự vệ, bảo vệ người thân; đấu tranh cho lẽ phải; bảo vệ đạo pháp và Tổ quốc.",
@@ -636,9 +636,9 @@
       "question": "Nội dung nào nêu đúng và đầy đủ lời bài về tác dụng của kỷ luật môn phái được hình thành từ các cách đối xử ấy?",
       "options": [
         "Là một giềng mối vững chắc giúp các môn sinh đoàn kết chặt chẽ, nêu cao danh dự môn phái.",
-        "Là một giềng mối vững chắc giúp các môn sinh đoàn kết chặt chẽ.",
-        "Là một giềng mối vững chắc giúp các môn sinh nêu cao danh dự môn phái.",
-        "Là một kỷ luật vững chắc giúp các môn sinh đoàn kết chặt chẽ, nêu cao danh dự môn phái."
+        "Là nền tảng quan trọng giúp môn phái duy trì nề nếp và ổn định hoạt động.",
+        "Là nguyên tắc chung giúp các môn sinh nâng cao ý thức trách nhiệm và tinh thần tự giác.",
+        "Là quy định cần thiết nhằm duy trì trật tự và thống nhất phương pháp huấn luyện."
       ],
       "correctIndex": 0,
       "explanation": "Các điều đó đan kết thành một giềng mối vững chắc giúp các môn sinh đoàn kết chặt chẽ, nêu cao danh dự môn phái.",

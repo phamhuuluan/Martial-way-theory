@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
 import { ExamLoadingOverlay } from '@/components/exam/ExamLoadingOverlay';
@@ -40,14 +40,13 @@ export function OfficialExamSession({
 }: OfficialExamSessionProps) {
   const router = useRouter();
   const finePointer = useFinePointer();
-  
+
   const {
     draft,
     ready,
     index,
     setIndex,
     submitError,
-    isSubmitting,
     submitDraft,
     updateAnswer,
     submitFailedRef,
@@ -65,8 +64,10 @@ export function OfficialExamSession({
   const [confirmingSubmit, setConfirmingSubmit] = useState(false);
   const [pointerWarning, setPointerWarning] = useState(0);
   const [warningCountdown, setWarningCountdown] = useState(10);
+  const [pendingLeave, setPendingLeave] = useState(false);
   const [ending, setEnding] = useState(false);
   const [zone, setZone] = useState<HTMLDivElement | null>(null);
+  const chipListRef = useRef<HTMLDivElement>(null);
 
   const finishLeftExam = () => {
     const attempt = exitOfficialExam();
@@ -76,30 +77,41 @@ export function OfficialExamSession({
   };
   const finishLeftExamRef = useRef(finishLeftExam);
   finishLeftExamRef.current = finishLeftExam;
+  const endingRef = useRef(false);
+  endingRef.current = ending;
 
   useExamPointerGuard(
     zone,
-    finePointer && pointerWarning === 0 && !confirmingSubmit && !ending && !!draft,
+    finePointer &&
+      pointerWarning === 0 &&
+      !confirmingSubmit &&
+      !pendingLeave &&
+      !ending &&
+      !!draft,
     (strike) => setPointerWarning(strike),
     finishLeftExam
   );
 
   useEffect(() => {
-    if (pointerWarning > 0) {
-      setWarningCountdown(10);
-      const timer = window.setInterval(() => {
-        setWarningCountdown((prev) => {
-          if (prev <= 1) {
-            window.clearInterval(timer);
-            setTimeout(() => finishLeftExamRef.current(), 0);
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
-      return () => window.clearInterval(timer);
-    }
+    if (pointerWarning <= 0) return;
+    setWarningCountdown(10);
+    const timer = window.setInterval(() => {
+      setWarningCountdown((prev) => {
+        if (prev <= 1) {
+          window.clearInterval(timer);
+          window.setTimeout(() => finishLeftExamRef.current(), 0);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(timer);
   }, [pointerWarning]);
+
+  useEffect(() => {
+    const current = chipListRef.current?.querySelector<HTMLElement>('[aria-current="true"]');
+    current?.scrollIntoView({ inline: 'center', block: 'nearest' });
+  }, [index, draft?.id]);
 
   useEffect(() => {
     if (!draft) return;
@@ -114,12 +126,24 @@ export function OfficialExamSession({
     if (!alreadyMarked) {
       try {
         window.history.pushState({ officialExam: draft.id }, '');
-      } catch {}
+      } catch {
+        // Trình duyệt không cho ghi lịch sử thì nút quay lại vẫn bị chặn ở lần sau.
+      }
     }
 
-    const onPop = () => finishLeftExamRef.current();
+    const blocked = () => endingRef.current;
+
+    const onPop = () => {
+      if (blocked()) return;
+      setPendingLeave(true);
+      try {
+        window.history.pushState({ officialExam: draft.id }, '');
+      } catch {
+        // Không giữ được trang thì vẫn hỏi trước khi kết thúc.
+      }
+    };
     const onClick = (event: MouseEvent) => {
-      if (event.defaultPrevented || event.button !== 0) return;
+      if (blocked() || event.defaultPrevented || event.button !== 0) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const target = event.target;
       if (!(target instanceof Element)) return;
@@ -137,7 +161,7 @@ export function OfficialExamSession({
       if (url.pathname === window.location.pathname && url.search === window.location.search) return;
       event.preventDefault();
       event.stopPropagation();
-      finishLeftExamRef.current();
+      setPendingLeave(true);
     };
 
     const onVisibilityChange = () => {
@@ -154,38 +178,29 @@ export function OfficialExamSession({
     };
   }, [draft]);
 
-  if (ending || !ready || !draft || isSubmitting) {
-    const message = isSubmitting
-      ? 'Đang gửi kết quả…'
-      : ending
-        ? 'Đang kết thúc bài thi…'
-        : 'Đang mở đề thi…';
-    return <ExamLoadingOverlay message={message} />;
+  if (ending || !ready || !draft) {
+    return <ExamLoadingOverlay message={ending ? 'Đang kết thúc bài thi…' : 'Đang mở đề thi…'} />;
   }
 
   const current = draft.questions[index];
-  const answeredCount = draft.questions.filter((question) =>
-    isExamAnswerProvided(question, draft.answers[question.id])
-  ).length;
+  const unansweredIndexes = draft.questions.flatMap((question, questionIndex) =>
+    isExamAnswerProvided(question, draft.answers[question.id]) ? [] : [questionIndex]
+  );
+  const answeredCount = draft.questions.length - unansweredIndexes.length;
+  const onLast = index >= draft.questions.length - 1;
+
+  const continueUnanswered = () => {
+    const next = unansweredIndexes[0];
+    setConfirmingSubmit(false);
+    if (next !== undefined) setIndex(next);
+  };
 
   return (
-    <div className="profile-page relative min-h-screen px-4 py-6 lg:px-10">
-      <div
-        ref={setZone}
-        data-exam-safe-zone={finePointer ? 'true' : 'false'}
-        className={cn(
-          'mx-auto max-w-lg',
-          finePointer && 'rounded-[var(--radius-lg)] border-2 border-dashed border-unlock/70 p-4'
-        )}
-      >
-        {finePointer && (
-          <p className="mb-3 text-sm text-text-muted">
-            Giữ chuột trong khung này. Lần rời khung thứ 3 sẽ kết thúc bài thi.
-          </p>
-        )}
+    <div ref={setZone} className="profile-page relative min-h-dvh px-4 py-6 lg:px-10">
+      <div className="mx-auto max-w-lg">
         <div className="sticky top-0 z-10 -mx-4 mb-6 border-b border-border/70 bg-bg-primary/95 px-4 py-3 backdrop-blur-md">
-          <div className="flex items-center justify-between gap-3">
-            <p className="min-w-0 truncate text-sm font-medium">{fullName}</p>
+          <div className="flex items-start justify-between gap-3">
+            <p className="min-w-0 truncate pt-1 text-sm font-medium">{fullName}</p>
             <ExamTimer
               startedAt={draft.startedAt}
               timeLimitMs={draft.timeLimitMs}
@@ -197,22 +212,23 @@ export function OfficialExamSession({
           <p className="mt-1 text-sm text-text-secondary">
             Câu {index + 1}/{draft.questions.length} · Đã trả lời {answeredCount}
           </p>
-          <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+          <div ref={chipListRef} className="mt-3 flex gap-2 overflow-x-auto pb-1">
             {draft.questions.map((question, questionIndex) => {
               const answered = isExamAnswerProvided(question, draft.answers[question.id]);
+              const active = questionIndex === index;
               return (
                 <button
                   key={question.id}
                   type="button"
-                  aria-current={questionIndex === index}
-                  aria-label={`Câu ${questionIndex + 1}`}
+                  aria-current={active ? 'true' : undefined}
+                  aria-label={`Câu ${questionIndex + 1}, ${answered ? 'đã trả lời' : 'chưa trả lời'}${active ? ', đang làm' : ''}`}
                   className={cn(
-                    'h-10 w-10 shrink-0 rounded-full border text-sm',
-                    questionIndex === index
-                      ? 'border-unlock bg-unlock/15 text-text-primary'
+                    'h-11 w-11 shrink-0 rounded-full border text-sm font-semibold',
+                    active
+                      ? 'border-unlock bg-unlock text-bg-primary'
                       : answered
-                        ? 'border-border bg-bg-elevated text-text-primary'
-                        : 'border-border text-text-muted'
+                        ? 'border-success/70 bg-success/15 text-text-primary'
+                        : 'border-dashed border-border text-text-muted'
                   )}
                   onClick={() => setIndex(questionIndex)}
                 >
@@ -232,43 +248,74 @@ export function OfficialExamSession({
           onChange={updateAnswer}
         />
 
-        <div className="mt-8 flex flex-col gap-3">
+        <div className="mt-8">
           <ExamQuestionNav
             index={index}
             total={draft.questions.length}
             onIndex={setIndex}
+            emphasizeNext
           />
-          {submitError && <p className="text-sm text-error">{submitError}</p>}
-          <Button variant="primary" size="lg" className="w-full" onClick={() => setConfirmingSubmit(true)}>
+        </div>
+        <div className="mt-10 border-t border-border pt-8">
+          {submitError && <p className="mb-3 text-sm text-error">{submitError}</p>}
+          <Button
+            variant={onLast ? 'primary' : 'secondary'}
+            className="w-full"
+            onClick={() => setConfirmingSubmit(true)}
+          >
             Nộp bài
           </Button>
         </div>
 
         <Modal open={pointerWarning > 0} onClose={() => setPointerWarning(0)} title="Cảnh báo">
-          <p className="mb-4 text-sm text-text-secondary">
-            Chuột đã rời vùng làm bài. Đây là cảnh báo lần {pointerWarning}. Lần thứ 3 bài thi sẽ kết thúc ngay.
-            <br />
-            <br />
-            <span className="font-medium text-error">
-              Bài thi sẽ tự động kết thúc sau {warningCountdown}s nếu bạn không tiếp tục.
-            </span>
+          <p className="mb-4 text-sm leading-relaxed text-text-secondary">
+            Chuột đã rời khỏi trang. Đây là cảnh báo lần {pointerWarning}. Lần thứ 3 bài thi sẽ kết thúc ngay.
+          </p>
+          <p className="mb-4 text-sm font-medium text-error">
+            Còn {warningCountdown} giây để bấm tiếp tục.
           </p>
           <Button variant="primary" className="w-full" onClick={() => setPointerWarning(0)}>
             Tiếp tục làm bài
           </Button>
         </Modal>
 
-        <Modal open={confirmingSubmit} onClose={() => { if (!isSubmitting) setConfirmingSubmit(false); }} title="Nộp bài">
+        <Modal
+          open={pendingLeave}
+          onClose={() => setPendingLeave(false)}
+          title="Rời trang sẽ kết thúc bài thi"
+        >
+          <p className="mb-4 text-sm leading-relaxed text-text-secondary">
+            Nếu rời khỏi đây, bài thi kết thúc ngay và không làm tiếp được. Phần đã chọn vẫn được ghi lại.
+          </p>
+          <div className="flex flex-col gap-3">
+            <Button variant="primary" className="w-full" onClick={() => setPendingLeave(false)}>
+              Ở lại làm bài
+            </Button>
+            <Button variant="secondary" className="w-full" onClick={() => finishLeftExamRef.current()}>
+              Kết thúc bài thi
+            </Button>
+          </div>
+        </Modal>
+
+        <Modal
+          open={confirmingSubmit}
+          onClose={() => setConfirmingSubmit(false)}
+          title="Nộp bài"
+        >
           <p className="mb-4 text-sm text-text-secondary">
             Bạn đã trả lời {answeredCount}/{draft.questions.length} câu. Sau khi nộp không sửa được đáp án.
           </p>
           {submitError && <p className="mb-4 text-sm text-error">{submitError}</p>}
           <div className="flex gap-3">
-            <Button variant="secondary" className="flex-1" disabled={isSubmitting} onClick={() => setConfirmingSubmit(false)}>
+            <Button
+              variant="secondary"
+              className="flex-1"
+              onClick={unansweredIndexes.length > 0 ? continueUnanswered : () => setConfirmingSubmit(false)}
+            >
               Làm tiếp
             </Button>
-            <Button variant="primary" className="flex-1" disabled={isSubmitting} onClick={() => submitDraft(draft, false)}>
-              {isSubmitting ? 'Đang nộp...' : 'Nộp bài'}
+            <Button variant="primary" className="flex-1" onClick={() => submitDraft(draft, false)}>
+              Nộp bài
             </Button>
           </div>
         </Modal>

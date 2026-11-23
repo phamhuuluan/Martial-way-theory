@@ -1,7 +1,7 @@
 import { saveExamAttempt } from '@/lib/exam-attempts';
 import { clearExamDraft, readExamDraft } from '@/lib/exam-draft';
 import { buildExamAttempt } from '@/lib/exam-paper';
-import { postExamResult, postExamResultBeacon, toExamResultRecord } from '@/lib/exam-results';
+import { deliverExamResult, queueExamResult } from '@/lib/exam-result-delivery';
 import type { ExamAttempt } from '@/types/exam';
 
 export const OFFICIAL_EXAM_EXIT_REDIRECT_KEY = 'pqq-official-exam-exit-id';
@@ -108,9 +108,8 @@ export function exitOfficialExam(options?: {
   lastExitedAttemptId = attempt.id;
   if (options?.rememberReload) markOfficialExamExitRedirect(attempt.id);
 
-  const record = toExamResultRecord(attempt);
-  if (options?.beacon) postExamResultBeacon(record);
-  else void postExamResult(record).catch(() => {});
+  queueExamResult(attempt);
+  if (!options?.beacon) void deliverExamResult(attempt.id);
 
   return attempt;
 }

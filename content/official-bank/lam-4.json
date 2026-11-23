@@ -11,9 +11,9 @@
       "question": "Trong Võ cổ truyền Việt Nam, tấn pháp có vai trò quan trọng như thế nào?",
       "options": [
         "Tấn pháp là nền tảng của võ thuật. Muốn thực hiện tốt các đòn tấn công, phòng thủ, phản công và di chuyển, người học võ phải có tấn vững chắc. Nhờ tấn pháp đúng, cơ thể giữ được thăng bằng, phát huy tối đa sức mạnh và hiệu quả của các đòn thế.",
-        "Tấn pháp là nền tảng của võ thuật. Muốn thực hiện tốt các đòn tấn công, phòng thủ, phản công hoặc di chuyển, người học võ phải có tấn vững chắc. Nhờ tấn pháp đúng, cơ thể giữ được thăng bằng, phát huy tối đa sức mạnh và hiệu quả của các đòn thế.",
-        "Tấn pháp là nền tảng của võ thuật. Muốn thực hiện tốt các đòn tấn công, phòng thủ, phản công và di chuyển, người học võ nên có tấn vững chắc. Nhờ tấn pháp đúng, cơ thể giữ được thăng bằng, phát huy tối đa sức mạnh và hiệu quả của các đòn thế.",
-        "Tấn pháp là nền tảng của võ thuật. Muốn thực hiện tốt các đòn tấn công, phòng thủ, phản công và di chuyển, người học võ phải có tấn vững chắc. Nhờ tấn pháp đúng, cơ thể giữ được thăng bằng, phát huy đáng kể sức mạnh và hiệu quả của các đòn thế."
+        "Tấn pháp là một kỹ thuật cơ bản của võ thuật. Muốn thực hiện tốt các đòn tấn công, phòng thủ, phản công và di chuyển, người học võ nên có tấn vững chắc. Nhờ tấn pháp giữ được thăng bằng cho người học.",
+        "Tấn pháp là nền tảng của võ thuật. Muốn thực hiện tốt các đòn tấn công, phòng thủ, phản công và di chuyển, người học võ nên có tấn vững chắc. Nhờ tấn pháp đúng, cơ thể giữ được trọng tâm để không bị ngã.",
+        "Tấn pháp là một kỹ thuật cơ bản của võ thuật. Muốn thực hiện tốt các đòn tấn công, phòng thủ, phản công và di chuyển, người học võ phải có tấn vững chắc. Nhờ tấn pháp đúng, cơ thể giữ được trọng tâm để không bị ngã."
       ],
       "correctIndex": 0,
       "explanation": "Tấn pháp là nền tảng của võ thuật. Muốn thực hiện tốt các đòn tấn công, phòng thủ, phản công và di chuyển, người học võ phải có tấn vững chắc. Nhờ tấn pháp đúng, cơ thể giữ được thăng bằng, phát huy tối đa sức mạnh và hiệu quả của các đòn thế...",
@@ -32,10 +32,10 @@
         "Giữ gìn kỷ luật, đoàn kết, sống đúng tinh thần võ đạo.",
         "Tích cực quảng bá những giá trị tốt đẹp của Võ cổ truyền Việt Nam và Phật Quang Quyền đến cộng đồng.",
         "Ý thức rằng mình là hình ảnh đại diện cho môn phái và nền võ học dân tộc.",
-        "Siêng năng khổ luyện võ thuật, không ngừng nâng cao trình độ chuyên môn hoặc đạo đức.",
-        "Chỉ giữ gìn kỷ luật, đoàn kết, sống đúng tinh thần võ đạo.",
-        "Tích cực quảng bá những giá trị tốt đẹp của Võ cổ truyền Việt Nam hoặc Phật Quang Quyền đến cộng đồng.",
-        "Ý thức rằng mình là hình ảnh đại diện cho môn phái hoặc nền võ học dân tộc."
+        "Phát huy tài chính võ đường.",
+        "Tham gia các cuộc biểu diễn quy mô lớn.",
+        "Đi sâu vào việc rèn luyện các tuyệt kĩ ở trình độ cao.",
+        "Ý thức rằng mình là đại diện của những người học võ."
       ],
       "correctIndices": [
         0,
@@ -56,9 +56,9 @@
       "question": "Mục đích, ý nghĩa việc thành lập Liên đoàn Võ thuật cổ truyền Việt Nam là gì?",
       "options": [
         "Nhằm thống nhất tổ chức, nghiên cứu, bảo tồn và phát huy truyền thống võ học cổ truyền Việt Nam, góp phần giữ gìn và phát triển bản sắc văn hóa dân tộc.",
-        "Nhằm thống nhất tổ chức, nghiên cứu, bảo tồn hoặc phát huy truyền thống võ học cổ truyền Việt Nam, góp phần giữ gìn và phát triển bản sắc văn hóa dân tộc.",
-        "Chỉ nhằm thống nhất tổ chức, nghiên cứu, bảo tồn và phát huy truyền thống võ học cổ truyền Việt Nam, góp phần giữ gìn và phát triển bản sắc văn hóa dân tộc.",
-        "Nhằm thống nhất tổ chức, nghiên cứu, bảo tồn và phát huy truyền thống võ học cổ truyền Việt Nam, góp phần giữ gìn và phát triển bản sắc văn hóa dân tộc là chính."
+        "Nhằm kết hợp các võ phái với nhau.",
+        "Nhằm phát triển tài chính của liên đoàn, từ đó tổ chức nhiều giải đấu quy mô lớn.",
+        "Nhằm thống nhất tổ chức, nghiên cứu, bảo tồn và phát huy truyền thống võ học cổ truyền Việt Nam, góp phần phát triển tài chính của các võ phái."
       ],
       "correctIndex": 0,
       "explanation": "Liên đoàn Võ thuật cổ truyền Việt Nam được thành lập nhằm thống nhất tổ chức, nghiên cứu, bảo tồn và phát huy truyền thống võ học cổ truyền Việt Nam, góp phần giữ gìn và phát triển bản sắc văn hóa dân tộc.",
@@ -75,8 +75,8 @@
       "options": [
         "Võ thuật là khoa học vì có phương pháp rèn luyện sức khỏe, phát triển thể chất, phòng chống bệnh tật và liên hệ mật thiết với các ngành vật lý, sinh học, y học, quân sự và triết học.",
         "Võ thuật là nghệ thuật vì các đòn thế không chỉ có hiệu quả chiến đấu mà còn thể hiện sự khéo léo, hài hòa và vẻ đẹp trong động tác.",
-        "Võ thuật là khoa học vì có phương pháp rèn luyện sức khỏe, phát triển thể chất, phòng chống bệnh tật hoặc liên hệ mật thiết với các ngành vật lý, sinh học, y học, quân sự và triết học.",
-        "Võ thuật là nghệ thuật vì các đòn thế không chỉ có hiệu quả chiến đấu mà còn thể hiện sự khéo léo, hài hòa hoặc vẻ đẹp trong động tác."
+        "Võ thuật là phương pháp rèn luyện sức khỏe, phát triển thể chất, phòng chống bệnh tật.",
+        "Võ thuật là nghệ thuật vì các đòn thế đẹp mắt, hoa mỹ."
       ],
       "correctIndices": [
         0,
@@ -95,9 +95,9 @@
       "question": "Nguồn gốc võ thuật khởi đầu từ đâu?",
       "options": [
         "Thuở ban sơ, để sinh tồn trước thiên nhiên khắc nghiệt và các mối nguy hiểm, con người phải học cách chiến đấu để bảo vệ bản thân và cộng đồng. Từ những kỹ năng đó, nhờ trí tuệ và sự sáng tạo, con người đã hoàn thiện thành phương pháp chiến đấu có kỹ thuật.",
-        "Thuở ban sơ, để sinh tồn trước thiên nhiên khắc nghiệt hoặc các mối nguy hiểm, con người phải học cách chiến đấu để bảo vệ bản thân và cộng đồng. Từ những kỹ năng đó, nhờ trí tuệ và sự sáng tạo, con người đã hoàn thiện thành phương pháp chiến đấu có kỹ thuật.",
-        "Thuở ban sơ, để sinh tồn trước thiên nhiên khắc nghiệt và các mối nguy hiểm, con người nên học cách chiến đấu để bảo vệ bản thân và cộng đồng. Từ những kỹ năng đó, nhờ trí tuệ và sự sáng tạo, con người đã hoàn thiện thành phương pháp chiến đấu có kỹ thuật.",
-        "Thuở ban sơ, để sinh tồn trước thiên nhiên khắc nghiệt và các mối nguy hiểm, con người phải học cách thi đấu để bảo vệ bản thân và cộng đồng. Từ những kỹ năng đó, nhờ trí tuệ và sự sáng tạo, con người đã hoàn thiện thành phương pháp chiến đấu có kỹ thuật."
+        "Thuở ban sơ, để sinh bảo vệ bộ lạc trước sự tấn công của bộ lạc khác, các kỹ năng chiến đấu được hình thành. Từ những kỹ năng đó, nhờ trí tuệ và sự sáng tạo, con người đã hoàn thiện thành phương pháp chiến đấu có kỹ thuật.",
+        "Thuở ban sơ, để chống giặc ngoại xâm, bảo vệ bản thân và cộng đồng. Từ những kỹ năng đó, nhờ trí tuệ và sự sáng tạo, con người đã hoàn thiện thành phương pháp chiến đấu có kỹ thuật.",
+        "Thuở ban sơ, để mở mang bờ cõi, các binh lính dùng các kĩ thuật võ thuật để đánh bại, xâm lược nước khác. Từ những kỹ năng đó, nhờ trí tuệ và sự sáng tạo, con người đã hoàn thiện thành phương pháp chiến đấu có kỹ thuật."
       ],
       "correctIndex": 0,
       "explanation": "Thuở ban sơ, để sinh tồn trước thiên nhiên khắc nghiệt và các mối nguy hiểm, con người phải học cách chiến đấu để bảo vệ bản thân và cộng đồng. Từ những kỹ năng chiến đấu đơn giản đó, nhờ trí tuệ và sự sáng tạo, con người đã không ngừng hoàn thiện...",
@@ -115,9 +115,9 @@
         "Việc giảng dạy nhiều nơi còn chú trọng kỹ thuật võ thuật mà chưa làm nổi bật giá trị đạo đức, nhân cách và võ đạo.",
         "Vận động viên và người luyện tập Võ cổ truyền chưa được quan tâm, tôn vinh và đãi ngộ tương xứng.",
         "Các giải đấu và hoạt động quảng bá chưa thật sự hấp dẫn, chưa thu hút đông đảo công chúng quan tâm.",
-        "Việc giảng dạy nhiều nơi còn chú trọng kỹ thuật võ thuật mà chưa làm nổi bật giá trị đạo đức, nhân cách hoặc võ đạo.",
-        "Vận động viên hoặc người luyện tập Võ cổ truyền chưa được quan tâm, tôn vinh và đãi ngộ tương xứng.",
-        "Các giải đấu hoặc hoạt động quảng bá chưa thật sự hấp dẫn, chưa thu hút đông đảo công chúng quan tâm."
+        "Vì chưa có đội ngũ truyền thông nhiều để chạy quảng cáo.",
+        "Vận động viên hoặc người luyện tập Võ cổ truyền chưa có nhiều thành tích.",
+        "Các giải đấu chưa được mở rộng ra nhiều môn võ."
       ],
       "correctIndices": [
         0,
@@ -139,9 +139,9 @@
         "Không ngừng học tập và rèn luyện để trở thành những công dân ưu tú, tiến bộ, có đạo đức và trách nhiệm.",
         "Tận tụy lao động, cống hiến cho sự phát triển của đất nước, góp phần xây dựng quê hương ngày càng giàu mạnh, văn minh.",
         "Giữ gìn và phát huy những truyền thống hào hùng, tốt đẹp của dân tộc, qua đó góp phần làm rạng danh Tổ quốc.",
-        "Không ngừng học tập hoặc rèn luyện để trở thành những công dân ưu tú, tiến bộ, có đạo đức và trách nhiệm.",
-        "Chỉ tận tụy lao động, cống hiến cho sự phát triển của đất nước, góp phần xây dựng quê hương ngày càng giàu mạnh, văn minh.",
-        "Giữ gìn hoặc phát huy những truyền thống hào hùng, tốt đẹp của dân tộc, qua đó góp phần làm rạng danh Tổ quốc."
+        "Thực hiện tốt kỷ luật môn phái.",
+        "Sống có trách nhiệm với điều mình đã hứa.",
+        "Sống có trách nhiệm với bản thân mình."
       ],
       "correctIndices": [
         0,
@@ -161,9 +161,9 @@
       "question": "Về giá trị tinh thần, môn sinh Phật Quang Quyền phải chứng tỏ ra sao?",
       "options": [
         "Phải có tâm hồn cao thượng, phong phú và rộng mở, biết quý trọng danh dự, không để tình cảm, tiền bạc hay quyền thế chi phối. Đồng thời phải luôn tu dưỡng bản thân, làm chủ cảm xúc và ước muốn, không ngừng học hỏi để trở thành người sáng suốt, bản lĩnh.",
-        "Phải có tâm hồn cao thượng, phong phú hoặc rộng mở, biết quý trọng danh dự, không để tình cảm, tiền bạc hay quyền thế chi phối. Đồng thời phải luôn tu dưỡng bản thân, làm chủ cảm xúc và ước muốn, không ngừng học hỏi để trở thành người sáng suốt, bản lĩnh.",
-        "Phải có tâm hồn cao thượng, phong phú và rộng mở, biết quý trọng danh dự, không để tình cảm, tiền bạc hay quyền thế chi phối. Đồng thời nên luôn tu dưỡng bản thân, làm chủ cảm xúc và ước muốn, không ngừng học hỏi để trở thành người sáng suốt, bản lĩnh.",
-        "Phải có tâm hồn cao thượng, phong phú và rộng mở, biết quý trọng danh dự, không để tình cảm, tiền bạc hay quyền thế chi phối. Đồng thời phải thường tu dưỡng bản thân, làm chủ cảm xúc và ước muốn, không ngừng học hỏi để trở thành người sáng suốt, bản lĩnh."
+        "Phải có ý thức yêu lấy bản thân mình nhiều hơn. Đồng thời phải luôn tu dưỡng bản thân, làm chủ cảm xúc và ước muốn, không ngừng học hỏi để trở thành người sáng suốt, bản lĩnh.",
+        "Phải có tính cách hướng nội, không quan tâm đến việc không phải của mình. Đồng thời nên luôn tu dưỡng bản thân, làm chủ cảm xúc và ước muốn, không ngừng học hỏi để trở thành người sáng suốt, bản lĩnh.",
+        "Phải có tâm hồn cao thượng, phong phú và rộng mở, biết quý trọng danh dự, không để tình cảm, tiền bạc hay quyền thế chi phối. Đồng thời phải biết học hỏi bạn bè xung quanh."
       ],
       "correctIndex": 0,
       "explanation": "Môn sinh Phật Quang Quyền phải có tâm hồn cao thượng, phong phú và rộng mở, biết quý trọng danh dự, không để tình cảm, tiền bạc hay quyền thế chi phối. Đồng thời phải luôn tu dưỡng bản thân, làm chủ cảm xúc...",
@@ -179,9 +179,9 @@
       "question": "Lòng tự tin và tự phụ có giống nhau không?",
       "options": [
         "Không, hoàn toàn khác nhau. Tự tin là sự tin tưởng vào khả năng của bản thân, được xây dựng từ quá trình học tập, rèn luyện và kinh nghiệm thực tế. Tự phụ là sự đề cao bản thân quá mức, thường không dựa trên năng lực, dễ dẫn đến chủ quan.",
-        "Không, hoàn toàn khác nhau. Tự tin là sự tin tưởng vào khả năng của bản thân, được xây dựng từ quá trình học tập, rèn luyện hoặc kinh nghiệm thực tế. Tự phụ là sự đề cao bản thân quá mức, thường không dựa trên năng lực, dễ dẫn đến chủ quan.",
-        "Không, hoàn toàn khác nhau. Tự tin là sự tin tưởng vào khả năng của bản thân, được xây dựng từ quá trình học hỏi, rèn luyện và kinh nghiệm thực tế. Tự phụ là sự đề cao bản thân quá mức, thường không dựa trên năng lực, dễ dẫn đến chủ quan.",
-        "Không, hoàn toàn khác nhau. Tự tin là sự tin tưởng vào khả năng của bản thân, được xây dựng từ quá trình học tập, luyện tập và kinh nghiệm thực tế. Tự phụ là sự đề cao bản thân quá mức, thường không dựa trên năng lực, dễ dẫn đến chủ quan."
+        "Có, hoàn toàn giống nhau. Tự tin là sự tin tưởng vào khả năng của bản thân, được xây dựng từ quá trình học tập, rèn luyện hoặc kinh nghiệm thực tế và Tự phụ là tin vào bản thân và người khác.",
+        "Không, hoàn toàn khác nhau. Tự tin là sự tin tưởng vào khả năng của bản thân, được xây dựng từ quá trình học hỏi, rèn luyện và kinh nghiệm thực tế và Tự phụ là tin vào bản thân và người khác.",
+        "Có, hoàn toàn giống nhau. Tự tin là sự tin tưởng vào khả năng của bản thân, được xây dựng từ quá trình học tập, luyện tập và kinh nghiệm thực tế. Tự phụ là sự đề cao bản thân quá mức, thường không dựa trên năng lực, dễ dẫn đến chủ quan."
       ],
       "correctIndex": 0,
       "explanation": "Không, hoàn toàn khác nhau. Tự tin là sự tin tưởng vào khả năng của bản thân, được xây dựng từ quá trình học tập, rèn luyện và kinh nghiệm thực tế. Tự phụ là sự đề cao bản thân quá mức, thường không dựa trên năng lực hoặc kinh nghiệm thực tế...",
@@ -215,9 +215,9 @@
       "question": "Người có lòng tự tin có tự cao, tự đại không?",
       "options": [
         "Người có lòng tự tin thì không tự cao, tự đại, vì sự tự tin được xây dựng trên năng lực, đạo đức và kinh nghiệm thực tế của chính mình.",
-        "Người có lòng tự tin thì không tự cao, tự đại, vì sự tự tin được xây dựng trên năng lực, đạo đức hoặc kinh nghiệm thực tế của chính mình.",
-        "Người có lòng tự tin thì không tự cao, tự đại, vì sự tự tin được xây dựng trên năng lực, đạo hạnh và kinh nghiệm thực tế của chính mình.",
-        "Người có lòng tự tin thì không tự cao, tự đại, vì sự tự tin được xây dựng trên năng lực, đạo đức và trải nghiệm thực tế của chính mình."
+        "Người có lòng tự tin thì có tự cao, tự đại, vì sự tự tin được xây dựng trên năng lực, đạo đức hoặc kinh nghiệm thực tế của chính mình.",
+        "Người có lòng tự tin thì không tự cao, tự đại, vì sự tự tin được xây dựng trên trải nghiệm của bản thân.",
+        "Người có lòng tự tin thì có tự cao, tự đại, vì sự tự tin được xây dựng trên trải nghiệm của bản thân."
       ],
       "correctIndex": 0,
       "explanation": "Người có lòng tự tin thì không tự cao, tự đại, vì sự tự tin được xây dựng trên năng lực, đạo đức và kinh nghiệm thực tế của chính mình.",
@@ -233,9 +233,9 @@
       "question": "Khi bắt buộc phải đối phó với kẻ thù, ta phải có thái độ và cách đối xử ra sao?",
       "options": [
         "Phải giữ tinh thần thượng võ, hành xử bằng sự hào hiệp, khoan dung và có chừng mực. Sau khi ngăn chặn hoặc xử lý hành vi sai trái, cần hướng đến tha thứ, hòa giải và cảm hóa, không nuôi dưỡng lòng thù hận.",
-        "Phải giữ tinh thần thượng võ, hành xử bằng sự hào hiệp, khoan dung hoặc có chừng mực. Sau khi ngăn chặn hoặc xử lý hành vi sai trái, cần hướng đến tha thứ, hòa giải và cảm hóa, không nuôi dưỡng lòng thù hận.",
-        "Phải giữ tinh thần thượng võ, hành xử bằng sự nghĩa hiệp, khoan dung và có chừng mực. Sau khi ngăn chặn hoặc xử lý hành vi sai trái, cần hướng đến tha thứ, hòa giải và cảm hóa, không nuôi dưỡng lòng thù hận.",
-        "Phải giữ tinh thần thượng võ, hành xử bằng sự hào hiệp, bao dung và có chừng mực. Sau khi ngăn chặn hoặc xử lý hành vi sai trái, cần hướng đến tha thứ, hòa giải và cảm hóa, không nuôi dưỡng lòng thù hận."
+        "Phải quyết liệt triệt hạ kẻ thù. Sau khi ngăn chặn hoặc xử lý hành vi sai trái, cần hướng đến tha thứ, hòa giải và cảm hóa, không nuôi dưỡng lòng thù hận.",
+        "Phải giữ tinh thần thượng võ, hành xử bằng sự nghĩa hiệp, nhưng không khoan dung và có chừng mực. Sau khi ngăn chặn hoặc xử lý hành vi sai trái, cần hướng đến tha thứ, hòa giải và cảm hóa, không nuôi dưỡng lòng thù hận.",
+        "Phải quyết liệt triệt hạ kẻ thù. Sau khi ngăn chặn hoặc xử lý hành vi sai trái, cần hướng đến tha thứ, hòa giải và cảm hóa, không nuôi dưỡng lòng thù hận."
       ],
       "correctIndex": 0,
       "explanation": "Khi buộc phải đối phó với kẻ thù, người võ sinh phải giữ tinh thần thượng võ, hành xử bằng sự hào hiệp, khoan dung và có chừng mực. Sau khi ngăn chặn hoặc xử lý hành vi sai trái, cần hướng đến tha thứ, hòa giải và cảm hóa, không nuôi dưỡng lòng thù hận.",
@@ -251,9 +251,9 @@
       "question": "Nêu xuất xứ bài quyền Bạch Hạc Sơn Quyền?",
       "options": [
         "Bạch Hạc Sơn Quyền là bài quyền thuộc Võ thuật Cổ truyền Việt Nam, được gia đình Võ sư Đinh Văn Lớn học hỏi và lưu truyền qua nhiều thế hệ... Đây là bài quyền nổi tiếng, được nhiều võ sư ở Vĩnh Long và các tỉnh miền Tây Nam Bộ biết đến.",
-        "Bạch Hạc Sơn Quyền là bài quyền thuộc Võ thuật Cổ truyền Việt Nam, được gia đình Võ sư Đinh Văn Lớn học hỏi hoặc lưu truyền qua nhiều thế hệ... Đây là bài quyền nổi tiếng, được nhiều võ sư ở Vĩnh Long và các tỉnh miền Tây Nam Bộ biết đến.",
-        "Bạch Hạc Sơn Quyền là bài quyền thuộc Võ thuật Cổ truyền Việt Nam, được gia đình Võ sư Đinh Văn Lớn học hỏi và lưu truyền qua một số thế hệ... Đây là bài quyền nổi tiếng, được nhiều võ sư ở Vĩnh Long và các tỉnh miền Tây Nam Bộ biết đến.",
-        "Bạch Hạc Sơn Quyền là bài quyền thuộc Võ thuật Cổ truyền Việt Nam, được gia đình Võ sư Đinh Văn Lớn học hỏi và lưu truyền qua nhiều thế hệ... Đây là bài quyền nổi tiếng, được nhiều võ sư ở miền Tây và các tỉnh miền Tây Nam Bộ biết đến."
+        "Bạch Hạc Sơn Quyền là bài quyền thuộc Võ thuật Cổ truyền Việt Nam, được gia đình Võ sư Đinh Văn Lớn học hỏi hoặc lưu truyền qua nhiều thế hệ... Đây là bài quyền nổi tiếng, được nhiều võ sư ở Nghệ An và các tỉnh miền Bắc Trung Bộ biết đến.",
+        "Bạch Hạc Sơn Quyền là bài quyền thuộc Võ thuật Cổ truyền Việt Nam, được gia đình Võ sư Đinh Văn Hên học hỏi và lưu truyền qua một số thế hệ... Đây là bài quyền nổi tiếng, được nhiều võ sư ở Vĩnh Long và các tỉnh miền Tây Nam Bộ biết đến.",
+        "Bạch Hạc Sơn Quyền là bài quyền thuộc Võ thuật Cổ truyền Việt Nam, được gia đình Võ sư Đinh Văn Hên học hỏi và lưu truyền qua nhiều thế hệ... Đây là bài quyền nổi tiếng, được nhiều võ sư ở Nghệ An và các tỉnh miền Bắc Trung Bộ biết đến."
       ],
       "correctIndex": 0,
       "explanation": "Bạch Hạc Sơn Quyền là bài quyền thuộc Võ thuật Cổ truyền Việt Nam, được gia đình Võ sư Đinh Văn Lớn học hỏi và lưu truyền qua nhiều thế hệ... Đây là bài quyền nổi tiếng, được nhiều võ sư ở Vĩnh Long và các tỉnh miền Tây Nam Bộ biết đến.",
@@ -269,9 +269,9 @@
       "question": "Ý nghĩa bài quyền Bạch Hạc Sơn Quyền là gì?",
       "options": [
         "Bài quyền có nhiều tư thế cao, thấp, xoay chuyển linh hoạt giúp rèn luyện sức khỏe, phát triển thể lực và sự dẻo dai. Ngoài ra, bài quyền có nhiều động tác đẹp mắt, mang tính nghệ thuật cao, thích hợp cho thi đấu và biểu diễn võ thuật.",
-        "Bài quyền có nhiều tư thế cao, thấp, xoay chuyển linh hoạt giúp rèn luyện sức khỏe, phát triển thể lực hoặc sự dẻo dai. Ngoài ra, bài quyền có nhiều động tác đẹp mắt, mang tính nghệ thuật cao, thích hợp cho thi đấu và biểu diễn võ thuật.",
-        "Bài quyền có một số tư thế cao, thấp, xoay chuyển linh hoạt giúp rèn luyện sức khỏe, phát triển thể lực và sự dẻo dai. Ngoài ra, bài quyền có nhiều động tác đẹp mắt, mang tính nghệ thuật cao, thích hợp cho thi đấu và biểu diễn võ thuật.",
-        "Bài quyền có nhiều tư thế cao, thấp, xoay chuyển linh hoạt giúp luyện tập sức khỏe, phát triển thể lực và sự dẻo dai. Ngoài ra, bài quyền có nhiều động tác đẹp mắt, mang tính nghệ thuật cao, thích hợp cho thi đấu và biểu diễn võ thuật."
+        "Bài quyền có nhiều tư thế uyển chuyển linh hoạt giúp rèn luyện sức khỏe, phát triển thể lực hoặc sự dẻo dai. Ngoài ra, bài quyền có nhiều động tác mang phong cách hoa mỹ, đẹp mắt.",
+        "Bài quyền có một số tư thế uyển chuyển linh hoạt giúp rèn luyện sức khỏe, phát triển thể lực và sự dẻo dai. Ngoài ra, bài quyền có nhiều động tác đẹp mắt, mang tính nghệ thuật cao, thích hợp cho thi đấu và biểu diễn võ thuật.",
+        "Bài quyền có nhiều tư thế cao, thấp, xoay chuyển linh hoạt giúp luyện tập sức khỏe, phát triển thể lực và sự dẻo dai. Ngoài ra, bài quyền có nhiều động tác mang phong cách hoa mỹ, đẹp mắt."
       ],
       "correctIndex": 0,
       "explanation": "Bài quyền có nhiều tư thế cao, thấp, xoay chuyển linh hoạt giúp rèn luyện sức khỏe, phát triển thể lực và sự dẻo dai. Ngoài ra, bài quyền có nhiều động tác đẹp mắt, mang tính nghệ thuật cao, thích hợp cho thi đấu và biểu diễn võ thuật.",
@@ -289,9 +289,9 @@
         "Giúp cơ thể giữ được thăng bằng.",
         "Phát huy tối đa sức mạnh và hiệu quả của các đòn thế.",
         "Giúp tránh bị phá thế, mất thăng bằng hoặc bị đánh ngã.",
-        "Chỉ giúp cơ thể giữ được thăng bằng.",
-        "Phát huy tối đa sức mạnh hoặc hiệu quả của các đòn thế.",
-        "Chỉ giúp tránh bị phá thế, mất thăng bằng hoặc bị đánh ngã."
+        "Cân bằng lực giữa hai chân.",
+        "Phát huy tối đa sức mạnh của đòn đá.",
+        "Tránh bị chấn thương vai."
       ],
       "correctIndices": [
         0,
@@ -311,9 +311,9 @@
       "question": "Mỗi võ sinh cần ý thức gì khi góp phần đưa Võ cổ truyền và Phật Quang Quyền sánh vai cùng các môn võ thế giới?",
       "options": [
         "Mỗi võ sinh cần ý thức rằng mình là hình ảnh đại diện cho môn phái và nền võ học dân tộc.",
-        "Mỗi võ sinh cần ý thức rằng mình là hình ảnh đại diện cho môn phái hoặc nền võ học dân tộc.",
-        "Mỗi võ sinh cần ý thức rằng mình chủ yếu là hình ảnh đại diện cho môn phái và nền võ học dân tộc.",
-        "Chỉ mỗi võ sinh cần ý thức rằng mình là hình ảnh đại diện cho môn phái và nền võ học dân tộc."
+        "Mỗi võ sinh cần ý thức rằng mình là người Việt Nam",
+        "Mỗi võ sinh cần ý thức rằng mình là người có học võ.",
+        "Mỗi võ sinh cần ý thức rằng mình là người Việt Nam và người có học võ."
       ],
       "correctIndex": 0,
       "explanation": "Mỗi võ sinh cần ý thức rằng mình là hình ảnh đại diện cho môn phái và nền võ học dân tộc.",
@@ -333,11 +333,11 @@
         "Y học.",
         "Quân sự.",
         "Triết học.",
-        "Chỉ vật lý.",
-        "Chỉ sinh học.",
-        "Chỉ y học.",
-        "Chỉ quân sự.",
-        "Chỉ triết học."
+        "Tình báo.",
+        "Triết học.",
+        "Dân tộc học.",
+        "Kinh tế học.",
+        "Xã hội học."
       ],
       "correctIndices": [
         0,
@@ -359,9 +359,9 @@
       "question": "Người võ sĩ chân chính thể hiện mặt nghệ thuật của võ thuật thế nào?",
       "options": [
         "Không chỉ biết đánh giỏi mà còn biết tạo nên cái đẹp trong võ thuật.",
-        "Chỉ không chỉ biết đánh giỏi mà còn biết tạo nên cái đẹp trong võ thuật.",
-        "Không chỉ biết đánh giỏi mà còn biết tạo nên cái đẹp trong võ thuật là chính.",
-        "Không chỉ biết đánh giỏi mà còn biết tạo nên cái đẹp trong võ thuật là trọng tâm."
+        "Uyển chuyển, động tác mềm dẻo.",
+        "Ghép nhạc vào các động tác.",
+        "Biết chỉnh sửa video."
       ],
       "correctIndex": 0,
       "explanation": "Không chỉ biết đánh giỏi mà còn biết tạo nên cái đẹp trong võ thuật.",
@@ -377,9 +377,9 @@
       "question": "Về sau, võ thuật còn gắn liền với những giá trị nào ngoài chiến đấu?",
       "options": [
         "Võ thuật còn gắn liền với đạo đức, lễ nghĩa và việc hoàn thiện con người.",
-        "Võ thuật còn gắn liền với đạo đức, lễ nghĩa hoặc việc hoàn thiện con người.",
-        "Võ thuật còn gắn liền với đạo hạnh, lễ nghĩa và việc hoàn thiện con người.",
-        "Chỉ võ thuật còn gắn liền với đạo đức, lễ nghĩa và việc hoàn thiện con người."
+        "Võ thuật còn gắn liền với truyền thống văn hóa.",
+        "Võ thuật còn gắn liền với giao lưu các nền văn hóa.",
+        "Võ thuật còn gắn liền với phát triển kinh tế."
       ],
       "correctIndex": 0,
       "explanation": "Võ thuật còn gắn liền với đạo đức, lễ nghĩa và việc hoàn thiện con người.",
@@ -395,9 +395,9 @@
       "question": "Hạn chế trong việc giảng dạy Võ cổ truyền ở nhiều nơi là gì?",
       "options": [
         "Còn chú trọng kỹ thuật võ thuật mà chưa làm nổi bật giá trị đạo đức, nhân cách và võ đạo của Võ cổ truyền.",
-        "Còn chú trọng kỹ thuật võ thuật mà chưa làm nổi bật giá trị đạo đức, nhân cách hoặc võ đạo của Võ cổ truyền.",
-        "Còn chú trọng kỹ thuật võ thuật mà chưa làm nổi bật giá trị đạo hạnh, nhân cách và võ đạo của Võ cổ truyền.",
-        "Còn chú trọng kỹ thuật võ thuật mà chưa làm nổi bật giá trị đạo đức, phẩm hạnh và võ đạo của Võ cổ truyền."
+        "Còn chú trọng kinh tế mà chưa làm nổi bật giá trị đạo đức, nhân cách hoặc võ đạo của Võ cổ truyền.",
+        "Còn chú trọng kỹ thuật võ thuật mà chưa làm nổi bật giá trị kinh tế của Võ cổ truyền.",
+        "Còn chú trọng kinh tế mà chưa làm nổi bật giá trị kỹ thuật của Võ cổ truyền."
       ],
       "correctIndex": 0,
       "explanation": "Còn chú trọng kỹ thuật võ thuật mà chưa làm nổi bật giá trị đạo đức, nhân cách và võ đạo của Võ cổ truyền.",
@@ -413,9 +413,9 @@
       "question": "Môn sinh góp phần làm rạng danh Tổ quốc bằng cách giữ gìn điều gì?",
       "options": [
         "Giữ gìn và phát huy những truyền thống hào hùng, tốt đẹp của dân tộc.",
-        "Giữ gìn hoặc phát huy những truyền thống hào hùng, tốt đẹp của dân tộc.",
-        "Chỉ giữ gìn và phát huy những truyền thống hào hùng, tốt đẹp của dân tộc.",
-        "Giữ gìn và phát huy những truyền thống hào hùng, tốt đẹp của dân tộc là chính."
+        "Phát triển kinh tế.",
+        "Hội nhập văn hóa.",
+        "Phát triển kĩ thuật võ thuật."
       ],
       "correctIndex": 0,
       "explanation": "Giữ gìn và phát huy những truyền thống hào hùng, tốt đẹp của dân tộc.",
@@ -433,9 +433,9 @@
         "Luôn tu dưỡng bản thân.",
         "Làm chủ cảm xúc và ước muốn.",
         "Không ngừng học hỏi để trở thành người sáng suốt, bản lĩnh và có năng lực.",
-        "Chỉ luôn tu dưỡng bản thân.",
-        "Làm chủ cảm xúc hoặc ước muốn.",
-        "Không ngừng học hỏi để trở thành người sáng suốt, bản lĩnh hoặc có năng lực."
+        "Phát triển kinh tế.",
+        "Tuân thủ pháp luật.",
+        "Phát triển khoa học công nghệ."
       ],
       "correctIndices": [
         0,
@@ -455,9 +455,9 @@
       "question": "Theo cách giải thích “kết tinh của sự biết”, lòng tự tin khác tự phụ thế nào?",
       "options": [
         "Lòng tự tin là kết tinh của sự biết do kinh nghiệm thực tiễn mà có, trong khi tự phụ chỉ là ý muốn hãnh tiến trong một lúc, không do kinh nghiệm thực tiễn đúc kết thành.",
-        "Lòng tự tin là kết tinh của sự biết do trải nghiệm thực tiễn mà có, trong khi tự phụ chỉ là ý muốn hãnh tiến trong một lúc, không do kinh nghiệm thực tiễn đúc kết thành.",
-        "Lòng tự tin chủ yếu là kết tinh của sự biết do kinh nghiệm thực tiễn mà có, trong khi tự phụ chỉ là ý muốn hãnh tiến trong một lúc, không do kinh nghiệm thực tiễn đúc kết thành.",
-        "Chỉ lòng tự tin là kết tinh của sự biết do kinh nghiệm thực tiễn mà có, trong khi tự phụ chỉ là ý muốn hãnh tiến trong một lúc, không do kinh nghiệm thực tiễn đúc kết thành."
+        "Lòng tự tin là kết tinh của sự biết do trải nghiệm thực tiễn mà có, trong khi tự phụ chỉ là bản thân trải nghiệm mà thành.",
+        "Lòng tự tin chủ yếu là kết tinh của sự biết do quá trình rèn luyện mà có, trong khi tự phụ chỉ là ý muốn hãnh tiến trong một lúc, không do kinh nghiệm thực tiễn đúc kết thành.",
+        "Chỉ lòng tự tin là kết tinh của sự biết do kinh nghiệm thực tiễn mà có, trong khi tự phụ chỉ là là bản thân trải nghiệm mà thành."
       ],
       "correctIndex": 0,
       "explanation": "Lòng tự tin là kết tinh của sự biết do kinh nghiệm thực tiễn mà có, trong khi tự phụ chỉ là ý muốn hãnh tiến trong một lúc, không do kinh nghiệm thực tiễn đúc kết thành.",
@@ -475,9 +475,9 @@
         "Tự tin được xây dựng từ quá trình học tập, rèn luyện và kinh nghiệm thực tế.",
         "Tự phụ thường không dựa trên năng lực hoặc kinh nghiệm thực tế.",
         "Tự phụ dễ dẫn đến chủ quan và sai lầm.",
-        "Tự tin được xây dựng từ quá trình học tập, rèn luyện hoặc kinh nghiệm thực tế.",
-        "Tự phụ thường không dựa trên năng lực hoặc trải nghiệm thực tế.",
-        "Tự phụ dễ dẫn đến chủ quan hoặc sai lầm."
+        "Tự tin được xây dựng từ kinh nghiệm chiến đấu.",
+        "Tự phụ dựa trên kinh nghiệm bản thân.",
+        "Tự phụ dễ dẫn đến thành công."
       ],
       "correctIndices": [
         0,
@@ -497,9 +497,9 @@
       "question": "Sau khi ngăn chặn hoặc xử lý hành vi sai trái, võ sinh cần hướng đến điều gì?",
       "options": [
         "Cần hướng đến tha thứ, hòa giải và cảm hóa, không nuôi dưỡng lòng thù hận.",
-        "Cần hướng đến tha thứ, hòa giải hoặc cảm hóa, không nuôi dưỡng lòng thù hận.",
-        "Cần hướng đến tha thứ, giảng hòa và cảm hóa, không nuôi dưỡng lòng thù hận.",
-        "Cần hướng đến tha thứ, hòa giải và thuyết phục, không nuôi dưỡng lòng thù hận."
+        "Cần đưa ra pháp luật để ngăn chặn sự trả thù.",
+        "Cần đưa lên thông tin đại chúng để triệt hạ cuộc sống của đối phương.",
+        "Cần tìm đến sự giúp đỡ của bạn bè."
       ],
       "correctIndex": 0,
       "explanation": "Cần hướng đến tha thứ, hòa giải và cảm hóa, không nuôi dưỡng lòng thù hận.",
