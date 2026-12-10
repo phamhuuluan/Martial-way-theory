@@ -30,7 +30,7 @@ export function OfficialExamWrapper({
   const router = useRouter();
   const searchParams = useSearchParams();
   const sessionId = searchParams.get('session')?.trim() ?? '';
-  const candidateNumber = searchParams.get('sbd')?.trim() ?? '';
+  const candidateNumber = searchParams.get('sbd')?.trim().toUpperCase() ?? '';
   const [candidate, setCandidate] = useState<ExamCandidateSnapshot | null>(null);
   const [paperTitle, setPaperTitle] = useState(fullName);
   const [examSessionId, setExamSessionId] = useState('');
@@ -40,8 +40,11 @@ export function OfficialExamWrapper({
 
   useEffect(() => {
     let mounted = true;
+    setLoading(true);
+    setError('');
+    setCandidate(null);
     const draft = readExamDraft();
-    const draftNumber = draft?.candidate.candidateNumber?.trim() ?? '';
+    const draftNumber = draft?.candidate.candidateNumber?.trim().toUpperCase() ?? '';
     if (
       draft &&
       draft.mode === 'official' &&
@@ -115,7 +118,11 @@ export function OfficialExamWrapper({
     };
   }, [candidateNumber, rankId, router, sessionId]);
 
-  if (loading && !error) {
+  const numberMatches =
+    !!candidate && (candidate.candidateNumber ?? '').toUpperCase() === candidateNumber;
+  const sessionMatches = !sessionId || !examSessionId || examSessionId === sessionId;
+
+  if ((loading || !numberMatches || !sessionMatches) && !error) {
     return <ExamLoadingOverlay message="Đang xác định thí sinh…" />;
   }
 
@@ -134,6 +141,7 @@ export function OfficialExamWrapper({
 
   return (
     <OfficialExamSession
+      key={`${examSessionId}:${candidate.candidateNumber ?? ''}`}
       rankId={rankId}
       fullName={paperTitle}
       beltId={beltId}

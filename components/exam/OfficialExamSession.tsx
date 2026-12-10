@@ -10,6 +10,7 @@ import { ExamTimer } from '@/components/exam/ExamTimer';
 import { useExamPointerGuard } from '@/hooks/use-exam-pointer-guard';
 import { useFinePointer } from '@/hooks/use-coarse-pointer';
 import { useExamSession } from '@/hooks/use-exam-session';
+import { clearExamDraft } from '@/lib/exam-draft';
 import { isExamAnswerProvided } from '@/lib/exam-paper';
 import { exitOfficialExam, officialAttemptPath } from '@/lib/official-exam';
 import type { BeltId } from '@/types';
@@ -68,15 +69,26 @@ export function OfficialExamSession({
   const [pointerWarning, setPointerWarning] = useState(0);
   const [warningCountdown, setWarningCountdown] = useState(10);
   const [pendingLeave, setPendingLeave] = useState(false);
+  const [confirmingDiscard, setConfirmingDiscard] = useState(false);
   const [ending, setEnding] = useState(false);
+  const discardingRef = useRef(false);
   const [zone, setZone] = useState<HTMLDivElement | null>(null);
   const chipListRef = useRef<HTMLDivElement>(null);
 
   const finishLeftExam = () => {
+    if (discardingRef.current || endingRef.current) return;
     const attempt = exitOfficialExam();
     if (!attempt) return;
     setEnding(true);
     router.replace(officialAttemptPath(attempt.id));
+  };
+  const discardTurn = () => {
+    discardingRef.current = true;
+    endingRef.current = true;
+    setEnding(true);
+    setConfirmingDiscard(false);
+    clearExamDraft();
+    router.replace('/exam/official');
   };
   const finishLeftExamRef = useRef(finishLeftExam);
   finishLeftExamRef.current = finishLeftExam;
@@ -88,6 +100,7 @@ export function OfficialExamSession({
     finePointer &&
       pointerWarning === 0 &&
       !confirmingSubmit &&
+      !confirmingDiscard &&
       !pendingLeave &&
       !ending &&
       !!draft,
@@ -268,6 +281,13 @@ export function OfficialExamSession({
           >
             Nộp bài
           </Button>
+          <Button
+            variant="ghost"
+            className="mt-3 w-full"
+            onClick={() => setConfirmingDiscard(true)}
+          >
+            Hủy lượt
+          </Button>
         </div>
 
         <Modal open={pointerWarning > 0} onClose={() => setPointerWarning(0)} title="Cảnh báo">
@@ -296,6 +316,24 @@ export function OfficialExamSession({
             </Button>
             <Button variant="secondary" className="w-full" onClick={() => finishLeftExamRef.current()}>
               Kết thúc bài thi
+            </Button>
+          </div>
+        </Modal>
+
+        <Modal
+          open={confirmingDiscard}
+          onClose={() => setConfirmingDiscard(false)}
+          title="Hủy lượt thi này?"
+        >
+          <p className="mb-4 text-sm leading-relaxed text-text-secondary">
+            Bài đang làm sẽ không được lưu. Kỳ thi vẫn giữ nguyên để nhập số báo danh khác.
+          </p>
+          <div className="flex flex-col gap-3">
+            <Button variant="primary" className="w-full" onClick={() => setConfirmingDiscard(false)}>
+              Ở lại làm bài
+            </Button>
+            <Button variant="secondary" className="w-full" onClick={discardTurn}>
+              Hủy lượt
             </Button>
           </div>
         </Modal>

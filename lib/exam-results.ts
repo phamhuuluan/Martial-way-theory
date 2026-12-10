@@ -210,7 +210,7 @@ export function examResultsCallbackUrl(
   query?: ExamResultQuery
 ): string {
   const endpoint = new URL(url);
-  endpoint.searchParams.set('callback', callbackName);
+  endpoint.searchParams.set('cb', callbackName);
   if (query?.action) endpoint.searchParams.set('action', query.action);
   if (query?.id) endpoint.searchParams.set('id', query.id);
   if (query?.examSessionId) endpoint.searchParams.set('examSessionId', query.examSessionId);
@@ -220,7 +220,7 @@ export function examResultsCallbackUrl(
   return endpoint.toString();
 }
 
-function loadExamResults(url: string, query?: ExamResultQuery, timeoutMs = 20_000): Promise<unknown> {
+function loadExamResults(url: string, query?: ExamResultQuery, timeoutMs = 15_000): Promise<unknown> {
   const callbackName = `pqqExamResults_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 
   return new Promise((resolve, reject) => {
@@ -309,22 +309,45 @@ export function rosterCandidateSnapshot(found: ExamLookup): ExamCandidateSnapsho
   };
 }
 
-export async function lookupExamCandidate(
+const LOOKUP_CONNECTION_ERROR = 'Không kết nối được để tra cứu số báo danh. Hãy thử lại.';
+const lookupFlights = new Map<string, Promise<ExamLookup>>();
+
+async function lookupExamCandidateOnce(
   examSessionId: string,
   candidateNumber: string
 ): Promise<ExamLookup> {
-  const payload = await loadExamResults(requireUrl(), {
-    action: 'lookupCandidate',
-    examSessionId,
-    candidateNumber,
-  });
+  let payload: unknown;
+  try {
+    payload = await loadExamResults(requireUrl(), {
+      action: 'lookupCandidate',
+      examSessionId,
+      candidateNumber,
+    });
+  } catch {
+    throw new Error(LOOKUP_CONNECTION_ERROR);
+  }
   if (payload && typeof payload === 'object' && (payload as { ok?: unknown }).ok === false) {
     const message = text((payload as { error?: unknown }).error)?.trim();
-    throw new Error(message || LOAD_ERROR);
+    throw new Error(message || LOOKUP_CONNECTION_ERROR);
   }
   const found = parseExamLookup(payload);
   if (!found) throw new Error(INVALID_ERROR);
   return found;
+}
+
+export function lookupExamCandidate(
+  examSessionId: string,
+  candidateNumber: string
+): Promise<ExamLookup> {
+  const number = candidateNumber.trim().toUpperCase();
+  const key = `${examSessionId}\0${number}`;
+  const current = lookupFlights.get(key);
+  if (current) return current;
+  const flight = lookupExamCandidateOnce(examSessionId, number).finally(() => {
+    lookupFlights.delete(key);
+  });
+  lookupFlights.set(key, flight);
+  return flight;
 }
 
 const SESSION_LOAD_ERROR = 'Không tải được danh sách kỳ thi.';
@@ -335,6 +358,11 @@ export function rememberExamLookup(found: ExamLookup): void {
   sessionStorage.setItem(LOOKUP_MEMORY_KEY, JSON.stringify(found));
 }
 
+export function forgetExamLookup(): void {
+  if (typeof sessionStorage === 'undefined') return;
+  sessionStorage.removeItem(LOOKUP_MEMORY_KEY);
+}
+
 export function recallExamLookup(examSessionId: string, candidateNumber: string): ExamLookup | null {
   if (typeof sessionStorage === 'undefined') return null;
   const raw = sessionStorage.getItem(LOOKUP_MEMORY_KEY);
@@ -342,7 +370,12 @@ export function recallExamLookup(examSessionId: string, candidateNumber: string)
   try {
     const found = parseExamLookup({ ok: true, candidate: JSON.parse(raw) });
     if (!found) return null;
-    if (found.examSessionId !== examSessionId || found.candidateNumber !== candidateNumber) return null;
+    if (
+      found.examSessionId !== examSessionId ||
+      found.candidateNumber.toUpperCase() !== candidateNumber.trim().toUpperCase()
+    ) {
+      return null;
+    }
     return found;
   } catch {
     return null;
@@ -369,16 +402,76 @@ async function fetchExamSessionsOnce(timeoutMs: number): Promise<ExamSession[]> 
   }));
 }
 
-export async function fetchExamSessions(): Promise<ExamSession[]> {
-  return fetchExamSessionsOnce(12_000);
+const SESSION_FRESH_MS = 60_000;
+const SESSION_CACHE_KEY = 'pqq-exam-sessions-v1';
+
+interface SessionCacheEntry {
+  savedAt: number;
+  sessions: ExamSession[];
+}
+
+let sessionMemory: SessionCacheEntry | null = null;
+let sessionFlight: Promise<ExamSession[]> | null = null;
+
+function readSessionCache(): SessionCacheEntry | null {
+  if (sessionMemory) return sessionMemory;
+  if (typeof sessionStorage === 'undefined') return null;
+  try {
+    const raw = sessionStorage.getItem(SESSION_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as SessionCacheEntry;
+    if (!parsed || !Array.isArray(parsed.sessions) || typeof parsed.savedAt !== 'number') return null;
+    sessionMemory = parsed;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function writeSessionCache(sessions: ExamSession[]): void {
+  sessionMemory = { savedAt: Date.now(), sessions };
+  if (typeof sessionStorage === 'undefined') return;
+  try {
+    sessionStorage.setItem(SESSION_CACHE_KEY, JSON.stringify(sessionMemory));
+  } catch {
+    // Bộ nhớ trình duyệt đầy thì vẫn giữ bản trong bộ nhớ phiên.
+  }
+}
+
+export function peekExamSessions(): ExamSession[] | null {
+  return readSessionCache()?.sessions ?? null;
+}
+
+export function resetExamQueryCache(): void {
+  sessionMemory = null;
+  sessionFlight = null;
+  lookupFlights.clear();
+  if (typeof sessionStorage !== 'undefined') sessionStorage.removeItem(SESSION_CACHE_KEY);
+}
+
+export function isCandidateNumberQuery(value: string): boolean {
+  return /^[A-Za-z]{2,}[A-Za-z0-9-]*\d{3}$/.test(value.trim());
+}
+
+export function fetchExamSessions(options?: { refresh?: boolean }): Promise<ExamSession[]> {
+  const cached = readSessionCache();
+  const fresh = cached !== null && Date.now() - cached.savedAt < SESSION_FRESH_MS;
+  if (!options?.refresh && fresh && cached) return Promise.resolve(cached.sessions);
+  if (!sessionFlight) {
+    sessionFlight = fetchExamSessionsOnce(15_000)
+      .then((sessions) => {
+        writeSessionCache(sessions);
+        return sessions;
+      })
+      .finally(() => {
+        sessionFlight = null;
+      });
+  }
+  return sessionFlight;
 }
 
 export async function fetchExamAttemptData(id: string, timeoutMs?: number): Promise<ExamAttempt | null> {
-  const url = requireUrl();
-  const endpoint = new URL(url);
-  endpoint.searchParams.set('action', 'getAttemptData');
-  endpoint.searchParams.set('id', id);
-  const payload = await loadExamResults(endpoint.toString(), undefined, timeoutMs);
+  const payload = await loadExamResults(requireUrl(), { action: 'getAttemptData', id }, timeoutMs);
   if (
     payload &&
     typeof payload === 'object' &&

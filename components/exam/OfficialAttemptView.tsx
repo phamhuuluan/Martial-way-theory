@@ -1,13 +1,20 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useSearchParams, usePathname } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 import { AttemptReviewList } from '@/components/exam/AttemptReviewList';
 import { ExamResultDeliveryNotice } from '@/components/exam/ExamResultDeliveryNotice';
 import { getExamAttempt } from '@/lib/exam-attempts';
-import { fetchExamAttemptData } from '@/lib/exam-results';
+import { clearExamDraft } from '@/lib/exam-draft';
+import { forgetExamLookup, fetchExamAttemptData } from '@/lib/exam-results';
+import {
+  canAdvanceToNextCandidate,
+  pauseContinuousExam,
+  writeContinuousExam,
+} from '@/lib/continuous-exam';
+import { useExamResultDelivery } from '@/hooks/use-exam-result-delivery';
 import { clearOfficialExamExitRedirect } from '@/lib/official-exam';
 import {
   formatBirthDate,
@@ -17,6 +24,67 @@ import {
 import { getExamLevelName } from '@/lib/exam-config';
 import { cn } from '@/lib/utils';
 import type { ExamAttempt } from '@/types/exam';
+
+function DeskHandoff({ attempt }: { attempt: ExamAttempt }) {
+  const router = useRouter();
+  const nextRef = useRef<HTMLButtonElement>(null);
+  const { status, retry } = useExamResultDelivery(attempt.id);
+  const saved = canAdvanceToNextCandidate(status);
+  const sending = status === 'pending' || status === 'sending';
+
+  useEffect(() => {
+    if (saved) nextRef.current?.focus();
+  }, [saved]);
+
+  const goNext = () => {
+    if (!saved || !attempt.examSessionId) return;
+    writeContinuousExam({
+      examSessionId: attempt.examSessionId,
+      examSessionName: attempt.examSessionName ?? '',
+      active: true,
+    });
+    clearExamDraft();
+    forgetExamLookup();
+    router.push('/exam/official');
+  };
+
+  const goManage = () => {
+    pauseContinuousExam();
+    clearExamDraft();
+    forgetExamLookup();
+    router.push('/exam/official');
+  };
+
+  return (
+    <div className="mt-8 space-y-4">
+      <div aria-live="polite">
+        {sending && <p className="text-sm text-text-secondary">Đang lưu kết quả…</p>}
+        {saved && <p className="text-sm font-medium text-success">Đã lưu kết quả.</p>}
+        {status === 'failed' && (
+          <div>
+            <p className="text-sm text-error">Chưa lưu được kết quả. Hãy gửi lại trước khi chuyển thí sinh.</p>
+            <Button variant="secondary" className="mt-3 w-full" onClick={retry}>
+              Gửi lại
+            </Button>
+          </div>
+        )}
+      </div>
+      <Button
+        ref={nextRef}
+        variant="primary"
+        size="lg"
+        className="w-full"
+        disabled={!saved}
+        onClick={goNext}
+      >
+        Thí sinh tiếp theo
+      </Button>
+      <Button variant="secondary" className="w-full" onClick={goManage}>
+        Quay về quản lý
+      </Button>
+    </div>
+  );
+}
 
 export function OfficialAttemptView() {
   const searchParams = useSearchParams();
@@ -93,9 +161,14 @@ export function OfficialAttemptView() {
         <p className="mt-4 text-text-secondary">
           {rankName} {attempt.examSessionName ? `· ${attempt.examSessionName}` : ''}
         </p>
+        {attempt.candidate.candidateNumber && (
+          <p className="mt-3 font-display text-4xl font-bold tracking-wide">
+            {attempt.candidate.candidateNumber}
+          </p>
+        )}
+        <p className="mt-2 text-lg font-semibold">{attempt.candidate.fullName}</p>
         <p className="mt-1 text-sm text-text-muted">
           {[
-            attempt.candidate.fullName,
             formatBirthDate(attempt.candidate.dateOfBirth),
             attempt.candidate.club,
             attempt.candidate.dojo,
@@ -137,15 +210,20 @@ export function OfficialAttemptView() {
           </div>
         </div>
 
-        {!isAdmin && <ExamResultDeliveryNotice attemptId={attempt.id} />}
-
-        <div className="mt-8">
-          <Link href={isAdmin ? "/pqq-management" : "/exam/official"}>
-            <Button variant="secondary" className="w-full sm:w-auto">
-              {isAdmin ? "Về trang quản lý" : "Về mục thi"}
-            </Button>
-          </Link>
-        </div>
+        {!isAdmin && attempt.examSessionId ? (
+          <DeskHandoff attempt={attempt} />
+        ) : (
+          <>
+            {!isAdmin && <ExamResultDeliveryNotice attemptId={attempt.id} />}
+            <div className="mt-8">
+              <Link href={isAdmin ? '/pqq-management' : '/exam/official'}>
+                <Button variant="secondary" className="w-full sm:w-auto">
+                  {isAdmin ? 'Về trang quản lý' : 'Về mục thi'}
+                </Button>
+              </Link>
+            </div>
+          </>
+        )}
 
         <AttemptReviewList attempt={attempt} title="Chi tiết bài làm" />
       </div>

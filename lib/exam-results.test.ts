@@ -156,14 +156,14 @@ describe('exam results', () => {
         'https://script.google.com/macros/s/abc/exec',
         'pqqExamResults_1'
       )
-    ).toBe('https://script.google.com/macros/s/abc/exec?callback=pqqExamResults_1');
+    ).toBe('https://script.google.com/macros/s/abc/exec?cb=pqqExamResults_1');
     expect(
       examResultsCallbackUrl('https://script.google.com/macros/s/abc/exec', 'pqqExamResults_1', {
         from: '2026-09-30T17:00:00.000Z',
         to: '2026-10-01T17:00:00.000Z',
       })
     ).toBe(
-      'https://script.google.com/macros/s/abc/exec?callback=pqqExamResults_1&from=2026-09-30T17%3A00%3A00.000Z&to=2026-10-01T17%3A00%3A00.000Z'
+      'https://script.google.com/macros/s/abc/exec?cb=pqqExamResults_1&from=2026-09-30T17%3A00%3A00.000Z&to=2026-10-01T17%3A00%3A00.000Z'
     );
   });
 
@@ -226,7 +226,7 @@ describe('exam results', () => {
         candidateNumber: 'PQQ19001',
       })
     ).toBe(
-      'https://script.google.com/macros/s/abc/exec?callback=pqqExamResults_1&action=lookupCandidate&examSessionId=KT004&candidateNumber=PQQ19001'
+      'https://script.google.com/macros/s/abc/exec?cb=pqqExamResults_1&action=lookupCandidate&examSessionId=KT004&candidateNumber=PQQ19001'
     );
   });
 
