@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useSearchParams, usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 import { AttemptReviewList } from '@/components/exam/AttemptReviewList';
+import { ExamResultDeliveryNotice } from '@/components/exam/ExamResultDeliveryNotice';
 import { getExamAttempt } from '@/lib/exam-attempts';
 import { fetchExamAttemptData } from '@/lib/exam-results';
 import { clearOfficialExamExitRedirect } from '@/lib/official-exam';
@@ -14,6 +15,7 @@ import {
   formatExamTimestamp,
 } from '@/lib/exam-paper';
 import { getExamLevelName } from '@/lib/exam-config';
+import { cn } from '@/lib/utils';
 import type { ExamAttempt } from '@/types/exam';
 
 export function OfficialAttemptView() {
@@ -70,7 +72,25 @@ export function OfficialAttemptView() {
           </Link>
         </p>
         <h1 className="font-display text-3xl font-bold">Kết quả thi</h1>
-        <p className="mt-2 text-text-secondary">
+        <div
+          className={cn(
+            'mt-4 rounded-[var(--radius-md)] border px-4 py-4',
+            exited ? 'border-warning/50 bg-warning/10' : 'border-success/40 bg-success/10'
+          )}
+          role="status"
+        >
+          <p className="font-display text-xl font-semibold">
+            {exited ? 'Bài thi đã kết thúc vì rời trang' : 'Đã chốt bài thi'}
+          </p>
+          <p className="mt-1 text-sm leading-relaxed text-text-secondary">
+            {exited
+              ? 'Phần đã làm được ghi lại. Bạn không làm tiếp bài này nữa.'
+              : attempt.autoSubmitted
+                ? 'Hết giờ. Bài đã được chốt và điểm được tính ngay. Đáp án không sửa được nữa.'
+                : 'Điểm được tính ngay. Đáp án không sửa được nữa.'}
+          </p>
+        </div>
+        <p className="mt-4 text-text-secondary">
           {rankName} {attempt.examSessionName ? `· ${attempt.examSessionName}` : ''}
         </p>
         <p className="mt-1 text-sm text-text-muted">
@@ -92,8 +112,6 @@ export function OfficialAttemptView() {
                 attempt.autoSubmitted ? ' · Hết giờ, hệ thống tự nộp' : ''
               }`}
         </p>
-        <p className="mt-1 text-sm font-medium">{exited ? 'Thoát giữa chừng' : 'Đã nộp bài'}</p>
-
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           <div className="profile-card">
             <p className="profile-stat-label">Điểm</p>
@@ -103,13 +121,23 @@ export function OfficialAttemptView() {
             <p className="profile-stat-label">Thời gian làm</p>
             <p className="profile-stat-sub">{formatDuration(attempt.durationMs)}</p>
           </div>
+          <div className="profile-card">
+            <p className="profile-stat-label">Đúng</p>
+            <p className="profile-stat-sub">{attempt.correctCount} câu</p>
+          </div>
+          <div className="profile-card">
+            <p className="profile-stat-label">Sai</p>
+            <p className="profile-stat-sub">{attempt.incorrectCount} câu</p>
+          </div>
           <div className="profile-card sm:col-span-2">
             <p className="text-sm text-text-secondary">
-              Tổng {attempt.totalQuestions} câu · {attempt.correctCount} đúng · {attempt.incorrectCount} sai ·{' '}
-              {attempt.unansweredCount} chưa trả lời
+              Tổng {attempt.totalQuestions} câu
+              {attempt.unansweredCount > 0 ? ` · ${attempt.unansweredCount} chưa trả lời` : ''}
             </p>
           </div>
         </div>
+
+        {!isAdmin && <ExamResultDeliveryNotice attemptId={attempt.id} />}
 
         <div className="mt-8">
           <Link href={isAdmin ? "/pqq-management" : "/exam/official"}>

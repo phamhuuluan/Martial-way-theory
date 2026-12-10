@@ -15,6 +15,23 @@ export interface ExamResultQuery {
   from?: string;
   /** ISO exclusive upper bound on submittedAt. */
   to?: string;
+  action?: string;
+  id?: string;
+  examSessionId?: string;
+  candidateNumber?: string;
+}
+
+export interface ExamLookup {
+  examSessionId: string;
+  examSessionName: string;
+  candidateNumber: string;
+  fullName: string;
+  club: string;
+  address: string;
+  birthYear: string;
+  gender: string;
+  capDai: string;
+  rankId: string;
 }
 
 export interface ExamSession {
@@ -194,12 +211,16 @@ export function examResultsCallbackUrl(
 ): string {
   const endpoint = new URL(url);
   endpoint.searchParams.set('callback', callbackName);
+  if (query?.action) endpoint.searchParams.set('action', query.action);
+  if (query?.id) endpoint.searchParams.set('id', query.id);
+  if (query?.examSessionId) endpoint.searchParams.set('examSessionId', query.examSessionId);
+  if (query?.candidateNumber) endpoint.searchParams.set('candidateNumber', query.candidateNumber);
   if (query?.from) endpoint.searchParams.set('from', query.from);
   if (query?.to) endpoint.searchParams.set('to', query.to);
   return endpoint.toString();
 }
 
-function loadExamResults(url: string, query?: ExamResultQuery): Promise<unknown> {
+function loadExamResults(url: string, query?: ExamResultQuery, timeoutMs = 20_000): Promise<unknown> {
   const callbackName = `pqqExamResults_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 
   return new Promise((resolve, reject) => {
@@ -207,7 +228,7 @@ function loadExamResults(url: string, query?: ExamResultQuery): Promise<unknown>
     const timer = window.setTimeout(() => {
       cleanup();
       reject(new Error(LOAD_ERROR));
-    }, 20000);
+    }, Math.max(1, timeoutMs));
 
     const callbacks = window as unknown as Record<string, unknown>;
     const cleanup = () => {
@@ -229,8 +250,11 @@ function loadExamResults(url: string, query?: ExamResultQuery): Promise<unknown>
   });
 }
 
-export async function fetchExamResults(query?: ExamResultQuery): Promise<ExamResultRecord[]> {
-  const payload = await loadExamResults(requireUrl(), query);
+export async function fetchExamResults(
+  query?: ExamResultQuery,
+  timeoutMs?: number
+): Promise<ExamResultRecord[]> {
+  const payload = await loadExamResults(requireUrl(), query, timeoutMs);
   if (
     payload &&
     typeof payload === 'object' &&
@@ -246,6 +270,61 @@ export async function fetchExamResults(query?: ExamResultQuery): Promise<ExamRes
     if (error instanceof Error && error.message === INVALID_ERROR) throw error;
     throw new Error(LOAD_ERROR);
   }
+}
+
+export function parseExamLookup(payload: unknown): ExamLookup | null {
+  if (!payload || typeof payload !== 'object') return null;
+  const body = payload as { ok?: unknown; candidate?: unknown };
+  if (body.ok !== true || !body.candidate || typeof body.candidate !== 'object') return null;
+  const row = body.candidate as Record<string, unknown>;
+  const examSessionId = text(row.examSessionId)?.trim() ?? '';
+  const examSessionName = text(row.examSessionName)?.trim() ?? '';
+  const candidateNumber = text(row.candidateNumber)?.trim() ?? '';
+  const fullName = text(row.fullName)?.trim() ?? '';
+  const capDai = text(row.capDai)?.trim() ?? '';
+  const rankId = text(row.rankId)?.trim() ?? '';
+  if (!examSessionId || !candidateNumber || !fullName || !capDai || !rankId) return null;
+  return {
+    examSessionId,
+    examSessionName,
+    candidateNumber,
+    fullName,
+    club: text(row.club)?.trim() ?? '',
+    address: text(row.address)?.trim() ?? '',
+    birthYear: text(row.birthYear)?.trim() ?? '',
+    gender: text(row.gender)?.trim() ?? '',
+    capDai,
+    rankId,
+  };
+}
+
+export function rosterCandidateSnapshot(found: ExamLookup): ExamCandidateSnapshot {
+  return {
+    fullName: found.fullName,
+    dateOfBirth: found.birthYear,
+    club: found.club,
+    dojo: '',
+    coach: '',
+    candidateNumber: found.candidateNumber,
+  };
+}
+
+export async function lookupExamCandidate(
+  examSessionId: string,
+  candidateNumber: string
+): Promise<ExamLookup> {
+  const payload = await loadExamResults(requireUrl(), {
+    action: 'lookupCandidate',
+    examSessionId,
+    candidateNumber,
+  });
+  if (payload && typeof payload === 'object' && (payload as { ok?: unknown }).ok === false) {
+    const message = text((payload as { error?: unknown }).error)?.trim();
+    throw new Error(message || LOAD_ERROR);
+  }
+  const found = parseExamLookup(payload);
+  if (!found) throw new Error(INVALID_ERROR);
+  return found;
 }
 
 export async function fetchExamSessions(): Promise<ExamSession[]> {
@@ -275,12 +354,12 @@ export async function fetchExamSessions(): Promise<ExamSession[]> {
   }));
 }
 
-export async function fetchExamAttemptData(id: string): Promise<ExamAttempt | null> {
+export async function fetchExamAttemptData(id: string, timeoutMs?: number): Promise<ExamAttempt | null> {
   const url = requireUrl();
   const endpoint = new URL(url);
   endpoint.searchParams.set('action', 'getAttemptData');
   endpoint.searchParams.set('id', id);
-  const payload = await loadExamResults(endpoint.toString());
+  const payload = await loadExamResults(endpoint.toString(), undefined, timeoutMs);
   if (
     payload &&
     typeof payload === 'object' &&
@@ -325,29 +404,93 @@ function postExamResultForm(url: string, record: ExamResultRecord): Promise<void
   });
 }
 
-export function postExamResultBeacon(record: ExamResultRecord): void {
+export function postExamResultBeacon(record: ExamResultRecord): boolean {
   const url = examResultsUrl();
-  if (!url || typeof navigator === 'undefined' || typeof navigator.sendBeacon !== 'function') return;
+  if (!url || typeof navigator === 'undefined' || typeof navigator.sendBeacon !== 'function') return false;
   const body = new Blob([JSON.stringify(record)], { type: 'text/plain;charset=UTF-8' });
-  navigator.sendBeacon(url, body);
+  return navigator.sendBeacon(url, body);
+}
+
+/** Chờ bản ghi xuất hiện. API chậm trong khoảng này vẫn tính là gửi được. */
+export const EXAM_RESULT_CONFIRM_MS = 35_000;
+
+export async function pollExamResult(
+  lookup: () => Promise<boolean>,
+  options?: {
+    budgetMs?: number;
+    gapMs?: number;
+    now?: () => number;
+    sleep?: (ms: number) => Promise<void>;
+  }
+): Promise<boolean> {
+  const budgetMs = options?.budgetMs ?? EXAM_RESULT_CONFIRM_MS;
+  const gapMs = options?.gapMs ?? 1_500;
+  const now = options?.now ?? Date.now;
+  const sleep =
+    options?.sleep ??
+    ((ms: number) => new Promise<void>((resolve) => {
+      setTimeout(resolve, ms);
+    }));
+  const deadline = now() + budgetMs;
+
+  while (now() < deadline) {
+    try {
+      if (await lookup()) return true;
+    } catch {
+      // Mất mạng hoặc script quá hạn: còn thời gian thì hỏi lại.
+    }
+    const remaining = deadline - now();
+    if (remaining <= 0) break;
+    await sleep(Math.min(gapMs, remaining));
+  }
+
+  return false;
+}
+
+function resultWindow(submittedAt: string): ExamResultQuery | undefined {
+  const submitted = Date.parse(submittedAt);
+  if (!Number.isFinite(submitted)) return undefined;
+  return {
+    from: new Date(submitted - 60_000).toISOString(),
+    to: new Date(submitted + 24 * 60 * 60 * 1000).toISOString(),
+  };
+}
+
+export async function findStoredExamResult(
+  record: ExamResultRecord,
+  timeoutMs = 15_000
+): Promise<boolean> {
+  try {
+    if (await fetchExamAttemptData(record.id, timeoutMs)) return true;
+  } catch {
+    return false;
+  }
+
+  try {
+    const results = await fetchExamResults(resultWindow(record.submittedAt), timeoutMs);
+    return results.some((row) => row.id === record.id);
+  } catch {
+    return false;
+  }
 }
 
 export async function postExamResult(record: ExamResultRecord): Promise<void> {
   const url = requireUrl();
   await postExamResultForm(url, record);
 
-  const saved = await fetchExamAttemptData(record.id);
-  if (saved) return;
-
-  const submitted = Date.parse(record.submittedAt);
-  const results = await fetchExamResults(
-    Number.isFinite(submitted)
-      ? {
-          from: new Date(submitted - 60_000).toISOString(),
-          to: new Date(submitted + 24 * 60 * 60 * 1000).toISOString(),
-        }
-      : undefined
+  const deadline = Date.now() + EXAM_RESULT_CONFIRM_MS;
+  const found = await pollExamResult(
+    async () => {
+      const remaining = deadline - Date.now();
+      if (remaining <= 0) return false;
+      const saved = await fetchExamAttemptData(record.id, remaining);
+      return saved !== null;
+    },
+    { budgetMs: EXAM_RESULT_CONFIRM_MS }
   );
+  if (found) return;
+
+  const results = await fetchExamResults(resultWindow(record.submittedAt), 8_000);
   if (!results.some((row) => row.id === record.id)) {
     throw new Error(SAVE_ERROR);
   }

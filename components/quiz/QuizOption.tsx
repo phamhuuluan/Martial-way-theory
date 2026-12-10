@@ -31,9 +31,11 @@ export function QuizOption({
       type="button"
       onClick={onSelect}
       disabled={disabled}
+      aria-pressed={selected}
       className={cn(
         'quiz-option flex w-full items-start gap-4 rounded-[var(--radius-md)] border p-5 md:p-6 text-left transition-colors min-h-[60px]',
-        state === 'default' && 'border-border bg-bg-secondary hover:border-unlock/50',
+        state === 'default' && !selected && 'border-border bg-bg-secondary hover:border-unlock/50',
+        state === 'default' && selected && 'border-unlock bg-unlock/15 ring-2 ring-unlock/45',
         state === 'correct' && 'border-success bg-success/10',
         state === 'incorrect' && 'border-error bg-error/10 quiz-option--shake',
         state === 'reveal-correct' && 'border-success/50 bg-success/5',
@@ -52,10 +54,10 @@ export function QuizOption({
               ? 'bg-success/20 text-success'
             : state === 'missed-key'
               ? 'bg-unlock text-white'
-            : state === 'incorrect'
+            :           state === 'incorrect'
               ? 'bg-error text-white'
               : selected
-                ? 'bg-unlock/20 text-unlock'
+                ? 'bg-unlock text-bg-primary'
                 : 'bg-bg-elevated text-text-secondary'
         )}
       >

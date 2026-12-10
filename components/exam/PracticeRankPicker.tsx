@@ -8,6 +8,7 @@ interface PracticeRankPickerProps {
   showQuestionCount?: boolean;
   showDuration?: boolean;
   clearExitRedirect?: boolean;
+  actionLabel?: string;
 }
 
 export function PracticeRankPicker({
@@ -16,6 +17,7 @@ export function PracticeRankPicker({
   showQuestionCount = true,
   showDuration = false,
   clearExitRedirect = false,
+  actionLabel = 'Bắt đầu',
 }: PracticeRankPickerProps) {
   const groups = BELT_WORLDS.map((world) => ({
     world,
@@ -51,7 +53,7 @@ export function PracticeRankPicker({
                       <span className="mt-1 block text-sm text-text-secondary">{rank.note}</span>
                     ) : null}
                   </span>
-                  <span className="shrink-0 text-sm font-semibold text-unlock">Bắt đầu</span>
+                  <span className="shrink-0 text-sm font-semibold text-unlock">{actionLabel}</span>
                 </ExamRankLink>
               </li>
             ))}

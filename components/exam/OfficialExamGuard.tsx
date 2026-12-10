@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
+import { beaconPendingExamResults, resumeExamResultDeliveries } from '@/lib/exam-result-delivery';
 import {
   exitOfficialExam,
   isOfficialExamSessionPath,
@@ -15,9 +16,12 @@ export function OfficialExamGuard() {
   const previousPath = useRef(pathname);
 
   useEffect(() => {
+    resumeExamResultDeliveries();
     const onPageHide = () => {
-      if (!isOfficialExamSessionPath(window.location.pathname)) return;
-      exitOfficialExam({ beacon: true, rememberReload: true });
+      if (isOfficialExamSessionPath(window.location.pathname)) {
+        exitOfficialExam({ beacon: true, rememberReload: true });
+      }
+      beaconPendingExamResults();
     };
     window.addEventListener('pagehide', onPageHide);
     return () => window.removeEventListener('pagehide', onPageHide);

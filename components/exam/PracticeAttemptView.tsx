@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 import { AttemptReviewList } from '@/components/exam/AttemptReviewList';
+import { ExamResultDeliveryNotice } from '@/components/exam/ExamResultDeliveryNotice';
 import { getExamAttempt } from '@/lib/exam-attempts';
 import {
   formatBirthDate,
@@ -83,13 +84,23 @@ export function PracticeAttemptView() {
             <p className="profile-stat-label">Thời gian làm</p>
             <p className="profile-stat-sub">{formatDuration(attempt.durationMs)}</p>
           </div>
+          <div className="profile-card">
+            <p className="profile-stat-label">Đúng</p>
+            <p className="profile-stat-sub">{attempt.correctCount} câu</p>
+          </div>
+          <div className="profile-card">
+            <p className="profile-stat-label">Sai</p>
+            <p className="profile-stat-sub">{attempt.incorrectCount} câu</p>
+          </div>
           <div className="profile-card sm:col-span-2">
             <p className="text-sm text-text-secondary">
-              Tổng {attempt.totalQuestions} câu · {attempt.correctCount} đúng · {attempt.incorrectCount} sai ·{' '}
-              {attempt.unansweredCount} chưa trả lời
+              Tổng {attempt.totalQuestions} câu
+              {attempt.unansweredCount > 0 ? ` · ${attempt.unansweredCount} chưa trả lời` : ''}
             </p>
           </div>
         </div>
+
+        <ExamResultDeliveryNotice attemptId={attempt.id} />
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Button variant="primary" className="flex-1" onClick={() => setShowReview(true)}>

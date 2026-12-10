@@ -12,8 +12,8 @@
       "options": [
         "Siêng năng khổ luyện để trở thành võ sư, huấn luyện viên, góp phần truyền bá võ thuật và võ đạo.",
         "Thực hành tinh thần võ đạo của môn phái trong đời sống hằng ngày.",
-        "Siêng năng khổ luyện để trở thành võ sư, huấn luyện viên, góp phần truyền bá võ thuật hoặc võ đạo.",
-        "Chỉ thực hành tinh thần võ đạo của môn phái trong đời sống hằng ngày."
+        "Tập luyện chuyên cần trước kỳ thi.",
+        "Học thuộc lý thuyết võ đạo."
       ],
       "correctIndices": [
         0,
@@ -36,11 +36,11 @@
         "Với xã hội là người công dân tốt.",
         "Đối với Thầy Tổ môn phái phải trung thành, kính trọng.",
         "Đối với đất nước: phải có lòng yêu nước nồng nàn.",
-        "Trong gia đình chủ yếu là người cha từ, con hiếu, anh hiền, em thảo.",
+        "Thể hiện tài năng võ thuật ở bất cứ đâu.",
         "Chỉ với bạn bè giữ chữ tín, sống nghĩa tình.",
-        "Với xã hội chủ yếu là người công dân tốt.",
-        "Đối với Thầy Tổ môn phái nên trung thành, kính trọng.",
-        "Đối với đất nước: nên có lòng yêu nước nồng nàn."
+        "Đối với xã hội là người công dân chấp hành pháp luật.",
+        "Đối với Thầy Tổ chỉ kính trọng khi gặp mặt.",
+        "Đối với đất nước chỉ cần bộc lộ lòng yêu nước khi cần thiết."
       ],
       "correctIndices": [
         0,
@@ -65,10 +65,10 @@
         "Biết tu dưỡng, diệt trừ bản ngã.",
         "Biết yêu thương và chia sẻ với mọi người.",
         "Nuôi dưỡng lòng yêu nước, góp phần bảo vệ và xây dựng đất nước.",
-        "Biết phụng sự hoặc giúp đỡ mọi người.",
-        "Chỉ biết tu dưỡng, diệt trừ bản ngã.",
-        "Biết yêu thương hoặc chia sẻ với mọi người.",
-        "Nuôi dưỡng lòng yêu nước, góp phần bảo vệ hoặc xây dựng đất nước."
+        "Phụng sự, giúp đỡ những người quen biết.",
+        "Tu dưỡng khi có thời gian, điều kiện cho phép.",
+        "Chỉ yêu thương những người đối xử tốt với mình.",
+        "Khi trên 18 tuổi, thì bắt đầu nuôi dưỡng lòng yêu nước để đóng góp cho sự phát triển của đất nước"
       ],
       "correctIndices": [
         0,
@@ -89,9 +89,9 @@
       "question": "Tại sao tình đoàn kết được đề cập đến trước nhất trong một đoàn thể?",
       "options": [
         "Vì đoàn kết là yếu tố quan trọng quyết định sự vững mạnh hay tan rã của một tập thể. Khi mọi người biết đoàn kết, yêu thương và hỗ trợ nhau thì tập thể sẽ phát triển bền vững và đạt được mục tiêu chung.",
-        "Vì đoàn kết là yếu tố quan trọng quyết định sự vững mạnh hay tan rã của một tập thể. Khi mọi người biết đoàn kết, yêu thương hoặc hỗ trợ nhau thì tập thể sẽ phát triển bền vững và đạt được mục tiêu chung.",
-        "Vì đoàn kết là yếu tố quan trọng quyết định sự vững mạnh hay tan rã của một tập thể. Khi mọi người biết đoàn kết, yêu thương và hỗ trợ nhau thì tập thể sẽ phát triển ổn định và đạt được mục tiêu chung.",
-        "Vì đoàn kết chủ yếu là yếu tố quan trọng quyết định sự vững mạnh hay tan rã của một tập thể. Khi mọi người biết đoàn kết, yêu thương và hỗ trợ nhau thì tập thể sẽ phát triển bền vững và đạt được mục tiêu chung."
+        "Vì đoàn kết là cách đánh giá cho sự ổn định của một tập thể. Khi mọi người biết đoàn kết, yêu thương hoặc hỗ trợ nhau thì tập thể sẽ phát triển bền vững và đạt được mục tiêu chung.",
+        "Vì đoàn kết là yếu tố đánh giá cho sự phát triển của một tập thể. Khi mọi người biết đoàn kết, yêu thương và hỗ trợ nhau thì tập thể sẽ phát triển, từ đó tập thể sẽ làm được nhiều việc hơn.",
+        "Vì đoàn kết được cho là tiềm năng cho sự vững mạnh hay tan rã của một tập thể. Khi cá nhân tự giác biết đoàn kết, yêu thương và hỗ trợ nhau thì tập thể sẽ phát triển bền vững và đạt được mục tiêu chung."
       ],
       "correctIndex": 0,
       "explanation": "Vì đoàn kết là yếu tố quan trọng quyết định sự vững mạnh hay tan rã của một tập thể. Khi mọi người biết đoàn kết, yêu thương và hỗ trợ nhau thì tập thể sẽ phát triển bền vững và đạt được mục tiêu chung.",
@@ -109,9 +109,9 @@
         "Loại bỏ thành kiến cá nhân và lòng ích kỷ.",
         "Biết bỏ qua tự ái, thù hằn và mâu thuẫn.",
         "Khi có hiểu lầm, phải chân thành trao đổi và giải quyết trong tinh thần xây dựng, hoan hỷ.",
-        "Loại bỏ thành kiến cá nhân hoặc lòng ích kỷ.",
-        "Biết bỏ qua tự ái, thù hằn hoặc mâu thuẫn.",
-        "Khi có hiểu lầm, phải chân thành trao đổi hoặc giải quyết trong tinh thần xây dựng, hoan hỷ."
+        "Loại bỏ lòng ích kỷ, loại bỏ tham, sân, si.",
+        "Giải quyết mâu thuẫn bằng cách đưa ra pháp luật.",
+        "Khi có hiểu lầm, phải chân thành trao đổi, bảo vệ ý kiến của mình."
       ],
       "correctIndices": [
         0,
@@ -131,9 +131,9 @@
       "question": "Cho biết kỷ luật môn phái Phật Quang Quyền là gì?",
       "options": [
         "Kỷ luật môn phái Phật Quang Quyền là kỷ luật tự giác, dựa trên tinh thần tự nguyện, đoàn kết, yêu thương, tôn trọng và tin cậy lẫn nhau. Người trên phải làm gương cho người dưới noi theo; người dưới phải tự giác chấp hành. Nếu đã được nhắc nhở mà vẫn không tuân thủ thì phải chịu kỷ luật của môn phái.",
-        "Kỷ luật môn phái Phật Quang Quyền là kỷ luật tự giác, dựa trên tinh thần tự nguyện, đoàn kết, yêu thương, tôn trọng hoặc tin cậy lẫn nhau. Người trên phải làm gương cho người dưới noi theo; người dưới phải tự giác chấp hành. Nếu đã được nhắc nhở mà vẫn không tuân thủ thì phải chịu kỷ luật của môn phái.",
-        "Kỷ luật môn phái Phật Quang Quyền là kỷ luật tự giác, dựa trên tinh thần tự nguyện, đoàn kết, yêu thương, tôn trọng và tin cậy lẫn nhau. Người trên nên làm gương cho người dưới noi theo; người dưới phải tự giác chấp hành. Nếu đã được nhắc nhở mà vẫn không tuân thủ thì phải chịu kỷ luật của môn phái.",
-        "Kỷ luật môn phái Phật Quang Quyền chủ yếu là kỷ luật tự giác, dựa trên tinh thần tự nguyện, đoàn kết, yêu thương, tôn trọng và tin cậy lẫn nhau. Người trên phải làm gương cho người dưới noi theo; người dưới phải tự giác chấp hành. Nếu đã được nhắc nhở mà vẫn không tuân thủ thì phải chịu kỷ luật của môn phái."
+        "Kỷ luật môn phái Phật Quang Quyền là kỷ luật bắt buộc tất cả các võ sinh tuân thủ. Người trên phải nghiêm khắc với người dưới; người dưới phải tự giác chấp hành. Nếu đã được nhắc nhở mà vẫn không tuân thủ thì phải chịu kỷ luật của môn phái.",
+        "Kỷ luật môn phái Phật Quang Quyền là kỷ luật nghiêm khắc thể hiện sự nghiêm minh, giữ gìn nền nếp của môn phái. Người trên nên làm gương cho người dưới noi theo; người dưới phải tự giác chấp hành. Nếu đã được nhắc nhở mà vẫn không tuân thủ thì phải chịu kỷ luật của môn phái.",
+        "Kỷ luật môn phái Phật Quang Quyền chủ yếu là kỷ luật tự giác, dựa trên tinh thần tự nguyện. Người trên phải làm mẫu cho người dưới; người dưới tự nguyện thực hành làm theo."
       ],
       "correctIndex": 0,
       "explanation": "Kỷ luật môn phái Phật Quang Quyền là kỷ luật tự giác, dựa trên tinh thần tự nguyện, đoàn kết, yêu thương, tôn trọng và tin cậy lẫn nhau. Người trên phải làm gương cho người dưới... Nếu đã được nhắc nhở mà vẫn không tuân thủ thì phải chịu kỷ luật...",
@@ -149,9 +149,9 @@
       "question": "Thế nào là anh hùng cá nhân chủ nghĩa?",
       "options": [
         "Anh hùng cá nhân chủ nghĩa là người tuy có tài năng nhưng sống ích kỷ, đặt lợi ích cá nhân lên trên tập thể, thiếu tinh thần kỷ luật, không chịu tuân theo tổ chức và thường hành động theo ý riêng.",
-        "Anh hùng cá nhân chủ nghĩa là người tuy có tài năng nhưng sống ích kỷ, đặt lợi ích cá nhân lên trên tập thể, thiếu tinh thần kỷ luật, không chịu tuân theo tổ chức hoặc thường hành động theo ý riêng.",
-        "Anh hùng cá nhân chủ nghĩa chủ yếu là người tuy có tài năng nhưng sống ích kỷ, đặt lợi ích cá nhân lên trên tập thể, thiếu tinh thần kỷ luật, không chịu tuân theo tổ chức và thường hành động theo ý riêng.",
-        "Chỉ anh hùng cá nhân chủ nghĩa là người tuy có tài năng nhưng sống ích kỷ, đặt lợi ích cá nhân lên trên tập thể, thiếu tinh thần kỷ luật, không chịu tuân theo tổ chức và thường hành động theo ý riêng."
+        "Anh hùng cá nhân chủ nghĩa là tự kiêu tự đại, muốn làm theo ý mình.",
+        "Anh hùng cá nhân chủ nghĩa là người không có tài năng nhưng vẫn muốn thể hiện mình, thiếu tinh thần kỷ luật, không chịu tuân theo tổ chức và thường hành động theo ý riêng.",
+        "Anh hùng cá nhân là người có tài nhưng không có tinh thần kỷ luật, không chịu tuân theo tổ chức."
       ],
       "correctIndex": 0,
       "explanation": "Anh hùng cá nhân chủ nghĩa là người tuy có tài năng nhưng sống ích kỷ, đặt lợi ích cá nhân lên trên tập thể, thiếu tinh thần kỷ luật, không chịu tuân theo tổ chức và thường hành động theo ý riêng.",
@@ -167,9 +167,9 @@
       "question": "Cho biết danh dự của Võ sĩ là gì?",
       "options": [
         "Danh dự của võ sĩ không chỉ là danh dự cá nhân mà còn là danh dự của tập thể và môn phái. Người võ sĩ phải sống hiên ngang, cao thượng, biết bảo vệ người yếu, bênh vực lẽ phải và đặt võ đạo lên trên lòng tự ái cá nhân.",
-        "Danh dự của võ sĩ không chỉ là danh dự cá nhân mà còn là danh dự của tập thể hoặc môn phái. Người võ sĩ phải sống hiên ngang, cao thượng, biết bảo vệ người yếu, bênh vực lẽ phải và đặt võ đạo lên trên lòng tự ái cá nhân.",
-        "Danh dự của võ sĩ không chỉ là danh dự cá nhân mà còn là danh dự của tập thể và môn phái. Người võ sĩ nên sống hiên ngang, cao thượng, biết bảo vệ người yếu, bênh vực lẽ phải và đặt võ đạo lên trên lòng tự ái cá nhân.",
-        "Danh dự của võ sĩ không chỉ là danh dự cá nhân mà còn là danh dự của tập thể và môn phái. Người võ sĩ phải sống hiên ngang, cao đẹp, biết bảo vệ người yếu, bênh vực lẽ phải và đặt võ đạo lên trên lòng tự ái cá nhân."
+        "Danh dự của võ sĩ là danh dự cá nhân. Người võ sĩ phải sống hiên ngang, cao thượng, biết bảo vệ người yếu, bênh vực lẽ phải và đặt võ đạo lên trên lòng tự ái cá nhân.",
+        "Danh dự của võ sĩ không chỉ là danh dự cá nhân mà còn là danh dự của tập thể và môn phái. Người võ sĩ nên sống đóng góp nhiều hơn cho tập thể.",
+        "Danh dự của võ sĩ là danh dự cá nhân. Người võ sĩ phải sống hiên ngang, cao đẹp, biết bảo vệ người yếu, bênh vực lẽ phải và đặt võ đạo lên trên lợi ích của cá nhân mình."
       ],
       "correctIndex": 0,
       "explanation": "Danh dự của võ sĩ không chỉ là danh dự cá nhân mà còn là danh dự của tập thể và môn phái. Người võ sĩ phải sống hiên ngang, cao thượng, biết bảo vệ người yếu, bênh vực lẽ phải và đặt võ đạo lên trên lòng tự ái cá nhân.",
@@ -185,9 +185,9 @@
       "question": "Quan điểm rèn luyện võ thuật của môn sinh Phật Quang Quyền như thế nào?",
       "options": [
         "Tập luyện võ giúp tăng cường sức khỏe, giúp người tập dẻo dai... Tuy nhiên không chỉ dừng lại ở việc có sức khỏe mà người luyện võ cần phải dùng sức khỏe đó để phụng sự, và đem lại lợi ích cho cuộc đời này.",
-        "Tập luyện võ giúp tăng cường sức khỏe, giúp người tập dẻo dai... Tuy nhiên không chỉ dừng lại ở việc có sức khỏe mà người luyện võ cần phải dùng sức khỏe đó để phụng sự, hoặc đem lại lợi ích cho cuộc đời này.",
-        "Tập luyện võ giúp tăng cường sức khỏe, giúp người tập dẻo dai... Tuy nhiên không chỉ dừng lại ở việc có sức khỏe mà người luyện võ cần nên dùng sức khỏe đó để phụng sự, và đem lại lợi ích cho cuộc đời này.",
-        "Chỉ tập luyện võ giúp tăng cường sức khỏe, giúp người tập dẻo dai... Tuy nhiên không chỉ dừng lại ở việc có sức khỏe mà người luyện võ cần phải dùng sức khỏe đó để phụng sự, và đem lại lợi ích cho cuộc đời này."
+        "Tập luyện võ giúp tăng cường sức khỏe, tăng cường thể trạng... Tuy nhiên không chỉ dừng lại ở việc có sức khỏe mà người luyện võ cần phải ăn uống điều độ để giữ gìn sức khỏe.",
+        "Tập luyện võ giúp tăng cường sức khỏe, giúp người tập dẻo dai... Tuy nhiên không chỉ dừng lại ở việc có sức khỏe mà người luyện võ cần nên dùng sức khỏe đó để hưởng thụ cho bản thân mình.",
+        "Chỉ tập luyện võ khi muốn tăng cường sức khỏe, giúp người tập dẻo dai và dùng sức khỏe đó để phụng sự, và đem lại lợi ích cho cuộc đời này."
       ],
       "correctIndex": 0,
       "explanation": "Tập luyện võ giúp tăng cường sức khỏe... Tuy nhiên không chỉ dừng lại ở việc có sức khỏe mà người luyện võ cần phải dùng sức khỏe đó để phụng sự, và đem lại lợi ích cho cuộc đời này, có như thế việc rèn luyện sức khỏe bằng võ thuật mới thực sự có ý nghĩa.",
@@ -203,9 +203,9 @@
       "question": "Môn sinh Phật Quang Quyền phải rèn luyện kỹ năng chiến đấu và chiến thắng đến mức độ như thế nào?",
       "options": [
         "Môn sinh PQQ phải rèn luyện kỹ năng chiến đấu và chiến thắng đến mức độ tinh xảo nhưng thẳm sâu trong tâm hồn yêu thích sự nhường nhịn thứ tha.",
-        "Môn sinh PQQ phải rèn luyện kỹ năng chiến đấu hoặc chiến thắng đến mức độ tinh xảo nhưng thẳm sâu trong tâm hồn yêu thích sự nhường nhịn thứ tha.",
-        "Môn sinh PQQ nên rèn luyện kỹ năng chiến đấu và chiến thắng đến mức độ tinh xảo nhưng thẳm sâu trong tâm hồn yêu thích sự nhường nhịn thứ tha.",
-        "Môn sinh PQQ phải rèn luyện kỹ năng chiến đấu và chiến thắng đến mức độ thuần thục nhưng thẳm sâu trong tâm hồn yêu thích sự nhường nhịn thứ tha."
+        "Môn sinh PQQ phải rèn luyện kỹ năng chiến đấu hoặc chiến thắng đến mức độ tinh xảo, để đạt đến mức độ thượng thừa, không ai dám bắt nạt mình.",
+        "Môn sinh PQQ nên rèn luyện kỹ năng chiến đấu và chiến thắng đến mức độ tùy vào năng lực bản thân, thoải mãn nhu cầu tập luyện khi có động lực.",
+        "Môn sinh PQQ phải rèn luyện kỹ năng chiến đấu và chiến thắng đến mức độ thuần thục đến mức thẳm sâu trong tâm hồn là sự hiếu thắng."
       ],
       "correctIndex": 0,
       "explanation": "Môn sinh PQQ phải rèn luyện kỹ năng chiến đấu và chiến thắng đến mức độ tinh xảo nhưng thẳm sâu trong tâm hồn yêu thích sự nhường nhịn thứ tha.",
@@ -221,9 +221,9 @@
       "question": "Môn phái Phật Quang Quyền dùng bao nhiêu màu đai để phân cấp?",
       "options": [
         "Dùng 6 màu để phân cấp gồm: Nâu, Xanh Lam, Xanh Lục, Ðỏ, Vàng, Trắng.",
-        "Dùng 5 màu để phân cấp gồm: Nâu, Xanh Lam, Xanh Lục, Ðỏ, Vàng, Trắng.",
-        "Dùng 6 màu để phân cấp gồm: nâu đen, Xanh Lam, Xanh Lục, Ðỏ, Vàng, Trắng.",
-        "Dùng 6 màu để phân cấp gồm: Nâu, Lam, Xanh Lục, Ðỏ, Vàng, Trắng."
+        "Dùng 5 màu để phân cấp gồm: Xanh Lam, Xanh Lục, Ðỏ, Vàng, Trắng.",
+        "Dùng 6 màu để phân cấp gồm: Nâu đen, Xanh Lam, Xanh Lục, Ðỏ, Vàng, Trắng.",
+        "Dùng 6 màu để phân cấp gồm: Nâu, Lam, Lục, Hồng, Vàng, Trắng."
       ],
       "correctIndex": 0,
       "explanation": "Đai Môn phái Phật Quang Quyền dùng 6 màu để phân cấp gồm: Nâu, Xanh Lam, Xanh Lục, Ðỏ, Vàng, Trắng.",
@@ -239,9 +239,9 @@
       "question": "Đai màu Nâu trong môn phái Phật Quang Quyền có ý nghĩa gì?",
       "options": [
         "Tượng trưng cho màu áo nâu của Phật giáo Việt Nam. Biểu hiện sự giản dị, bền bỉ, khiêm cung và đời sống phạm hạnh. Là nền tảng xuyên suốt của toàn bộ hệ thống đai.",
-        "Tượng trưng cho màu áo nâu của Phật giáo Việt Nam. Biểu hiện sự giản dị, bền bỉ, khiêm cung hoặc đời sống phạm hạnh. Là nền tảng xuyên suốt của toàn bộ hệ thống đai.",
-        "Tượng trưng cho màu áo nâu của Phật giáo Việt Nam. Biểu hiện sự giản dị, bền bỉ, khiêm cung và đời sống phạm hạnh. Là trọng tâm xuyên suốt của toàn bộ hệ thống đai.",
-        "Chỉ tượng trưng cho màu áo nâu của Phật giáo Việt Nam. Biểu hiện sự giản dị, bền bỉ, khiêm cung và đời sống phạm hạnh. Là nền tảng xuyên suốt của toàn bộ hệ thống đai."
+        "Tượng trưng cho màu áo nâu của Phật giáo Việt Nam. Biểu hiện nếp sống văn hóa của môn phái. Là nền tảng xuyên suốt của toàn bộ hệ thống đai.",
+        "Tượng trưng cho màu áo nâu của đất. Thể hiện sự giản dị, gần gũi với đời sống nông dân Việt Nam. Là nền tảng xuyên suốt của toàn bộ hệ thống đai.",
+        "Tượng trưng cho màu áo nâu của đất. Thể hiện sự gắn bó sâu sắc với sự khiêm cung, giản dị của đất. Là nền tảng xuyên suốt của toàn bộ hệ thống đai."
       ],
       "correctIndex": 0,
       "explanation": "1. Nâu... Tượng trưng cho màu áo nâu của Phật giáo Việt Nam. Biểu hiện sự giản dị, bền bỉ, khiêm cung và đời sống phạm hạnh. Là nền tảng xuyên suốt của toàn bộ hệ thống đai.",
@@ -257,9 +257,9 @@
       "question": "Đai màu Xanh Lam trong môn phái Phật Quang Quyền tượng trưng cho điều gì?",
       "options": [
         "Tượng trưng cho sự mềm mại, khiêm tốn và thích nghi. Nhắc người võ sinh biết nhẫn nhịn, lắng nghe và học hỏi. Đức tính: Khiêm hạ – Nhẫn nhục.",
-        "Tượng trưng cho sự mềm mại, khiêm tốn hoặc thích nghi. Nhắc người võ sinh biết nhẫn nhịn, lắng nghe và học hỏi. Đức tính: Khiêm hạ – Nhẫn nhục.",
-        "Chỉ tượng trưng cho sự mềm mại, khiêm tốn và thích nghi. Nhắc người võ sinh biết nhẫn nhịn, lắng nghe và học hỏi. Đức tính: Khiêm hạ – Nhẫn nhục.",
-        "Tượng trưng cho sự mềm mại, khiêm tốn và thích nghi. Nhắc người võ sinh biết nhẫn nhịn, lắng nghe và học hỏi. Đức tính: Khiêm hạ – Nhẫn nhục là chính."
+        "Tượng trưng cho thanh thoát, yên bình. Nhắc người võ sinh biết nhẫn nhịn, lắng nghe và học hỏi. Đức tính: Khiêm hạ – Nhẫn nhục.",
+        "Tượng trưng cho màu của bầu trời. Nhắc người võ sinh biết yêu quý hòa bình.",
+        "Tượng trưng cho sự thanh cao, quý phái. Nhắc người võ sinh biết giữ gìn phẩm hạnh của võ sinh Phật Quang Quyền."
       ],
       "correctIndex": 0,
       "explanation": "2. Xanh Lam (Thủy – Nước) Tượng trưng cho sự mềm mại, khiêm tốn và thích nghi. Nhắc người võ sinh biết nhẫn nhịn, lắng nghe và học hỏi. Đức tính: Khiêm hạ – Nhẫn nhục.",
@@ -275,9 +275,9 @@
       "question": "Đai màu Đỏ trong môn phái Phật Quang Quyền nhắc nhở người võ sinh điều gì?",
       "options": [
         "Nhắc người võ sinh giữ ngọn lửa lý tưởng, nhưng phải biết kiểm soát nóng giận. Đức tính: Dũng cảm – Tinh tấn.",
-        "Nhắc người võ sinh giữ ngọn lửa lý tưởng, nhưng nên biết kiểm soát nóng giận. Đức tính: Dũng cảm – Tinh tấn.",
-        "Chỉ nhắc người võ sinh giữ ngọn lửa lý tưởng, nhưng phải biết kiểm soát nóng giận. Đức tính: Dũng cảm – Tinh tấn.",
-        "Nhắc người võ sinh giữ ngọn lửa lý tưởng, nhưng phải biết kiểm soát nóng giận. Đức tính: Dũng cảm – Tinh tấn là chính."
+        "Nhắc người võ sinh kiềm chế ngọn lửa sân hận. Đức tính: Dũng cảm – Tinh tấn.",
+        "Nhắc người võ sinh giữ ngọn lửa lý tưởng. Đức tính: Dũng cảm – Khiêm nhu.",
+        "Nhắc người võ sinh giữ ngọn lửa niềm tin, mục tiêu của mình. Đức tính: Dũng cảm – Bao dung."
       ],
       "correctIndex": 0,
       "explanation": "4. Đỏ (Hỏa – Lửa) Tượng trưng cho nhiệt huyết, ý chí và lòng dũng cảm. Nhắc người võ sinh giữ ngọn lửa lý tưởng, nhưng phải biết kiểm soát nóng giận. Đức tính: Dũng cảm – Tinh tấn.",
@@ -296,10 +296,10 @@
         "Võ phục môn phái có cổ áo chéo bên phải, phù hiệu môn phái ở ngực trái, bảng tên thêu dưới phù hiệu, màu bản tên theo màu cấp bậc của đai.",
         "Chưởng môn Sáng Tổ: Võ phục màu vàng đất.",
         "Chưởng môn, Phó Chưởng môn: Võ phục nâu đen, cổ áo màu vàng.",
-        "Môn phái sử dụng 2 loại võ phục: võ phục theo quy định của Liên đoàn Võ cổ truyền Việt Nam hoặc võ phục riêng của môn phái màu nâu đen.",
-        "Võ phục môn phái có cổ áo chéo bên trái, phù hiệu môn phái ở ngực trái, bảng tên thêu dưới phù hiệu, màu bản tên theo màu cấp bậc của đai.",
+        "Môn phái sử dụng 2 loại võ phục: võ phục theo quy định của Liên đoàn Võ thuật cổ truyền Việt Nam và võ phục riêng của môn phái màu đen.",
+        "Võ phục môn phái có cổ áo chéo bên trái, phù hiệu môn phái ở ngực trái, bảng tên thêu trên phù hiệu.",
         "Chưởng môn Sáng Tổ: Võ phục màu trắng đất.",
-        "Chưởng môn, Phó Chưởng môn: Võ phục nâu đen, cổ áo màu trắng."
+        "Chưởng môn, Phó Chưởng môn: Võ phục màu vàng đất."
       ],
       "correctIndices": [
         0,
@@ -320,9 +320,9 @@
       "question": "Hệ thống cấp đai của môn phái Phật Quang Quyền bao gồm bao nhiêu cấp và bậc?",
       "options": [
         "6 màu đai, 26 cấp và 5 bậc.",
-        "6 màu đai, 26 cấp hoặc 5 bậc.",
-        "5 màu đai, 26 cấp và 5 bậc.",
-        "6 màu đai, 25 cấp và 5 bậc."
+        "6 màu đai, 27 cấp hoặc 6 bậc.",
+        "6 màu đai, 25 cấp và 6 bậc.",
+        "6 màu đai, 27 cấp và 5 bậc."
       ],
       "correctIndex": 0,
       "explanation": "Môn phái Phật Quang Quyền có 6 màu đai, 26 cấp và 5 bậc...",
@@ -371,8 +371,8 @@
         "Đạo đức",
         "Khí công",
         "Thiền định",
-        "Công đức là chính.",
-        "Đạo đức là chính.",
+        "Khiêm hạ",
+        "Khí lực",
         "Nội công",
         "Thiền học"
       ],
@@ -396,8 +396,8 @@
       "options": [
         "Biết phụng sự và giúp đỡ mọi người.",
         "Biết yêu thương và chia sẻ với mọi người.",
-        "Biết phụng sự hoặc giúp đỡ mọi người.",
-        "Biết yêu thương hoặc chia sẻ với mọi người."
+        "Biết võ thuật để bảo vệ đất nước.",
+        "Biết yêu thương những người quen biết."
       ],
       "correctIndices": [
         0,
@@ -416,9 +416,9 @@
       "question": "Khi có hiểu lầm trong môn phái, môn sinh phải giải quyết thế nào?",
       "options": [
         "Phải chân thành trao đổi và giải quyết trong tinh thần xây dựng, hoan hỷ.",
-        "Phải chân thành trao đổi hoặc giải quyết trong tinh thần xây dựng, hoan hỷ.",
-        "Nên chân thành trao đổi và giải quyết trong tinh thần xây dựng, hoan hỷ.",
-        "Chỉ phải chân thành trao đổi và giải quyết trong tinh thần xây dựng, hoan hỷ."
+        "Phải chân thành trao đổi hoặc giải quyết trong tinh thần cầu tiến, dân chủ.",
+        "Nên chân thành trao đổi và giải quyết trong tinh thần vui vẻ.",
+        "Chỉ phải chân thành trao đổi và giải quyết khi bị nhắc nhở."
       ],
       "correctIndex": 0,
       "explanation": "Phải chân thành trao đổi và giải quyết trong tinh thần xây dựng, hoan hỷ.",
@@ -436,9 +436,9 @@
         "Người trên phải làm gương cho người dưới noi theo.",
         "Người dưới phải tự giác chấp hành.",
         "Nếu đã được nhắc nhở mà vẫn không tuân thủ thì phải chịu kỷ luật của môn phái.",
-        "Người trên nên làm gương cho người dưới noi theo.",
-        "Người dưới nên tự giác chấp hành.",
-        "Nếu đã được nhắc nhở mà vẫn không tuân thủ thì nên chịu kỷ luật của môn phái."
+        "Người trên hướng dẫn người dưới.",
+        "Mọi người chấp hành theo điều bắt buộc.",
+        "Nếu đã được nhắc nhở mà vẫn không tuân thủ thì tự ý rời khỏi môn phái."
       ],
       "correctIndices": [
         0,
@@ -460,9 +460,9 @@
         "Sống hiên ngang, cao thượng.",
         "Biết bảo vệ người yếu và bênh vực lẽ phải.",
         "Đặt võ đạo lên trên lòng tự ái cá nhân.",
-        "Sống hiên ngang, cao đẹp.",
-        "Biết bảo vệ người yếu hoặc bênh vực lẽ phải.",
-        "Chỉ đặt võ đạo lên trên lòng tự ái cá nhân."
+        "Sống hiên ngang, khí phách, không để ai đánh giá thấp mình.",
+        "Biết bảo vệ cái tôi của bản thân.",
+        "Phát huy tính cá nhân để bảo vệ mình."
       ],
       "correctIndices": [
         0,
@@ -482,9 +482,9 @@
       "question": "Khi nào việc rèn luyện sức khỏe bằng võ thuật mới thực sự có ý nghĩa?",
       "options": [
         "Khi người luyện võ dùng sức khỏe để phụng sự và đem lại lợi ích cho cuộc đời.",
-        "Khi người luyện võ dùng sức khỏe để phụng sự hoặc đem lại lợi ích cho cuộc đời.",
-        "Chỉ khi người luyện võ dùng sức khỏe để phụng sự và đem lại lợi ích cho cuộc đời.",
-        "Khi người luyện võ dùng sức khỏe để phụng sự và đem lại lợi ích cho cuộc đời là chính."
+        "Khi người luyện võ dùng sức khỏe để làm việc.",
+        "Khi người luyện võ dùng sức khỏe để hưởng thụ.",
+        "Khi người luyện võ dùng sức khỏe để đem lại lợi ích cho gia đình."
       ],
       "correctIndex": 0,
       "explanation": "Khi người luyện võ dùng sức khỏe để phụng sự và đem lại lợi ích cho cuộc đời.",
@@ -501,8 +501,8 @@
       "options": [
         "Không ngừng nỗ lực rèn kỹ năng chiến đấu đến mức độ tinh xảo.",
         "Giữ tinh thần nhân ái, tôn trọng con người, khiêm tốn và yêu thích sự nhường nhịn, tha thứ.",
-        "Không ngừng nỗ lực rèn kỹ năng chiến đấu đến mức độ thuần thục.",
-        "Giữ tinh thần nhân ái, tôn trọng con người, khiêm tốn hoặc yêu thích sự nhường nhịn, tha thứ."
+        "Rèn luyện lúc có thời gian rảnh rỗi.",
+        "Thể hiện mình là người có võ đối với người không tôn trọng mình."
       ],
       "correctIndices": [
         0,
@@ -521,9 +521,9 @@
       "question": "Đai Xanh Lục có ý nghĩa gì?",
       "options": [
         "Tượng trưng cho sự sinh trưởng và phát triển; nhắc người võ sinh không ngừng tiến bộ trong võ thuật và đạo đức; đức tính là Siêng năng – Vươn lên.",
-        "Tượng trưng cho sự sinh trưởng hoặc phát triển; nhắc người võ sinh không ngừng tiến bộ trong võ thuật và đạo đức; đức tính là Siêng năng – Vươn lên.",
-        "Tượng trưng cho sự sinh trưởng và phát triển; nhắc người võ sinhthường xuyên tiến bộ trong võ thuật và đạo đức; đức tính là Siêng năng – Vươn lên.",
-        "Tượng trưng cho sự sinh trưởng và phát triển; nhắc người võ sinh không ngừng tiến bộ trong võ thuật và đạo hạnh; đức tính là Siêng năng – Vươn lên."
+        "Tượng trưng cho sự sinh trưởng hoặc phát triển; thể hiện sức sống và khát khao vươn mình; đức tính là Dám nghĩ – Dám làm.",
+        "Tượng trưng cho sự sinh trưởng và phát triển; nhắc người võ sinh thường xuyên trau dồi sức khỏe; đức tính là Cần cù – Vươn lên.",
+        "Tượng trưng cho sự sinh trưởng và phát triển; nhắc người võ sinh không ngừng học tập và rèn luyện; đức tính là Chịu khó – Dám làm."
       ],
       "correctIndex": 0,
       "explanation": "Tượng trưng cho sự sinh trưởng và phát triển; nhắc người võ sinh không ngừng tiến bộ trong võ thuật và đạo đức; đức tính là Siêng năng – Vươn lên.",
@@ -539,9 +539,9 @@
       "question": "Đai Vàng có ý nghĩa gì?",
       "options": [
         "Tượng trưng cho sự vững chắc và bao dung; nhắc người võ sinh sống có trách nhiệm, đáng tin cậy và biết phụng sự; đức tính là Vững vàng – Bao dung.",
-        "Tượng trưng cho sự vững chắc hoặc bao dung; nhắc người võ sinh sống có trách nhiệm, đáng tin cậy và biết phụng sự; đức tính là Vững vàng – Bao dung.",
-        "Tượng trưng cho sự vững chắc và bao dung; nhắc người võ sinh sống có trách nhiệm, đáng tin cậy và biết phụng sự; đức tính chủ yếu là Vững vàng – Bao dung.",
-        "Chỉ tượng trưng cho sự vững chắc và bao dung; nhắc người võ sinh sống có trách nhiệm, đáng tin cậy và biết phụng sự; đức tính là Vững vàng – Bao dung."
+        "Tượng trưng cho sự bền bỉ và kiên cường; nhắc người võ sinh sống có trách nhiệm, đáng tin cậy và biết phụng sự; đức tính là Chịu khó – Bao dung.",
+        "Tượng trưng cho sự bền bỉ và mạnh mẽ; nhắc người võ sinh sống có trách nhiệm, đáng tin cậy và biết phụng sự; đức tính chủ yếu là Vững vàng – Mạnh mẽ.",
+        "Tượng trưng cho sự nhân ái và phúc hậu; nhắc người võ sinh sống yêu thương và biết phụng sự; đức tính là Cần cù – Bao dung."
       ],
       "correctIndex": 0,
       "explanation": "Tượng trưng cho sự vững chắc và bao dung; nhắc người võ sinh sống có trách nhiệm, đáng tin cậy và biết phụng sự; đức tính là Vững vàng – Bao dung.",
@@ -557,9 +557,9 @@
       "question": "Đai Trắng có ý nghĩa gì?",
       "options": [
         "Tượng trưng cho sự trong sáng, chính trực và bản lĩnh; nhắc người võ sinh giữ tâm thanh tịnh, công bằng và danh dự; đức tính là Chính trực – Thanh khiết.",
-        "Tượng trưng cho sự trong sáng, chính trực hoặc bản lĩnh; nhắc người võ sinh giữ tâm thanh tịnh, công bằng và danh dự; đức tính là Chính trực – Thanh khiết.",
-        "Tượng trưng cho sự trong sáng, chính trực và bản lĩnh; nhắc người võ sinh giữ tâm trong sạch, công bằng và danh dự; đức tính là Chính trực – Thanh khiết.",
-        "Tượng trưng cho sự trong sáng, ngay thẳng và bản lĩnh; nhắc người võ sinh giữ tâm thanh tịnh, công bằng và danh dự; đức tính là Chính trực – Thanh khiết."
+        "Tượng trưng cho sự thanh khiết, chính trực; nhắc người võ sinh giữ tâm thanh tịnh, công bằng và danh dự; đức tính là Vô ngã – Thanh khiết.",
+        "Tượng trưng cho sự thanh liêm, anh minh và bản lĩnh; nhắc người võ sinh giữ tâm vị tha, đạo đức; đức tính là Chính trực – Vô ngã.",
+        "Tượng trưng cho sự anh minh, liêm khiết; nhắc người võ sinh giữ tâm chính trực trước mọi thử thách; đức tính là Vô ngã– Thanh khiết."
       ],
       "correctIndex": 0,
       "explanation": "Tượng trưng cho sự trong sáng, chính trực và bản lĩnh; nhắc người võ sinh giữ tâm thanh tịnh, công bằng và danh dự; đức tính là Chính trực – Thanh khiết.",
@@ -575,9 +575,9 @@
       "question": "Các thành viên khác ngoài Chưởng môn Sáng Tổ, Chưởng môn và Phó Chưởng môn mặc võ phục thế nào?",
       "options": [
         "Các thành viên khác mặc võ phục nâu đen.",
-        "Chỉ các thành viên khác mặc võ phục nâu đen.",
-        "Các thành viên khác mặc võ phục nâu đen là chính.",
-        "Các thành viên khác mặc võ phục nâu đen là trọng tâm."
+        "Các thành viên khác mặc võ phục vàng đất.",
+        "Các thành viên khác mặc võ phục màu trắng.",
+        "Các thành viên khác mặc võ phục vàng đen."
       ],
       "correctIndex": 0,
       "explanation": "Các thành viên khác mặc võ phục nâu đen.",
@@ -593,9 +593,9 @@
       "question": "Bậc Sơ đẳng trong hệ thống cấp đai gồm những nội dung chính nào?",
       "options": [
         "Bậc Sơ đẳng từ cấp 1 đến cấp 8, gồm Lam đai cấp 1 đến cấp 4 và Lục đai cấp 5 đến cấp 8; danh xưng là Võ sinh.",
-        "Bậc Sơ đẳng từ cấp 1 đến cấp 8, gồm Lam đai cấp 1 đến cấp 4 hoặc Lục đai cấp 5 đến cấp 8; danh xưng là Võ sinh.",
-        "Bậc sơ cấp từ cấp 1 đến cấp 8, gồm Lam đai cấp 1 đến cấp 4 và Lục đai cấp 5 đến cấp 8; danh xưng là Võ sinh.",
-        "Bậc Sơ đẳng từ cấp 1 đến cấp 8, gồm Lam đai cấp 1 đến cấp 4 và Lục đai cấp 5 đến cấp 8; danh xưng chủ yếu là Võ sinh."
+        "Bậc Sơ đẳng từ cấp 1 đến cấp 9, gồm Lam đai cấp 1 đến cấp 5 hoặc Lục đai cấp 6 đến cấp 9; danh xưng là Võ sinh.",
+        "Bậc sơ cấp từ cấp 1 đến cấp 8, gồm Lam đai cấp 1 đến cấp 4 và Lục đai cấp 5 đến cấp 8; danh xưng là Môn sinh.",
+        "Bậc Sơ đẳng từ cấp 1 đến cấp 9, gồm Lam đai cấp 1 đến cấp 5 và Lục đai cấp 6 đến cấp 9; danh xưng chủ yếu là Môn sinh."
       ],
       "correctIndex": 0,
       "explanation": "Bậc Sơ đẳng từ cấp 1 đến cấp 8, gồm Lam đai cấp 1 đến cấp 4 và Lục đai cấp 5 đến cấp 8; danh xưng là Võ sinh.",
@@ -611,9 +611,9 @@
       "question": "Bậc Trung đẳng gồm các cấp đai nào?",
       "options": [
         "Bậc Trung đẳng từ cấp 9 đến cấp 16, gồm Hồng đai cấp 9 đến cấp 12 và Hoàng đai cấp 13 đến cấp 16.",
-        "Bậc Trung đẳng từ cấp 9 đến cấp 16, gồm Hồng đai cấp 9 đến cấp 12 hoặc Hoàng đai cấp 13 đến cấp 16.",
-        "Bậc trung cấp từ cấp 9 đến cấp 16, gồm Hồng đai cấp 9 đến cấp 12 và Hoàng đai cấp 13 đến cấp 16.",
-        "Chỉ bậc Trung đẳng từ cấp 9 đến cấp 16, gồm Hồng đai cấp 9 đến cấp 12 và Hoàng đai cấp 13 đến cấp 16."
+        "Bậc Trung đẳng từ cấp 10 đến cấp 17, gồm Hồng đai cấp 10 đến cấp 13 hoặc Hoàng đai cấp 14 đến cấp 17.",
+        "Bậc trung cấp từ cấp 9 đến cấp 16, gồm Hoàng đai cấp 9 đến cấp 12 và Hồng đai cấp 13 đến cấp 16.",
+        "Bậc Trung đẳng từ cấp 9 đến cấp 16, gồm Hoàng đai cấp 9 đến cấp 12 và Bạch đai cấp 13 đến cấp 16."
       ],
       "correctIndex": 0,
       "explanation": "Bậc Trung đẳng từ cấp 9 đến cấp 16, gồm Hồng đai cấp 9 đến cấp 12 và Hoàng đai cấp 13 đến cấp 16.",
@@ -629,9 +629,9 @@
       "question": "Chuẩn Bạch đai và Bạch đai ở bậc Cao đẳng tương ứng cấp, đẳng và danh xưng nào?",
       "options": [
         "Chuẩn Bạch đai là cấp 17, 5 đẳng, danh xưng Chuẩn võ sư; Bạch đai là cấp 18, 6 đẳng, danh xưng Võ sư.",
-        "Chuẩn Bạch đai chủ yếu là cấp 17, 5 đẳng, danh xưng Chuẩn võ sư; Bạch đai là cấp 18, 6 đẳng, danh xưng Võ sư.",
-        "Chỉ chuẩn Bạch đai là cấp 17, 5 đẳng, danh xưng Chuẩn võ sư; Bạch đai là cấp 18, 6 đẳng, danh xưng Võ sư.",
-        "Chuẩn Bạch đai là cấp 17, 5 đẳng, danh xưng Chuẩn võ sư; Bạch đai là cấp 18, 6 đẳng, danh xưng Võ sư là chính."
+        "Chuẩn Bạch đai chủ yếu là cấp 17, 4 đẳng, danh xưng Chuẩn võ sư; Bạch đai là cấp 18, 5 đẳng, danh xưng Võ sư.",
+        "Chỉ chuẩn Bạch đai là cấp 17, 5 đẳng, danh xưng Võ sư; Bạch đai là cấp 18, 6 đẳng, danh xưng Võ sư cao cấp.",
+        "Chuẩn Bạch đai là cấp 17, 4 đẳng, danh xưng Võ sư; Bạch đai là cấp 18, 5 đẳng, danh xưng Võ sư cao cấp."
       ],
       "correctIndex": 0,
       "explanation": "Chuẩn Bạch đai là cấp 17, 5 đẳng, danh xưng Chuẩn võ sư; Bạch đai là cấp 18, 6 đẳng, danh xưng Võ sư.",
@@ -647,9 +647,9 @@
       "question": "Bạch đai đệ nhất, đệ nhị và đệ tam cấp tương ứng với các cấp nào?",
       "options": [
         "Bạch đai đệ nhất là cấp 19, đệ nhị là cấp 20 và đệ tam là cấp 21.",
-        "Bạch đai đệ nhất là cấp 19, đệ nhị là cấp 20 hoặc đệ tam là cấp 21.",
-        "Bạch đai đệ nhất là cấp 18, đệ nhị là cấp 20 và đệ tam là cấp 21.",
-        "Bạch đai đệ nhất là cấp 19, đệ nhị là cấp 19 và đệ tam là cấp 21."
+        "Bạch đai đệ nhất là cấp 20, đệ nhị là cấp 21 và đệ tam là cấp 22.",
+        "Bạch đai đệ nhất là cấp 18, đệ nhị là cấp 19 và đệ tam là cấp 20.",
+        "Bạch đai đệ nhất là cấp 17, đệ nhị là cấp 18 và đệ tam là cấp 19."
       ],
       "correctIndex": 0,
       "explanation": "Bạch đai đệ nhất là cấp 19, đệ nhị là cấp 20 và đệ tam là cấp 21.",
@@ -665,9 +665,9 @@
       "question": "Phó Chưởng môn và Chưởng môn sử dụng đai nào?",
       "options": [
         "Phó Chưởng môn dùng Bạch đai tứ sắc; Chưởng môn dùng Bạch đai ngũ sắc, có tua ngũ sắc.",
-        "Phó Chưởng môn dùng Bạch đai ngũ sắc; Chưởng môn dùng Bạch đai ngũ sắc, có tua ngũ sắc.",
-        "Phó Chưởng môn dùng Bạch đai tứ sắc; Chưởng môn dùng Bạch đai tứ sắc, có tua ngũ sắc.",
-        "Chỉ phó Chưởng môn dùng Bạch đai tứ sắc; Chưởng môn dùng Bạch đai ngũ sắc, có tua ngũ sắc."
+        "Phó Chưởng môn dùng Bạch đai ngũ sắc; Chưởng môn dùng Bạch đai ngũ sắc.",
+        "Phó Chưởng môn dùng Bạch đai tứ sắc có tua trắng; Chưởng môn dùng Bạch đai ngũ sắc, có tua trắng.",
+        "Phó Chưởng môn dùng Bạch đai tứ sắc có tua trắng; Chưởng môn dùng Bạch đai ngũ sắc, có tua ngũ sắc."
       ],
       "correctIndex": 0,
       "explanation": "Phó Chưởng môn dùng Bạch đai tứ sắc; Chưởng môn dùng Bạch đai ngũ sắc, có tua ngũ sắc.",
@@ -683,9 +683,9 @@
       "question": "Hình tròn và nền vàng đất của biểu tượng môn phái mang ý nghĩa gì?",
       "options": [
         "Hình tròn tượng trưng cho bánh xe Chuyển Pháp Luân của Phật giáo; nền vàng đất biểu trưng cho sự cao quý, thanh tịnh và tinh thần Phật giáo.",
-        "Hình tròn tượng trưng cho bánh xe Chuyển Pháp Luân của Phật giáo; nền vàng đất biểu trưng cho sự cao quý, thanh tịnh hoặc tinh thần Phật giáo.",
-        "Hình tròn tượng trưng cho bánh xe Chuyển Pháp Luân của Phật giáo; nền vàng đất biểu trưng cho sự cao quý, trong sạch và tinh thần Phật giáo.",
-        "Chỉ hình tròn tượng trưng cho bánh xe Chuyển Pháp Luân của Phật giáo; nền vàng đất biểu trưng cho sự cao quý, thanh tịnh và tinh thần Phật giáo."
+        "Hình tròn tượng trưng cho bánh xe Chuyển Pháp Luân của Phật giáo; nền vàng đất biểu trưng cho sự gần gũi với đời sống nông thông.",
+        "Hình tròn tượng trưng cho bánh xe Chuyển Pháp Luân của Phật giáo; nền vàng đất biểu trưng cho sự thanh khiết, bình dị, tinh thần Phật Giáo.",
+        "Chỉ hình tròn tượng trưng cho bánh xe Chuyển Pháp Luân của Phật giáo; nền vàng đất biểu trưng cho sự khiêm hạ."
       ],
       "correctIndex": 0,
       "explanation": "Hình tròn tượng trưng cho bánh xe Chuyển Pháp Luân của Phật giáo; nền vàng đất biểu trưng cho sự cao quý, thanh tịnh và tinh thần Phật giáo.",
@@ -701,9 +701,9 @@
       "question": "Tám hình elip trong biểu tượng còn tượng trưng cho điều gì?",
       "options": [
         "Tám hình elip tượng trưng cho Bát Chánh Đạo, con đường tu tập chân chính của môn sinh Phật Quang Quyền phải thực hành.",
-        "Tám hình elip tượng trưng cho Bát Chánh Đạo, con đường tu tập chân chính của môn sinh Phật Quang Quyền nên thực hành.",
-        "Tám hình elip tượng trưng cho Bát Chánh Đạo, con đường tu tập tích cực của môn sinh Phật Quang Quyền phải thực hành.",
-        "Tám hình elip tượng trưng cho Chánh Đạo, con đường tu tập chân chính của môn sinh Phật Quang Quyền phải thực hành."
+        "Tám hình elip tượng trưng cho Tám kỹ thuật căn bản mà người theo học phải hội tụ.",
+        "Tám hình elip tượng trưng cho Tám kỹ thuật bí truyền mà người học hướng đến.",
+        "Tám hình elip tượng trưng cho Chánh Đạo trong Bát Chánh Đạo."
       ],
       "correctIndex": 0,
       "explanation": "Tám hình elip tượng trưng cho Bát Chánh Đạo, con đường tu tập chân chính của môn sinh Phật Quang Quyền phải thực hành.",

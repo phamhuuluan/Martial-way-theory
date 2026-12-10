@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 import {
   ADMIN_EXAM_CANDIDATE,
   examResultsCallbackUrl,
+  parseExamLookup,
   parseExamResults,
+  pollExamResult,
+  rosterCandidateSnapshot,
   toExamResultRecord,
 } from '@/lib/exam-results';
 import type { ExamAttempt } from '@/types/exam';
@@ -170,5 +173,88 @@ describe('exam results', () => {
     expect(() => parseExamResults({ results: [{ id: 'x' }] })).toThrow(
       'Dữ liệu kết quả không hợp lệ.'
     );
+  });
+
+  it('accepts a lookup that succeeds inside the wait, including after errors', async () => {
+    let now = 0;
+    let calls = 0;
+    const found = await pollExamResult(
+      async () => {
+        calls += 1;
+        if (calls === 1) throw new Error('offline');
+        return calls >= 3;
+      },
+      {
+        budgetMs: 10_000,
+        gapMs: 1_000,
+        now: () => now,
+        sleep: async (ms) => {
+          now += ms;
+        },
+      }
+    );
+    expect(found).toBe(true);
+    expect(calls).toBe(3);
+    expect(now).toBe(2_000);
+  });
+
+  it('stops when the lookup never succeeds before the budget', async () => {
+    let now = 0;
+    let calls = 0;
+    const found = await pollExamResult(
+      async () => {
+        calls += 1;
+        now += 12_000;
+        return false;
+      },
+      {
+        budgetMs: 30_000,
+        gapMs: 1_000,
+        now: () => now,
+        sleep: async () => {},
+      }
+    );
+    expect(found).toBe(false);
+    expect(calls).toBe(3);
+  });
+
+  it('builds a candidate lookup url inside one exam session', () => {
+    expect(
+      examResultsCallbackUrl('https://script.google.com/macros/s/abc/exec', 'pqqExamResults_1', {
+        action: 'lookupCandidate',
+        examSessionId: 'KT004',
+        candidateNumber: 'PQQ19001',
+      })
+    ).toBe(
+      'https://script.google.com/macros/s/abc/exec?callback=pqqExamResults_1&action=lookupCandidate&examSessionId=KT004&candidateNumber=PQQ19001'
+    );
+  });
+
+  it('reads a roster lookup and keeps the sheet birth year', () => {
+    const found = parseExamLookup({
+      ok: true,
+      candidate: {
+        examSessionId: 'KT004',
+        examSessionName: 'Kỳ thi sơ đẳng, trung đẳng - CLB Vũ Minh',
+        candidateNumber: 'PQQ19001',
+        fullName: 'Đoàn Anh Khoa',
+        club: 'CLB Trung Minh',
+        address: 'Hà Nội',
+        birthYear: '2015',
+        gender: 'Nam',
+        capDai: 'Cấp 0 - Tự Vệ Nâu Đai',
+        rankId: 'nau',
+      },
+    });
+    expect(found?.rankId).toBe('nau');
+    expect(rosterCandidateSnapshot(found!)).toMatchObject({
+      fullName: 'Đoàn Anh Khoa',
+      dateOfBirth: '2015',
+      club: 'CLB Trung Minh',
+      dojo: '',
+      coach: '',
+      candidateNumber: 'PQQ19001',
+    });
+    expect(parseExamLookup({ ok: false, error: 'Không tìm thấy số báo danh trong kỳ thi này.' })).toBeNull();
   });
 });

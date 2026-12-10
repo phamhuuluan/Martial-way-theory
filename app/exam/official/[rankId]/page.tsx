@@ -1,5 +1,7 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { ExamLoadingOverlay } from '@/components/exam/ExamLoadingOverlay';
 import { OfficialExamWrapper } from '@/components/exam/OfficialExamWrapper';
 import { getExamConfig, getExamLevelName } from '@/lib/exam-config';
 import { getExamBank, listOfficialCatalog } from '@/lib/exam-bank';
@@ -29,13 +31,15 @@ export default async function OfficialRankPage({ params }: Props) {
   }
 
   return (
-    <OfficialExamWrapper
-      rankId={rankId}
-      fullName={getExamLevelName(rankId)}
-      beltId={config.beltId}
-      durationMinutes={config.durationMinutes}
-      questionCount={config.questionCount}
-      questions={bank.questions}
-    />
+    <Suspense fallback={<ExamLoadingOverlay message="Đang xác định thí sinh…" />}>
+      <OfficialExamWrapper
+        rankId={rankId}
+        fullName={getExamLevelName(rankId)}
+        beltId={config.beltId}
+        durationMinutes={config.durationMinutes}
+        questionCount={config.questionCount}
+        questions={bank.questions}
+      />
+    </Suspense>
   );
 }
