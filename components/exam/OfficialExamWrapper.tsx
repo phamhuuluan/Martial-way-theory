@@ -6,7 +6,7 @@ import { OfficialExamSession } from './OfficialExamSession';
 import { ExamLoadingOverlay } from '@/components/exam/ExamLoadingOverlay';
 import { Button } from '@/components/ui/Button';
 import { readExamDraft } from '@/lib/exam-draft';
-import { lookupExamCandidate, rosterCandidateSnapshot } from '@/lib/exam-results';
+import { lookupExamCandidate, recallExamLookup, rosterCandidateSnapshot } from '@/lib/exam-results';
 import type { BeltId } from '@/types';
 import type { ExamBankQuestion, ExamCandidateSnapshot } from '@/types/exam';
 
@@ -60,6 +60,28 @@ export function OfficialExamWrapper({
 
     if (!sessionId || !candidateNumber) {
       router.replace('/exam/official');
+      return () => {
+        mounted = false;
+      };
+    }
+
+    const remembered = recallExamLookup(sessionId, candidateNumber);
+    if (remembered) {
+      if (remembered.rankId !== rankId) {
+        const params = new URLSearchParams({
+          session: remembered.examSessionId,
+          sbd: remembered.candidateNumber,
+        });
+        router.replace(`/exam/official/${remembered.rankId}?${params.toString()}`);
+        return () => {
+          mounted = false;
+        };
+      }
+      setCandidate(rosterCandidateSnapshot(remembered));
+      setPaperTitle(remembered.capDai);
+      setExamSessionId(remembered.examSessionId);
+      setExamSessionName(remembered.examSessionName);
+      setLoading(false);
       return () => {
         mounted = false;
       };
