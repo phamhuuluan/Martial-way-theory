@@ -20,6 +20,8 @@
  * action=getExamSessions trả về exam_sessions, gồm cột rosterSheet nếu có.
  * action=lookupCandidate&examSessionId=&candidateNumber= tra số báo danh
  * trong đúng sheet rosterSheet của kỳ đó, rồi map cấp đai qua belt_rank_map.
+ * Danh sách kỳ thi, bảng đai và từng roster được nhớ 60 giây. Lần tra cứu
+ * sau không đọc lại spreadsheet. Sửa sheet thì chờ hết 60 giây hoặc deploy lại.
  * Sheet rosterSheet là danh sách thí sinh, không phải sheet kết quả.
  * action=getAttemptData&id=... tìm trong sheet kỳ thi, rồi tới exam_results.
  *
@@ -452,10 +454,12 @@ function moveLegacy(book) {
 }
 
 function migrateLegacy(book) {
+  if (scriptCacheGet('legacy-migrated-v1')) return;
   var lock = LockService.getScriptLock();
-  if (!lock.tryLock(10000)) return;
+  if (!lock.tryLock(3000)) return;
   try {
     moveLegacy(book);
+    scriptCachePut('legacy-migrated-v1', true);
   } finally {
     lock.releaseLock();
   }
@@ -600,6 +604,122 @@ function columnIndex(header, name) {
   return -1;
 }
 
+function scriptCacheGet(key) {
+  try {
+    var raw = CacheService.getScriptCache().get(key);
+    return raw ? JSON.parse(raw) : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+function scriptCachePut(key, value) {
+  try {
+    var raw = JSON.stringify(value);
+    if (raw.length > 90000) return;
+    CacheService.getScriptCache().put(key, raw, 60);
+  } catch (error) {}
+}
+
+function sessionCatalog(book) {
+  var cached = scriptCacheGet('exam-sessions-v1');
+  if (cached) return cached;
+  if (!book) book = openBook();
+  var sheet = sheetByName(book, SESSIONS);
+  var list = [];
+  if (sheet) {
+    var values = sheet.getDataRange().getValues();
+    var header = values.length ? values[0].map(text) : [];
+    var idCol = header.indexOf('id');
+    var nameCol = header.indexOf('name');
+    var statusCol = header.indexOf('status');
+    var createdCol = header.indexOf('createdAt');
+    var rosterCol = header.indexOf('rosterSheet');
+    for (var i = 1; i < values.length; i++) {
+      var id = idCol >= 0 ? text(values[i][idCol]) : '';
+      if (!id) continue;
+      list.push({
+        id: id,
+        name: nameCol >= 0 ? text(values[i][nameCol]) : '',
+        status:
+          statusCol >= 0 &&
+          (values[i][statusCol] === true || String(values[i][statusCol]).toUpperCase() === 'TRUE'),
+        createdAt: createdCol >= 0 ? text(values[i][createdCol]) : '',
+        rosterSheet: rosterCol >= 0 ? text(values[i][rosterCol]) : '',
+      });
+    }
+  }
+  scriptCachePut('exam-sessions-v1', list);
+  return list;
+}
+
+function beltCatalog(book) {
+  var cached = scriptCacheGet('belt-map-v1');
+  if (cached) return cached;
+  if (!book) book = openBook();
+  var catalog = { map: {}, bad: {} };
+  var sheet = sheetByName(book, BELT_MAP);
+  var values = sheet ? sheet.getDataRange().getValues() : [];
+  var header = values.length ? values[0].map(text) : [];
+  var rankCol = header.indexOf('rankId');
+  var capCol = header.indexOf('capDai');
+  if (rankCol >= 0 && capCol >= 0) {
+    for (var i = 1; i < values.length; i++) {
+      var cap = text(values[i][capCol]);
+      var rankId = text(values[i][rankCol]);
+      if (!cap || !rankId) continue;
+      if (catalog.map[cap] && catalog.map[cap] !== rankId) {
+        catalog.bad[cap] = true;
+        continue;
+      }
+      catalog.map[cap] = rankId;
+    }
+  }
+  scriptCachePut('belt-map-v1', catalog);
+  return catalog;
+}
+
+function rosterCatalog(book, sheetName) {
+  var key = 'roster-v1:' + sheetName;
+  var cached = scriptCacheGet(key);
+  if (cached) return cached;
+  if (!book) book = openBook();
+  var sheet = sheetByName(book, sheetName);
+  if (!sheet) return null;
+  var values = sheet.getDataRange().getValues();
+  if (values.length < 2) return { error: 'empty' };
+  var header = values[0].map(text);
+  var sbdCol = columnIndex(header, 'SỐ BÁO DANH');
+  var nameCol = columnIndex(header, 'HỌ TÊN');
+  var clubCol = columnIndex(header, 'CÂU LẠC BỘ');
+  var addressCol = columnIndex(header, 'ĐỊA CHỈ');
+  var yearCol = columnIndex(header, 'NĂM SINH');
+  var genderCol = columnIndex(header, 'GIỚI TÍNH');
+  var beltCol = columnIndex(header, 'CẤP ĐAI HIỆN TẠI');
+  if (sbdCol < 0 || nameCol < 0 || beltCol < 0) return { error: 'columns' };
+  var rows = {};
+  var dups = {};
+  for (var i = 1; i < values.length; i++) {
+    var number = text(values[i][sbdCol]);
+    if (!number) continue;
+    if (rows[number]) {
+      dups[number] = true;
+      continue;
+    }
+    rows[number] = {
+      fullName: text(values[i][nameCol]),
+      club: clubCol >= 0 ? text(values[i][clubCol]) : '',
+      address: addressCol >= 0 ? text(values[i][addressCol]) : '',
+      birthYear: yearCol >= 0 ? text(values[i][yearCol]) : '',
+      gender: genderCol >= 0 ? text(values[i][genderCol]) : '',
+      capDai: text(values[i][beltCol]),
+    };
+  }
+  var catalog = { rows: rows, dups: dups };
+  scriptCachePut(key, catalog);
+  return catalog;
+}
+
 function rankForCap(book, capDai) {
   var sheet = sheetByName(book, BELT_MAP);
   if (!sheet || sheet.getLastRow() < 2) return '';
@@ -619,42 +739,52 @@ function rankForCap(book, capDai) {
   return found;
 }
 
+function findSession(sessions, sessionId) {
+  for (var i = 0; i < sessions.length; i++) {
+    if (sessions[i].id === sessionId) return sessions[i];
+  }
+  return null;
+}
+
 function lookupCandidate(book, sessionId, candidateNumber) {
   if (!sessionId) return { ok: false, error: 'Thiếu kỳ thi.' };
   if (!candidateNumber) return { ok: false, error: 'Thiếu số báo danh.' };
-  loadSessions(book, false);
-  var session = book.byId[sessionId] || null;
+  var sessions = scriptCacheGet('exam-sessions-v1');
+  var session = sessions ? findSession(sessions, sessionId) : null;
+  var roster = session && session.rosterSheet ? scriptCacheGet('roster-v1:' + session.rosterSheet) : null;
+  var belts = scriptCacheGet('belt-map-v1');
+  if (!sessions || (session && session.rosterSheet && !roster) || !belts) {
+    if (!book) book = openBook();
+    if (!sessions) {
+      sessions = sessionCatalog(book);
+      session = findSession(sessions, sessionId);
+      roster = session && session.rosterSheet ? scriptCacheGet('roster-v1:' + session.rosterSheet) : null;
+    }
+  }
   if (!session) return { ok: false, error: 'Không tìm thấy kỳ thi.' };
   if (!session.status) return { ok: false, error: 'Kỳ thi chưa mở.' };
   if (!session.rosterSheet) return { ok: false, error: 'Kỳ thi chưa có danh sách thí sinh.' };
-  var sheet = sheetByName(book, session.rosterSheet);
-  if (!sheet || sheet.getLastRow() < 2) return { ok: false, error: 'Không tìm thấy danh sách thí sinh của kỳ thi.' };
+  if (!roster) {
+    if (!book) book = openBook();
+    roster = rosterCatalog(book, session.rosterSheet);
+  }
+  if (!belts) {
+    if (!book) book = openBook();
+    belts = beltCatalog(book);
+  }
 
-  var header = headerNames(book, sheet);
-  var sbdCol = columnIndex(header, 'SỐ BÁO DANH');
-  var nameCol = columnIndex(header, 'HỌ TÊN');
-  var clubCol = columnIndex(header, 'CÂU LẠC BỘ');
-  var addressCol = columnIndex(header, 'ĐỊA CHỈ');
-  var yearCol = columnIndex(header, 'NĂM SINH');
-  var genderCol = columnIndex(header, 'GIỚI TÍNH');
-  var beltCol = columnIndex(header, 'CẤP ĐAI HIỆN TẠI');
-  if (sbdCol < 0 || nameCol < 0 || beltCol < 0) {
+  if (!roster || roster.error === 'empty') {
+    return { ok: false, error: 'Không tìm thấy danh sách thí sinh của kỳ thi.' };
+  }
+  if (roster.error === 'columns') {
     return { ok: false, error: 'Danh sách thí sinh thiếu cột số báo danh, họ tên hoặc cấp đai.' };
   }
+  if (roster.dups[candidateNumber]) return { ok: false, error: 'Số báo danh bị trùng trong kỳ thi này.' };
+  var row = roster.rows[candidateNumber];
+  if (!row) return { ok: false, error: 'Không tìm thấy số báo danh trong kỳ thi này.' };
 
-  var height = sheet.getLastRow() - 1;
-  var values = sheet.getRange(2, 1, height, header.length).getValues();
-  var matches = [];
-  for (var i = 0; i < values.length; i++) {
-    if (text(values[i][sbdCol]) === candidateNumber) matches.push(values[i]);
-  }
-  if (!matches.length) return { ok: false, error: 'Không tìm thấy số báo danh trong kỳ thi này.' };
-  if (matches.length > 1) return { ok: false, error: 'Số báo danh bị trùng trong kỳ thi này.' };
-
-  var row = matches[0];
-  var capDai = text(row[beltCol]);
-  var rankId = rankForCap(book, capDai);
-  if (rankId === null) return { ok: false, error: 'Cấp đai đang map tới nhiều rankId.' };
+  if (belts.bad[row.capDai]) return { ok: false, error: 'Cấp đai đang map tới nhiều rankId.' };
+  var rankId = belts.map[row.capDai] || '';
   if (!rankId) return { ok: false, error: 'Cấp đai chưa có trong belt_rank_map.' };
 
   return {
@@ -663,12 +793,12 @@ function lookupCandidate(book, sessionId, candidateNumber) {
       examSessionId: session.id,
       examSessionName: session.name,
       candidateNumber: candidateNumber,
-      fullName: text(row[nameCol]),
-      club: clubCol >= 0 ? text(row[clubCol]) : '',
-      address: addressCol >= 0 ? text(row[addressCol]) : '',
-      birthYear: yearCol >= 0 ? text(row[yearCol]) : '',
-      gender: genderCol >= 0 ? text(row[genderCol]) : '',
-      capDai: capDai,
+      fullName: row.fullName,
+      club: row.club,
+      address: row.address,
+      birthYear: row.birthYear,
+      gender: row.gender,
+      capDai: row.capDai,
       rankId: rankId,
     },
   };
@@ -679,12 +809,11 @@ function doGet(e) {
     var params = e && e.parameter ? e.parameter : {};
     var action = text(params.action);
     if (action === 'getExamSessions') {
-      return respond({ ok: true, examSessions: loadSessions(openBook(), true) }, e);
+      return respond({ ok: true, examSessions: sessionCatalog(null) }, e);
     }
     if (action === 'lookupCandidate') {
-      var book = openBook();
       return respond(
-        lookupCandidate(book, text(params.examSessionId), text(params.candidateNumber)),
+        lookupCandidate(null, text(params.examSessionId), text(params.candidateNumber)),
         e
       );
     }

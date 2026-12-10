@@ -327,23 +327,38 @@ export async function lookupExamCandidate(
   return found;
 }
 
-export async function fetchExamSessions(): Promise<ExamSession[]> {
-  const url = requireUrl();
-  const endpoint = new URL(url);
-  endpoint.searchParams.set('action', 'getExamSessions');
-  const payload = await loadExamResults(endpoint.toString());
-  if (
-    payload &&
-    typeof payload === 'object' &&
-    'ok' in payload &&
-    (payload as { ok?: unknown }).ok === false
-  ) {
-    throw new Error(LOAD_ERROR);
+const SESSION_LOAD_ERROR = 'Không tải được danh sách kỳ thi.';
+const LOOKUP_MEMORY_KEY = 'pqq-official-lookup';
+
+export function rememberExamLookup(found: ExamLookup): void {
+  if (typeof sessionStorage === 'undefined') return;
+  sessionStorage.setItem(LOOKUP_MEMORY_KEY, JSON.stringify(found));
+}
+
+export function recallExamLookup(examSessionId: string, candidateNumber: string): ExamLookup | null {
+  if (typeof sessionStorage === 'undefined') return null;
+  const raw = sessionStorage.getItem(LOOKUP_MEMORY_KEY);
+  if (!raw) return null;
+  try {
+    const found = parseExamLookup({ ok: true, candidate: JSON.parse(raw) });
+    if (!found) return null;
+    if (found.examSessionId !== examSessionId || found.candidateNumber !== candidateNumber) return null;
+    return found;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchExamSessionsOnce(timeoutMs: number): Promise<ExamSession[]> {
+  const payload = await loadExamResults(requireUrl(), { action: 'getExamSessions' }, timeoutMs);
+  if (payload && typeof payload === 'object' && (payload as { ok?: unknown }).ok === false) {
+    const message = text((payload as { error?: unknown }).error)?.trim();
+    throw new Error(message || SESSION_LOAD_ERROR);
   }
 
   const payloadObj = payload as { examSessions?: unknown[] };
   if (!payloadObj || !Array.isArray(payloadObj.examSessions)) {
-    throw new Error(INVALID_ERROR);
+    throw new Error(SESSION_LOAD_ERROR);
   }
 
   return payloadObj.examSessions.map((row: any) => ({
@@ -352,6 +367,10 @@ export async function fetchExamSessions(): Promise<ExamSession[]> {
     status: row.status === true || String(row.status).toLowerCase() === 'true',
     createdAt: text(row.createdAt)?.trim() ?? '',
   }));
+}
+
+export async function fetchExamSessions(): Promise<ExamSession[]> {
+  return fetchExamSessionsOnce(12_000);
 }
 
 export async function fetchExamAttemptData(id: string, timeoutMs?: number): Promise<ExamAttempt | null> {

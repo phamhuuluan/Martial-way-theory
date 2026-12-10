@@ -7,6 +7,7 @@ import { ExamLoadingOverlay } from '@/components/exam/ExamLoadingOverlay';
 import {
   fetchExamSessions,
   lookupExamCandidate,
+  rememberExamLookup,
   type ExamLookup,
   type ExamSession,
 } from '@/lib/exam-results';
@@ -36,7 +37,7 @@ export function OfficialExamEntry({ paperRankIds }: OfficialExamEntryProps) {
       })
       .catch((err: unknown) => {
         if (!mounted) return;
-        setError(err instanceof Error ? err.message : 'Không thể tải danh sách kỳ thi.');
+        setError(err instanceof Error ? err.message : 'Không tải được danh sách kỳ thi.');
       })
       .finally(() => {
         if (mounted) setLoading(false);
@@ -62,6 +63,7 @@ export function OfficialExamEntry({ paperRankIds }: OfficialExamEntryProps) {
         setError(`Chưa có bộ đề cho ${candidate.capDai}.`);
         return;
       }
+      rememberExamLookup(candidate);
       setFound(candidate);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Không tra được số báo danh.');
