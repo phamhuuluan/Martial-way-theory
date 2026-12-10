@@ -17,14 +17,19 @@
  * outcome: submitted | exited. exitedAt để trống khi nộp bài.
  * POST ghi một kết quả. GET gộp mọi sheet kỳ thi và sheet luyện tập.
  * GET lọc from/to theo submittedAt khi client gửi; bỏ trống thì trả hết.
- * action=getExamSessions trả về exam_sessions.
+ * action=getExamSessions trả về exam_sessions, gồm cột rosterSheet nếu có.
+ * action=lookupCandidate&examSessionId=&candidateNumber= tra số báo danh
+ * trong đúng sheet rosterSheet của kỳ đó, rồi map cấp đai qua belt_rank_map.
+ * Sheet rosterSheet là danh sách thí sinh, không phải sheet kết quả.
  * action=getAttemptData&id=... tìm trong sheet kỳ thi, rồi tới exam_results.
  *
  * Hàm gắn trigger / menu / trình sửa script: doGet, doPost, onOpen, onEdit,
- * syncExamResultColumns, createExamSession.
+ * syncExamResultColumns, createExamSession, taoSBDChoSheetHienTai, taoSBDChoTatCaSheet.
  */
+
 var RESULTS = 'exam_results';
 var SESSIONS = 'exam_sessions';
+
 var RESULT_HEADERS = [
   'id',
   'fullName',
@@ -47,7 +52,9 @@ var RESULT_HEADERS = [
   'examSessionName',
   'attemptData',
 ];
-var SESSION_HEADERS = ['id', 'name', 'status', 'createdAt'];
+
+var SESSION_HEADERS = ['id', 'name', 'status', 'createdAt', 'rosterSheet'];
+var BELT_MAP = 'belt_rank_map';
 
 function text(value) {
   if (value === null || value === undefined) return '';
@@ -149,7 +156,6 @@ function loadSessions(book, create, compact) {
     sheet = book.ss.insertSheet(SESSIONS);
     book.found[SESSIONS] = sheet;
   }
-
   book.sessionSheet = sheet;
   book.byId = Object.create(null);
   book.byName = Object.create(null);
@@ -181,13 +187,13 @@ function loadSessions(book, create, compact) {
     }
     if (compact) kept.push(values[i]);
     if (!id) continue;
+    var rosterCol = header.indexOf('rosterSheet');
     var session = {
       id: id,
       name: name,
-      status:
-        statusCol >= 0 &&
-        (values[i][statusCol] === true || String(values[i][statusCol]).toUpperCase() === 'TRUE'),
+      status: statusCol >= 0 && (values[i][statusCol] === true || String(values[i][statusCol]).toUpperCase() === 'TRUE'),
       createdAt: createdCol >= 0 ? text(values[i][createdCol]) : '',
+      rosterSheet: rosterCol >= 0 ? text(values[i][rosterCol]) : '',
     };
     list.push(session);
     if (!book.byId[id]) book.byId[id] = session;
@@ -222,6 +228,15 @@ function resolveSession(book, sessionName, sessionId) {
   var base = sheetTitle(sessionName) || sheetTitle(sessionId);
   if (!base) return { title: '', sheet: null };
   var suffixed = withSuffix(base, sessionId);
+  var rosterTitle = '';
+  if (sessionId) {
+    loadSessions(book, false);
+    var owningSession = book.byId[sessionId];
+    rosterTitle = owningSession ? sheetTitle(owningSession.rosterSheet) : '';
+  }
+  if (rosterTitle && base === rosterTitle) {
+    return { title: sessionId ? suffixed : '', sheet: sessionId ? sheetByName(book, suffixed) : null };
+  }
   if (sessionId) {
     var suffixSheet = sheetByName(book, suffixed);
     if (suffixSheet) return { title: suffixed, sheet: suffixSheet };
@@ -538,6 +553,7 @@ function normalize(body) {
   var correctCount = numberOrNull(body.correctCount);
   var totalQuestions = numberOrNull(body.totalQuestions);
   var durationMs = numberOrNull(body.durationMs);
+
   if (!id || !fullName || !rankId || !paperName || !startedAt || !submittedAt) return null;
   if (score === null || correctCount === null || totalQuestions === null || durationMs === null) return null;
   var outcome = text(body.outcome) === 'exited' ? 'exited' : 'submitted';
@@ -577,12 +593,100 @@ function attemptData(book, id) {
   return null;
 }
 
+function columnIndex(header, name) {
+  for (var i = 0; i < header.length; i++) {
+    if (text(header[i]).toUpperCase() === name.toUpperCase()) return i;
+  }
+  return -1;
+}
+
+function rankForCap(book, capDai) {
+  var sheet = sheetByName(book, BELT_MAP);
+  if (!sheet || sheet.getLastRow() < 2) return '';
+  var header = headerNames(book, sheet);
+  var rankCol = header.indexOf('rankId');
+  var capCol = header.indexOf('capDai');
+  if (rankCol < 0 || capCol < 0) return '';
+  var values = sheet.getRange(2, 1, sheet.getLastRow() - 1, header.length).getValues();
+  var found = '';
+  for (var i = 0; i < values.length; i++) {
+    if (text(values[i][capCol]) !== capDai) continue;
+    var rankId = text(values[i][rankCol]);
+    if (!rankId) continue;
+    if (found && found !== rankId) return null;
+    found = rankId;
+  }
+  return found;
+}
+
+function lookupCandidate(book, sessionId, candidateNumber) {
+  if (!sessionId) return { ok: false, error: 'Thiếu kỳ thi.' };
+  if (!candidateNumber) return { ok: false, error: 'Thiếu số báo danh.' };
+  loadSessions(book, false);
+  var session = book.byId[sessionId] || null;
+  if (!session) return { ok: false, error: 'Không tìm thấy kỳ thi.' };
+  if (!session.status) return { ok: false, error: 'Kỳ thi chưa mở.' };
+  if (!session.rosterSheet) return { ok: false, error: 'Kỳ thi chưa có danh sách thí sinh.' };
+  var sheet = sheetByName(book, session.rosterSheet);
+  if (!sheet || sheet.getLastRow() < 2) return { ok: false, error: 'Không tìm thấy danh sách thí sinh của kỳ thi.' };
+
+  var header = headerNames(book, sheet);
+  var sbdCol = columnIndex(header, 'SỐ BÁO DANH');
+  var nameCol = columnIndex(header, 'HỌ TÊN');
+  var clubCol = columnIndex(header, 'CÂU LẠC BỘ');
+  var addressCol = columnIndex(header, 'ĐỊA CHỈ');
+  var yearCol = columnIndex(header, 'NĂM SINH');
+  var genderCol = columnIndex(header, 'GIỚI TÍNH');
+  var beltCol = columnIndex(header, 'CẤP ĐAI HIỆN TẠI');
+  if (sbdCol < 0 || nameCol < 0 || beltCol < 0) {
+    return { ok: false, error: 'Danh sách thí sinh thiếu cột số báo danh, họ tên hoặc cấp đai.' };
+  }
+
+  var height = sheet.getLastRow() - 1;
+  var values = sheet.getRange(2, 1, height, header.length).getValues();
+  var matches = [];
+  for (var i = 0; i < values.length; i++) {
+    if (text(values[i][sbdCol]) === candidateNumber) matches.push(values[i]);
+  }
+  if (!matches.length) return { ok: false, error: 'Không tìm thấy số báo danh trong kỳ thi này.' };
+  if (matches.length > 1) return { ok: false, error: 'Số báo danh bị trùng trong kỳ thi này.' };
+
+  var row = matches[0];
+  var capDai = text(row[beltCol]);
+  var rankId = rankForCap(book, capDai);
+  if (rankId === null) return { ok: false, error: 'Cấp đai đang map tới nhiều rankId.' };
+  if (!rankId) return { ok: false, error: 'Cấp đai chưa có trong belt_rank_map.' };
+
+  return {
+    ok: true,
+    candidate: {
+      examSessionId: session.id,
+      examSessionName: session.name,
+      candidateNumber: candidateNumber,
+      fullName: text(row[nameCol]),
+      club: clubCol >= 0 ? text(row[clubCol]) : '',
+      address: addressCol >= 0 ? text(row[addressCol]) : '',
+      birthYear: yearCol >= 0 ? text(row[yearCol]) : '',
+      gender: genderCol >= 0 ? text(row[genderCol]) : '',
+      capDai: capDai,
+      rankId: rankId,
+    },
+  };
+}
+
 function doGet(e) {
   try {
     var params = e && e.parameter ? e.parameter : {};
     var action = text(params.action);
     if (action === 'getExamSessions') {
       return respond({ ok: true, examSessions: loadSessions(openBook(), true) }, e);
+    }
+    if (action === 'lookupCandidate') {
+      var book = openBook();
+      return respond(
+        lookupCandidate(book, text(params.examSessionId), text(params.candidateNumber)),
+        e
+      );
     }
     if (action === 'getAttemptData') {
       var id = text(params.id);
@@ -663,8 +767,17 @@ function onOpen() {
   } catch (error) {
     // Không chặn khi mở spreadsheet.
   }
+
   try {
-    SpreadsheetApp.getUi().createMenu('Kỳ thi').addItem('Tạo kỳ thi mới', 'createExamSession').addToUi();
+    var ui = SpreadsheetApp.getUi();
+    ui.createMenu('Kỳ thi')
+      .addItem('Tạo kỳ thi mới', 'createExamSession')
+      .addToUi();
+
+    ui.createMenu('Tiện ích SBD')
+      .addItem('Tạo SBD cho sheet hiện tại (từ 001)', 'taoSBDChoSheetHienTai')
+      .addItem('Tạo SBD liên tục cho tất cả sheet', 'taoSBDChoTatCaSheet')
+      .addToUi();
   } catch (error) {
     // Menu chỉ hiện khi mở spreadsheet.
   }
@@ -791,4 +904,118 @@ function createExamSession() {
   }
 
   ui.alert('Đã tạo kỳ thi "' + name + '" (' + sessionId + ').\nSheet kết quả: ' + sheetName);
+}
+
+// ==========================================
+// TIỆN ÍCH TẠO SỐ BÁO DANH (SBD)
+// ==========================================
+
+function nhapSoQuyetDinh() {
+  var ui = SpreadsheetApp.getUi();
+  var response = ui.prompt(
+    'Tạo Số Báo Danh',
+    'Nhập số quyết định (ví dụ: 19):',
+    ui.ButtonSet.OK_CANCEL
+  );
+
+  if (response.getSelectedButton() !== ui.Button.OK) {
+    return null;
+  }
+
+  var soQD = text(response.getResponseText());
+  if (!soQD) {
+    ui.alert('Bạn chưa nhập số quyết định!');
+    return null;
+  }
+  return soQD;
+}
+
+function dienSBDChoSheet(sheet, soQD, soBatDau, boQuaNeuThieuCot) {
+  var lastRow = sheet.getLastRow();
+  var lastCol = sheet.getLastColumn();
+  if (lastRow < 2 || lastCol < 1) return { nextNum: soBatDau, updated: false };
+
+  var headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
+  var sbdColIndex = headers.findIndex(function(h) {
+    return text(h).toUpperCase() === 'SỐ BÁO DANH';
+  }) + 1;
+  var hoTenColIndex = headers.findIndex(function(h) {
+    return text(h).toUpperCase() === 'HỌ TÊN';
+  }) + 1;
+
+  if (sbdColIndex === 0) {
+    if (boQuaNeuThieuCot) {
+      return { nextNum: soBatDau, updated: false };
+    }
+    throw new Error('Không tìm thấy cột "SỐ BÁO DANH" trên sheet "' + sheet.getName() + '".');
+  }
+
+  var checkCol = hoTenColIndex > 0 ? hoTenColIndex : 1;
+  var checkValues = sheet.getRange(2, checkCol, lastRow - 1, 1).getValues();
+
+  var currentNum = soBatDau;
+  var sbdOutput = [];
+  var count = 0;
+
+  for (var i = 0; i < checkValues.length; i++) {
+    var hasData = text(checkValues[i][0]) !== '';
+    if (hasData) {
+      var sttFormatted = String(currentNum).padStart(3, '0');
+      sbdOutput.push(['PQQ' + soQD + sttFormatted]);
+      currentNum++;
+      count++;
+    } else {
+      sbdOutput.push(['']);
+    }
+  }
+
+  var targetRange = sheet.getRange(2, sbdColIndex, sbdOutput.length, 1);
+  targetRange.setNumberFormat('@');
+  targetRange.setValues(sbdOutput);
+
+  return { nextNum: currentNum, updated: count > 0 };
+}
+
+function taoSBDChoSheetHienTai() {
+  var soQD = nhapSoQuyetDinh();
+  if (!soQD) return;
+
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  try {
+    var result = dienSBDChoSheet(sheet, soQD, 1, false);
+    SpreadsheetApp.getUi().alert(
+      'Đã tạo xong ' + (result.nextNum - 1) + ' số báo danh cho sheet "' + sheet.getName() + '" (từ PQQ' + soQD + '001).'
+    );
+  } catch (e) {
+    SpreadsheetApp.getUi().alert('Lỗi: ' + e.message);
+  }
+}
+
+function taoSBDChoTatCaSheet() {
+  var soQD = nhapSoQuyetDinh();
+  if (!soQD) return;
+
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheets = ss.getSheets();
+  var currentNum = 1;
+  var updatedSheets = 0;
+
+  try {
+    for (var i = 0; i < sheets.length; i++) {
+      var sheet = sheets[i];
+      var name = sheet.getName();
+      if (name === RESULTS || name === SESSIONS) continue;
+
+      var result = dienSBDChoSheet(sheet, soQD, currentNum, true);
+      if (result.updated) {
+        currentNum = result.nextNum;
+        updatedSheets++;
+      }
+    }
+    SpreadsheetApp.getUi().alert(
+      'Đã tạo xong tổng cộng ' + (currentNum - 1) + ' số báo danh liên tục cho ' + updatedSheets + ' sheet.'
+    );
+  } catch (e) {
+    SpreadsheetApp.getUi().alert('Lỗi: ' + e.message);
+  }
 }

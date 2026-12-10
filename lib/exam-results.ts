@@ -15,6 +15,23 @@ export interface ExamResultQuery {
   from?: string;
   /** ISO exclusive upper bound on submittedAt. */
   to?: string;
+  action?: string;
+  id?: string;
+  examSessionId?: string;
+  candidateNumber?: string;
+}
+
+export interface ExamLookup {
+  examSessionId: string;
+  examSessionName: string;
+  candidateNumber: string;
+  fullName: string;
+  club: string;
+  address: string;
+  birthYear: string;
+  gender: string;
+  capDai: string;
+  rankId: string;
 }
 
 export interface ExamSession {
@@ -194,6 +211,10 @@ export function examResultsCallbackUrl(
 ): string {
   const endpoint = new URL(url);
   endpoint.searchParams.set('callback', callbackName);
+  if (query?.action) endpoint.searchParams.set('action', query.action);
+  if (query?.id) endpoint.searchParams.set('id', query.id);
+  if (query?.examSessionId) endpoint.searchParams.set('examSessionId', query.examSessionId);
+  if (query?.candidateNumber) endpoint.searchParams.set('candidateNumber', query.candidateNumber);
   if (query?.from) endpoint.searchParams.set('from', query.from);
   if (query?.to) endpoint.searchParams.set('to', query.to);
   return endpoint.toString();
@@ -249,6 +270,61 @@ export async function fetchExamResults(
     if (error instanceof Error && error.message === INVALID_ERROR) throw error;
     throw new Error(LOAD_ERROR);
   }
+}
+
+export function parseExamLookup(payload: unknown): ExamLookup | null {
+  if (!payload || typeof payload !== 'object') return null;
+  const body = payload as { ok?: unknown; candidate?: unknown };
+  if (body.ok !== true || !body.candidate || typeof body.candidate !== 'object') return null;
+  const row = body.candidate as Record<string, unknown>;
+  const examSessionId = text(row.examSessionId)?.trim() ?? '';
+  const examSessionName = text(row.examSessionName)?.trim() ?? '';
+  const candidateNumber = text(row.candidateNumber)?.trim() ?? '';
+  const fullName = text(row.fullName)?.trim() ?? '';
+  const capDai = text(row.capDai)?.trim() ?? '';
+  const rankId = text(row.rankId)?.trim() ?? '';
+  if (!examSessionId || !candidateNumber || !fullName || !capDai || !rankId) return null;
+  return {
+    examSessionId,
+    examSessionName,
+    candidateNumber,
+    fullName,
+    club: text(row.club)?.trim() ?? '',
+    address: text(row.address)?.trim() ?? '',
+    birthYear: text(row.birthYear)?.trim() ?? '',
+    gender: text(row.gender)?.trim() ?? '',
+    capDai,
+    rankId,
+  };
+}
+
+export function rosterCandidateSnapshot(found: ExamLookup): ExamCandidateSnapshot {
+  return {
+    fullName: found.fullName,
+    dateOfBirth: found.birthYear,
+    club: found.club,
+    dojo: '',
+    coach: '',
+    candidateNumber: found.candidateNumber,
+  };
+}
+
+export async function lookupExamCandidate(
+  examSessionId: string,
+  candidateNumber: string
+): Promise<ExamLookup> {
+  const payload = await loadExamResults(requireUrl(), {
+    action: 'lookupCandidate',
+    examSessionId,
+    candidateNumber,
+  });
+  if (payload && typeof payload === 'object' && (payload as { ok?: unknown }).ok === false) {
+    const message = text((payload as { error?: unknown }).error)?.trim();
+    throw new Error(message || LOAD_ERROR);
+  }
+  const found = parseExamLookup(payload);
+  if (!found) throw new Error(INVALID_ERROR);
+  return found;
 }
 
 export async function fetchExamSessions(): Promise<ExamSession[]> {

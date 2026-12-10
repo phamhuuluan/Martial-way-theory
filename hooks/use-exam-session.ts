@@ -22,6 +22,7 @@ export interface UseExamSessionProps {
   durationMinutes?: number;
   examSessionId?: string;
   examSessionName?: string;
+  rosterCandidate?: ExamCandidateSnapshot;
 }
 
 function resolveCandidate(profile: UserProfile, isPractice: boolean): ExamCandidateSnapshot {
@@ -34,7 +35,7 @@ function resolveCandidate(profile: UserProfile, isPractice: boolean): ExamCandid
   };
 }
 
-export function useExamSession({ mode, rankId, beltId, questions, questionCount, durationMinutes, examSessionId, examSessionName }: UseExamSessionProps) {
+export function useExamSession({ mode, rankId, beltId, questions, questionCount, durationMinutes, examSessionId, examSessionName, rosterCandidate }: UseExamSessionProps) {
   const router = useRouter();
   const hydrated = useProgressStore((s) => s.hydrated);
   const adminHydrated = useAdminStore((s) => s.hydrated);
@@ -51,8 +52,9 @@ export function useExamSession({ mode, rankId, beltId, questions, questionCount,
   const submitFailedRef = useRef(false);
 
   const profileComplete = isCandidateProfileComplete(profile);
-  const canAttempt = isAdmin || profileComplete;
   const isOfficial = mode === 'official';
+  const rosterReady = isOfficial && Boolean(rosterCandidate?.fullName && rosterCandidate.candidateNumber);
+  const canAttempt = isAdmin || profileComplete || rosterReady;
 
   const submitDraft = useCallback(
     (source: ExamDraft, autoSubmitted: boolean) => {
@@ -65,11 +67,13 @@ export function useExamSession({ mode, rankId, beltId, questions, questionCount,
 
       try {
         const submittedAt = new Date().toISOString();
-        const candidate = isAdmin
-          ? ADMIN_EXAM_CANDIDATE
-          : profileComplete
-            ? resolveCandidate(profile, !isOfficial)
-            : source.candidate;
+        const candidate = rosterCandidate
+          ? rosterCandidate
+          : isAdmin
+            ? ADMIN_EXAM_CANDIDATE
+            : profileComplete
+              ? resolveCandidate(profile, !isOfficial)
+              : source.candidate;
 
         const existingAttempt = getExamAttempt(source.id);
         const attempt = existingAttempt
@@ -107,7 +111,7 @@ export function useExamSession({ mode, rankId, beltId, questions, questionCount,
         setSubmitError(error instanceof Error ? error.message : 'Không lưu được kết quả. Hãy thử lại.');
       }
     },
-    [isAdmin, profile, profileComplete, router, isOfficial]
+    [isAdmin, profile, profileComplete, rosterCandidate, router, isOfficial]
   );
 
   const startExam = useCallback(() => {
@@ -129,7 +133,11 @@ export function useExamSession({ mode, rankId, beltId, questions, questionCount,
       mode,
       rankId,
       beltId,
-      candidate: isAdmin ? ADMIN_EXAM_CANDIDATE : resolveCandidate(profile, !isOfficial),
+      candidate: rosterCandidate
+        ? rosterCandidate
+        : isAdmin
+          ? ADMIN_EXAM_CANDIDATE
+          : resolveCandidate(profile, !isOfficial),
       startedAt: new Date().toISOString(),
       timeLimitMs: isOfficial ? (durationMinutes || 0) * 60 * 1000 : 0,
       examSessionId,
@@ -141,7 +149,7 @@ export function useExamSession({ mode, rankId, beltId, questions, questionCount,
     setIndex(0);
     setDraft(next);
     setReady(true);
-  }, [beltId, canAttempt, durationMinutes, isAdmin, mode, profile, questionCount, questions, rankId, router, isOfficial, examSessionId, examSessionName]);
+  }, [beltId, canAttempt, durationMinutes, isAdmin, mode, profile, questionCount, questions, rankId, rosterCandidate, router, isOfficial, examSessionId, examSessionName]);
 
   useEffect(() => {
     if (!hydrated || !adminHydrated || openedRef.current) return;
@@ -164,14 +172,19 @@ export function useExamSession({ mode, rankId, beltId, questions, questionCount,
     
     if (existing?.mode === mode && existing.rankId === rankId) {
       if (isOfficial) {
-        const expireAt = new Date(existing.startedAt).getTime() + existing.timeLimitMs;
-        if (Date.now() >= expireAt) {
-          submitDraft(existing, true);
+        const sameCandidate =
+          !rosterCandidate?.candidateNumber ||
+          existing.candidate.candidateNumber === rosterCandidate.candidateNumber;
+        if (sameCandidate) {
+          const expireAt = new Date(existing.startedAt).getTime() + existing.timeLimitMs;
+          if (Date.now() >= expireAt) {
+            submitDraft(existing, true);
+            return;
+          }
+          setDraft(existing);
+          setReady(true);
           return;
         }
-        setDraft(existing);
-        setReady(true);
-        return;
       }
       // For practice mode, we intentionally fall through to startExam() 
       // so it always generates a fresh attempt on mount (even if back/refresh).
@@ -187,7 +200,7 @@ export function useExamSession({ mode, rankId, beltId, questions, questionCount,
     }
 
     startExam();
-  }, [adminHydrated, canAttempt, hydrated, rankId, router, startExam, submitDraft, isOfficial, mode]);
+  }, [adminHydrated, canAttempt, hydrated, rankId, rosterCandidate, router, startExam, submitDraft, isOfficial, mode]);
 
   const updateAnswer = useCallback((answer: QuizAnswer) => {
     setDraft((current) => {

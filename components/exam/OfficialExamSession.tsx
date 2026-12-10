@@ -13,7 +13,7 @@ import { useExamSession } from '@/hooks/use-exam-session';
 import { isExamAnswerProvided } from '@/lib/exam-paper';
 import { exitOfficialExam, officialAttemptPath } from '@/lib/official-exam';
 import type { BeltId } from '@/types';
-import type { ExamBankQuestion } from '@/types/exam';
+import type { ExamBankQuestion, ExamCandidateSnapshot } from '@/types/exam';
 import { cn } from '@/lib/utils';
 import { useRouter } from 'next/navigation';
 
@@ -26,6 +26,7 @@ interface OfficialExamSessionProps {
   questions: ExamBankQuestion[];
   examSessionId?: string;
   examSessionName?: string;
+  rosterCandidate?: ExamCandidateSnapshot;
 }
 
 export function OfficialExamSession({
@@ -37,6 +38,7 @@ export function OfficialExamSession({
   questions,
   examSessionId,
   examSessionName,
+  rosterCandidate,
 }: OfficialExamSessionProps) {
   const router = useRouter();
   const finePointer = useFinePointer();
@@ -59,6 +61,7 @@ export function OfficialExamSession({
     durationMinutes,
     examSessionId,
     examSessionName,
+    rosterCandidate,
   });
 
   const [confirmingSubmit, setConfirmingSubmit] = useState(false);
