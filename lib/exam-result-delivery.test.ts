@@ -64,6 +64,11 @@ afterEach(() => {
 });
 
 describe('exam result delivery', () => {
+  it('does not keep a practice attempt for the result list', () => {
+    expect(queueExamResult({ ...attempt('practice-1'), mode: 'practice' })).toBeNull();
+    expect(readExamResultDelivery('practice-1')).toBeNull();
+  });
+
   it('keeps the first scored record and sends that same payload', async () => {
     queueExamResult(attempt('score-lock', 8));
     queueExamResult(attempt('score-lock', 1));

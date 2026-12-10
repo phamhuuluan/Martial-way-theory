@@ -96,14 +96,14 @@ export function useExamSession({ mode, rankId, beltId, questions, questionCount,
             });
 
         saveExamAttempt(attempt);
-        queueExamResult(attempt);
+        if (attempt.mode === 'official') queueExamResult(attempt);
         clearExamDraft();
         router.push(
           isOfficial
             ? officialAttemptPath(attempt.id)
             : `/exam/practice/attempt?id=${encodeURIComponent(attempt.id)}`
         );
-        void deliverExamResult(attempt.id);
+        if (attempt.mode === 'official') void deliverExamResult(attempt.id);
       } catch (error) {
         if (isOfficial) releaseExamFinish(source.id);
         submittingRef.current = false;

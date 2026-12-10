@@ -63,6 +63,8 @@ export interface ExamResultRecord {
   exitedAt: string;
   examSessionId: string;
   examSessionName: string;
+  /** Bài cũ không có cột này: có kỳ thi là official, không có kỳ là practice. */
+  mode: 'practice' | 'official';
   attemptData?: string;
 }
 
@@ -97,6 +99,7 @@ export function toExamResultRecord(attempt: ExamAttempt): ExamResultRecord {
     exitedAt: attempt.exitedAt?.trim() ?? '',
     examSessionId: attempt.examSessionId?.trim() ?? '',
     examSessionName: attempt.examSessionName?.trim() ?? '',
+    mode: attempt.mode,
     attemptData: JSON.stringify(attempt),
   };
 }
@@ -134,6 +137,13 @@ function parseRecord(value: unknown): ExamResultRecord | null {
   const exitedAt = text(row.exitedAt)?.trim() ?? '';
   const examSessionId = text(row.examSessionId)?.trim() ?? '';
   const examSessionName = text(row.examSessionName)?.trim() ?? '';
+  const modeText = text(row.mode)?.trim() ?? '';
+  const mode =
+    modeText === 'practice' || modeText === 'official'
+      ? modeText
+      : examSessionId
+        ? 'official'
+        : 'practice';
   const score = finiteNumber(row.score);
   const correctCount = finiteNumber(row.correctCount);
   const totalQuestions = finiteNumber(row.totalQuestions);
@@ -175,6 +185,7 @@ function parseRecord(value: unknown): ExamResultRecord | null {
     exitedAt,
     examSessionId,
     examSessionName,
+    mode,
   };
 }
 
@@ -220,7 +231,7 @@ export function examResultsCallbackUrl(
   return endpoint.toString();
 }
 
-function loadExamResults(url: string, query?: ExamResultQuery, timeoutMs = 20_000): Promise<unknown> {
+function loadExamResultsOnce(url: string, query: ExamResultQuery | undefined, timeoutMs: number): Promise<unknown> {
   const callbackName = `pqqExamResults_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 
   return new Promise((resolve, reject) => {
@@ -250,11 +261,19 @@ function loadExamResults(url: string, query?: ExamResultQuery, timeoutMs = 20_00
   });
 }
 
+function loadExamResults(url: string, query?: ExamResultQuery, timeoutMs = 20_000): Promise<unknown> {
+  return loadExamResultsOnce(url, query, timeoutMs).catch(() => loadExamResultsOnce(url, query, timeoutMs));
+}
+
 export async function fetchExamResults(
   query?: ExamResultQuery,
   timeoutMs?: number
 ): Promise<ExamResultRecord[]> {
-  const payload = await loadExamResults(requireUrl(), query, timeoutMs);
+  const payload = await loadExamResults(
+    requireUrl(),
+    { ...query, action: 'listResults' },
+    timeoutMs
+  );
   if (
     payload &&
     typeof payload === 'object' &&
@@ -265,7 +284,7 @@ export async function fetchExamResults(
   }
 
   try {
-    return parseExamResults(payload);
+    return parseExamResults(payload).filter((row) => row.mode === 'official');
   } catch (error) {
     if (error instanceof Error && error.message === INVALID_ERROR) throw error;
     throw new Error(LOAD_ERROR);
@@ -466,13 +485,21 @@ export async function pollExamResult(
   return false;
 }
 
-function resultWindow(submittedAt: string): ExamResultQuery | undefined {
-  const submitted = Date.parse(submittedAt);
-  if (!Number.isFinite(submitted)) return undefined;
-  return {
-    from: new Date(submitted - 60_000).toISOString(),
-    to: new Date(submitted + 24 * 60 * 60 * 1000).toISOString(),
-  };
+export function parseStoredAttempt(payload: unknown): boolean {
+  if (!payload || typeof payload !== 'object') throw new Error(LOAD_ERROR);
+  const body = payload as { ok?: unknown; stored?: unknown; error?: unknown };
+  if (body.ok === false) {
+    const message = text(body.error)?.trim();
+    throw new Error(message || LOAD_ERROR);
+  }
+  if (body.stored === true) return true;
+  if (body.stored === false) return false;
+  throw new Error(LOAD_ERROR);
+}
+
+export async function fetchAttemptStored(id: string, timeoutMs?: number): Promise<boolean> {
+  const payload = await loadExamResults(requireUrl(), { action: 'hasAttempt', id }, timeoutMs);
+  return parseStoredAttempt(payload);
 }
 
 export async function findStoredExamResult(
@@ -480,14 +507,7 @@ export async function findStoredExamResult(
   timeoutMs = 15_000
 ): Promise<boolean> {
   try {
-    if (await fetchExamAttemptData(record.id, timeoutMs)) return true;
-  } catch {
-    return false;
-  }
-
-  try {
-    const results = await fetchExamResults(resultWindow(record.submittedAt), timeoutMs);
-    return results.some((row) => row.id === record.id);
+    return await fetchAttemptStored(record.id, timeoutMs);
   } catch {
     return false;
   }
@@ -502,15 +522,9 @@ export async function postExamResult(record: ExamResultRecord): Promise<void> {
     async () => {
       const remaining = deadline - Date.now();
       if (remaining <= 0) return false;
-      const saved = await fetchExamAttemptData(record.id, remaining);
-      return saved !== null;
+      return fetchAttemptStored(record.id, remaining);
     },
     { budgetMs: EXAM_RESULT_CONFIRM_MS }
   );
-  if (found) return;
-
-  const results = await fetchExamResults(resultWindow(record.submittedAt), 8_000);
-  if (!results.some((row) => row.id === record.id)) {
-    throw new Error(SAVE_ERROR);
-  }
+  if (!found) throw new Error(SAVE_ERROR);
 }

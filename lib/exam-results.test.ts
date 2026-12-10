@@ -4,6 +4,7 @@ import {
   examResultsCallbackUrl,
   parseExamLookup,
   parseExamResults,
+  parseStoredAttempt,
   pollExamResult,
   rosterCandidateSnapshot,
   toExamResultRecord,
@@ -57,6 +58,8 @@ describe('exam results', () => {
     expect(toExamResultRecord(attempt()).coach).toBe('Nguyễn Văn HLV');
     expect(toExamResultRecord(attempt()).outcome).toBe('submitted');
     expect(toExamResultRecord(attempt()).exitedAt).toBe('');
+    expect(toExamResultRecord(attempt()).mode).toBe('practice');
+    expect(toExamResultRecord(attempt()).examSessionId).toBe('');
   });
 
   it('records an exited official attempt with the exit time', () => {
@@ -70,6 +73,7 @@ describe('exam results', () => {
     );
     expect(record.outcome).toBe('exited');
     expect(record.exitedAt).toBe('2026-01-01T00:04:00.000Z');
+    expect(record.mode).toBe('official');
   });
 
   it('keeps a student code when the attempt has one', () => {
@@ -148,6 +152,8 @@ describe('exam results', () => {
     expect(rows[0]?.outcome).toBe('submitted');
     expect(rows[0]?.exitedAt).toBe('');
     expect(rows[1]?.outcome).toBe('submitted');
+    expect(rows[0]?.mode).toBe('practice');
+    expect(rows[0]).not.toHaveProperty('attemptData');
   });
 
   it('adds a jsonp callback without dropping the web app path', () => {
@@ -256,5 +262,62 @@ describe('exam results', () => {
       candidateNumber: 'PQQ19001',
     });
     expect(parseExamLookup({ ok: false, error: 'Không tìm thấy số báo danh trong kỳ thi này.' })).toBeNull();
+  });
+
+  it('infers official mode from the exam session when the summary omits mode', () => {
+    const rows = parseExamResults({
+      results: [
+        {
+          id: 'official-1',
+          fullName: 'An',
+          candidateNumber: 'PQQ19001',
+          rankId: 'nau',
+          paperName: 'Nâu đai',
+          score: 8,
+          correctCount: 8,
+          totalQuestions: 10,
+          startedAt: '2026-03-01T00:00:00.000Z',
+          submittedAt: '2026-03-01T00:10:00.000Z',
+          durationMs: 600000,
+          examSessionId: 'KT004',
+          examSessionName: 'Kỳ tháng 3',
+          attemptData: '{"questions":[1]}',
+        },
+      ],
+    });
+    expect(rows[0]?.mode).toBe('official');
+    expect(rows[0]).not.toHaveProperty('attemptData');
+  });
+
+  it('builds the summary and stored-attempt urls', () => {
+    expect(
+      examResultsCallbackUrl('https://script.google.com/macros/s/abc/exec', 'pqqExamResults_1', {
+        action: 'listResults',
+        examSessionId: 'KT004',
+        from: '2026-01-01T00:00:00.000Z',
+        to: '2026-02-01T00:00:00.000Z',
+      })
+    ).toBe(
+      'https://script.google.com/macros/s/abc/exec?callback=pqqExamResults_1&action=listResults&examSessionId=KT004&from=2026-01-01T00%3A00%3A00.000Z&to=2026-02-01T00%3A00%3A00.000Z'
+    );
+    expect(
+      examResultsCallbackUrl('https://script.google.com/macros/s/abc/exec', 'pqqExamResults_1', {
+        action: 'hasAttempt',
+        id: 'attempt-1',
+      })
+    ).toBe(
+      'https://script.google.com/macros/s/abc/exec?callback=pqqExamResults_1&action=hasAttempt&id=attempt-1'
+    );
+  });
+
+  it('reads only the stored flag from hasAttempt', () => {
+    expect(parseStoredAttempt({ ok: true, stored: true })).toBe(true);
+    expect(parseStoredAttempt({ ok: true, stored: false })).toBe(false);
+    expect(() => parseStoredAttempt({ ok: false, error: 'Thiếu id bài thi.' })).toThrow(
+      'Thiếu id bài thi.'
+    );
+    expect(() => parseStoredAttempt({ ok: true, attemptData: '{"questions":[1]}' })).toThrow(
+      'Không tải được danh sách kết quả.'
+    );
   });
 });

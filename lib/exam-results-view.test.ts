@@ -29,6 +29,7 @@ function record(partial: Partial<ExamResultRecord> & Pick<ExamResultRecord, 'id'
     exitedAt: '',
     examSessionId: '',
     examSessionName: '',
+    mode: 'practice',
     ...partial,
   };
 }

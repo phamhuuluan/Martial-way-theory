@@ -105,8 +105,16 @@ function updateEntry(id: string, patch: Partial<ExamResultDelivery>): ExamResult
   return next;
 }
 
-/** Giữ nguyên bản ghi đã tạo. Gửi lại không tính điểm lần nữa và không đổi id. */
-export function queueExamResult(attempt: ExamAttempt): ExamResultDelivery {
+function dropResult(id: string): void {
+  const items = readMap();
+  if (!items[id]) return;
+  delete items[id];
+  writeMap(items);
+}
+
+/** Giữ nguyên bản ghi đã tạo. Gửi lại không tính điểm lần nữa và không đổi id. Bài ôn luyện chỉ ở trên máy. */
+export function queueExamResult(attempt: ExamAttempt): ExamResultDelivery | null {
+  if (attempt.mode !== 'official') return null;
   const items = readMap();
   const existing = items[attempt.id];
   if (existing) return existing;
@@ -140,6 +148,10 @@ async function run(
 ): Promise<ExamResultDeliveryStatus> {
   const entry = readExamResultDelivery(id);
   if (!entry) return 'failed';
+  if (entry.record.mode !== 'official') {
+    dropResult(id);
+    return 'sent';
+  }
   if (entry.status === 'sent') return 'sent';
 
   updateEntry(id, { status: 'sending', owner: pageOwner });
@@ -199,6 +211,10 @@ export function beaconPendingExamResults(): void {
   for (const id of Object.keys(readMap())) {
     const entry = readExamResultDelivery(id);
     if (!entry || entry.status === 'sent') continue;
+    if (entry.record.mode !== 'official') {
+      dropResult(id);
+      continue;
+    }
     const queued = postExamResultBeacon(entry.record);
     const latest = readExamResultDelivery(id);
     if (!latest || latest.status === 'sent') continue;
