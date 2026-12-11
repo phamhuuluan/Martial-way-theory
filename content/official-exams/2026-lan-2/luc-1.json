@@ -1,0 +1,272 @@
+{
+  "rankId": "luc-1",
+  "beltId": "green",
+  "lessonId": "green-lesson-01",
+  "questions": [
+    {
+      "id": "green-lesson-01-q001",
+      "lessonId": "green-lesson-01",
+      "number": 1,
+      "type": "multiple",
+      "question": "Trong nội dung «Những lợi ích của việc học Võ cổ truyền Việt Nam và Phật Quang Quyền là gì», những phương án nào trình bày đầy đủ và chính xác nhóm ý về «Rèn luyện sức khỏe; Trau dồi đạo đức»?",
+      "options": [
+        "Trau dồi đạo đức, nhân cách, sống từ bi, vị tha và có tùy tiện.",
+        "Trau dồi đạo đức, nhân cách, sống từ bi, vị tha và có trách nhiệm.",
+        "Rèn luyện sức khỏe, ý chí và tinh thần thượng võ.",
+        "Nâng cao ý thức học tập, lao động, thụ động trong cuộc sống."
+      ],
+      "correctIndices": [
+        1,
+        2
+      ],
+      "explanation": "Rèn luyện sức khỏe, ý chí và tinh thần thượng võ. Trau dồi đạo đức, nhân cách, sống từ bi, vị tha và có trách nhiệm.",
+      "sourceQuestion": "Câu 1. Câu hỏi: Những lợi ích của việc học Võ cổ truyền Việt Nam và Phật Quang Quyền là gì?",
+      "rankId": "luc-1",
+      "beltId": "green"
+    },
+    {
+      "id": "green-lesson-01-q002",
+      "lessonId": "green-lesson-01",
+      "number": 2,
+      "type": "multiple",
+      "question": "Trong nội dung «Những lợi ích của việc học Võ cổ truyền Việt Nam và Phật Quang Quyền là gì», những phương án nào trình bày đầy đủ và chính xác nhóm ý về «Nâng cao ý thức học tập; Nuôi dưỡng lòng yêu nước»?",
+      "options": [
+        "Nuôi dưỡng lòng yêu nước, ngần ngại góp phần xây dựng và bảo vệ Tổ quốc.",
+        "Nuôi dưỡng lòng yêu nước, sẵn sàng góp phần xây dựng và bảo vệ Tổ quốc.",
+        "Nuôi dưỡng lòng yêu nước, sẵn sàng góp phần thu hẹp và bảo vệ Tổ quốc.",
+        "Nâng cao ý thức học tập, lao động, chủ động trong cuộc sống."
+      ],
+      "correctIndices": [
+        1,
+        3
+      ],
+      "explanation": "Nâng cao ý thức học tập, lao động, chủ động trong cuộc sống. Nuôi dưỡng lòng yêu nước, sẵn sàng góp phần xây dựng và bảo vệ Tổ quốc.",
+      "sourceQuestion": "Câu 1. Câu hỏi: Những lợi ích của việc học Võ cổ truyền Việt Nam và Phật Quang Quyền là gì?",
+      "rankId": "luc-1",
+      "beltId": "green"
+    },
+    {
+      "id": "green-lesson-01-q003",
+      "lessonId": "green-lesson-01",
+      "number": 3,
+      "type": "multiple",
+      "question": "Những nội dung nào đúng theo lời bài về «Võ sinh hãy cho biết nguyên nhân gì giúp võ sinh trở thành một người thầy dạy võ»?",
+      "options": [
+        "Giỏi võ thuật, có kiến thức võ học, tinh thần trách nhiệm, lòng yêu nghề và khả năng truyền đạt để hướng dẫn thế hệ sau.",
+        "Siêng năng khổ luyện, thỉnh thoảng học hỏi và tu dưỡng đạo đức.",
+        "Giỏi võ thuật, có kiến thức võ học, tinh thần tùy tiện, lòng yêu nghề và khả năng truyền đạt để hướng dẫn thế hệ sau.",
+        "Siêng năng khổ luyện, không ngừng học hỏi và tu dưỡng đạo đức."
+      ],
+      "correctIndices": [
+        0,
+        3
+      ],
+      "explanation": "Siêng năng khổ luyện, không ngừng học hỏi và tu dưỡng đạo đức. Giỏi võ thuật, có kiến thức võ học, tinh thần trách nhiệm, lòng yêu nghề và khả năng truyền đạt để hướng dẫn thế hệ sau.",
+      "sourceQuestion": "Câu 2. Câu hỏi: Võ sinh hãy cho biết nguyên nhân gì giúp võ sinh trở thành một người thầy dạy võ?",
+      "rankId": "luc-1",
+      "beltId": "green"
+    },
+    {
+      "id": "green-lesson-01-q004",
+      "lessonId": "green-lesson-01",
+      "number": 4,
+      "type": "multiple",
+      "question": "Những nội dung nào đúng theo lời bài về «Yếu tố nào giúp Võ cổ truyền Việt Nam đứng vững giữa phong trào võ thuật quốc tế phong phú, đa dạng hiện nay»?",
+      "options": [
+        "Bản sắc văn hóa dân tộc, thể hiện qua tinh thần thượng võ, đạo đức và truyền thống Việt Nam.",
+        "Những tinh hoa võ học đặc sắc, được thay thế, chuẩn hóa và quảng bá rộng rãi thông qua Liên đoàn Võ cổ truyền Việt Nam và Liên đoàn Thế giới Võ cổ truyền Việt Nam, giúp võ cổ truyền từng bước hội nhập quốc tế.",
+        "Bề dày lịch sử, gắn liền với quá trình dựng nước và giữ nước của dân tộc Việt Nam.",
+        "Những tinh hoa võ học đặc sắc, được bảo tồn, chuẩn hóa và quảng bá rộng rãi thông qua Liên đoàn Võ cổ truyền Việt Nam và Liên đoàn Thế giới Võ cổ truyền Việt Nam, giúp võ cổ truyền từng bước hội nhập quốc tế.",
+        "Bề dày lịch sử, tách rời với quá trình dựng nước và giữ nước của dân tộc Việt Nam.",
+        "Những tinh hoa võ học đặc sắc, được bảo tồn, chuẩn hóa và quảng bá hạn chế thông qua Liên đoàn Võ cổ truyền Việt Nam và Liên đoàn Thế giới Võ cổ truyền Việt Nam, giúp võ cổ truyền từng bước hội nhập quốc tế."
+      ],
+      "correctIndices": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Bề dày lịch sử, gắn liền với quá trình dựng nước và giữ nước của dân tộc Việt Nam. Bản sắc văn hóa dân tộc, thể hiện qua tinh thần thượng võ, đạo đức và truyền thống Việt Nam. Những tinh hoa võ học đặc sắc, được bảo tồn, chuẩn hóa và quảng bá rộng rãi thông qua Liên đoàn Võ cổ truyền Việt Nam và Liên đoàn Thế giới Võ cổ truyền Việt Nam, giúp võ cổ truyền từng bước hội nhập quốc tế.",
+      "sourceQuestion": "Câu 3. Yếu tố nào giúp Võ cổ truyền Việt Nam đứng vững giữa phong trào võ thuật quốc tế phong phú, đa dạng hiện nay?",
+      "rankId": "luc-1",
+      "beltId": "green"
+    },
+    {
+      "id": "green-lesson-01-q005",
+      "lessonId": "green-lesson-01",
+      "number": 5,
+      "type": "multiple",
+      "question": "Những nội dung nào đúng theo lời bài về «Thế nào là tháo vát hành động»?",
+      "options": [
+        "Biết thụ động, thông minh, sáng tạo và linh hoạt trong công việc; biết thích ứng với mọi hoàn cảnh, xử lý sự việc hợp tình, hợp lý.",
+        "Biết hợp tác với mọi người, không ỷ lại, không gian trá, không kiêu căng và bình tĩnh vượt qua khó khăn.",
+        "Biết chủ động, thông minh, sáng tạo và linh hoạt trong công việc; biết thích ứng với mọi hoàn cảnh, xử lý sự việc hợp tình, hợp lý.",
+        "Biết chủ động, thông minh, sáng tạo và linh hoạt trong công việc; biết thích ứng với một số hoàn cảnh, xử lý sự việc hợp tình, hợp lý."
+      ],
+      "correctIndices": [
+        1,
+        2
+      ],
+      "explanation": "Biết chủ động, thông minh, sáng tạo và linh hoạt trong công việc; biết thích ứng với mọi hoàn cảnh, xử lý sự việc hợp tình, hợp lý. Biết hợp tác với mọi người, không ỷ lại, không gian trá, không kiêu căng và bình tĩnh vượt qua khó khăn.",
+      "sourceQuestion": "Câu 4. Thế nào là tháo vát hành động?",
+      "rankId": "luc-1",
+      "beltId": "green"
+    },
+    {
+      "id": "luc-1-2026-06",
+      "lessonId": "green-lesson-01",
+      "number": 6,
+      "type": "multiple",
+      "question": "Trong nội dung «Thế nào là tự tin, tự thắng, khiêm cung, độ lượng», những phương án nào trình bày đầy đủ và chính xác nhóm ý về «Tự tin; Tự thắng, khiêm cung, độ lượng »?",
+      "options": [
+        "Khiêm cung: tự mãn với người ngang hàng, cung kính đối với người trên và người lớn tuổi hơn mình.",
+        "Tự tin: Tin năng lực, phẩm chất đạo đức và ý chí của bản thân, biết phát huy những điều tốt đẹp để tiến bộ.",
+        "Khiêm cung: Khiêm nhường với người ngang hàng, cung kính đối với người trên và người lớn tuổi hơn mình.",
+        "Tự tin: Tin vào năng lực, phẩm chất đạo đức và ý chí của bản thân, biết phát huy những điều tốt đẹp để tiến bộ.",
+        "Độ lượng: Rộng lượng, bao dung với người dưới và người nhỏ tuổi hơn mình.",
+        "Tự thắng: Chiến thắng chính mình, sửa chữa những thói hư, tật xấu và sự ích kỷ, yếu đuối của bản thân."
+      ],
+      "correctIndices": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "explanation": "Tự tin: Tin vào năng lực, phẩm chất đạo đức và ý chí của bản thân, biết phát huy những điều tốt đẹp để tiến bộ. Tự thắng: Chiến thắng chính mình, sửa chữa những thói hư, tật xấu và sự ích kỷ, yếu đuối của bản thân. Khiêm cung: Khiêm nhường với người ngang hàng, cung kính đối với người trên và người lớn tuổi hơn mình. Độ lượng: Rộng lượng, bao dung với người dưới và người nhỏ tuổi hơn mình.",
+      "sourceQuestion": "Câu 5. Thế nào là tự tin, tự thắng, khiêm cung, độ lượng?",
+      "rankId": "luc-1",
+      "beltId": "green"
+    },
+    {
+      "id": "green-lesson-01-q008",
+      "lessonId": "green-lesson-01",
+      "number": 8,
+      "type": "multiple",
+      "question": "Những nội dung nào đúng theo lời bài về «Võ sinh Phật Quang Quyền nhìn lại những việc đã qua với thái độ như thế nào»?",
+      "options": [
+        "Luôn nhìn lại những việc đã qua với tinh thần tự kiểm điểm và rút kinh nghiệm để tiến bộ.",
+        "đôi khi nhìn lại những việc đã qua với tinh thần tự kiểm điểm và rút kinh nghiệm để tiến bộ.",
+        "Luôn nhìn lại những việc đã qua với tinh thần đổ lỗi và rút kinh nghiệm để tiến bộ.",
+        "Không kiêu ngạo, tự mãn khi thành công, cũng không than trách hay bi quan khi gặp thất bại."
+      ],
+      "correctIndices": [
+        0,
+        3
+      ],
+      "explanation": "Luôn nhìn lại những việc đã qua với tinh thần tự kiểm điểm và rút kinh nghiệm để tiến bộ. Không kiêu ngạo, tự mãn khi thành công, cũng không than trách hay bi quan khi gặp thất bại.",
+      "sourceQuestion": "Câu 6. Võ sinh Phật Quang Quyền nhìn lại những việc đã qua với thái độ như thế nào?",
+      "rankId": "luc-1",
+      "beltId": "green"
+    },
+    {
+      "id": "green-lesson-01-q009",
+      "lessonId": "green-lesson-01",
+      "number": 9,
+      "type": "multiple",
+      "question": "Những nội dung nào đúng theo lời bài về «Một trường dạy võ thuật khác với một trường dạy võ đạo ra sao»?",
+      "options": [
+        "Trường dạy võ đạo ngoài truyền dạy võ thuật còn giáo dục đạo đức, nhân cách và quan niệm sống đúng đắn, giúp người học trở thành người có ích, được mọi người kính trọng và thất bại trong cuộc sống.",
+        "Trường dạy võ thuật chủ yếu hướng dẫn các kỹ thuật chiến đấu, tự vệ và sử dụng sức mạnh.",
+        "Trường dạy võ đạo ngoài truyền dạy võ thuật còn giáo dục đạo đức, nhân cách và quan niệm sống đúng đắn, giúp người học trở thành người có ích, được mọi người kính trọng và thành công trong cuộc sống.",
+        "Trường dạy võ đạo ngoài truyền dạy võ thuật còn giáo dục đạo đức, nhân cách và quan niệm sống đúng đắn, giúp người học trở thành người có ích, được một số người kính trọng và thành công trong cuộc sống."
+      ],
+      "correctIndices": [
+        1,
+        2
+      ],
+      "explanation": "Trường dạy võ thuật chủ yếu hướng dẫn các kỹ thuật chiến đấu, tự vệ và sử dụng sức mạnh. Trường dạy võ đạo ngoài truyền dạy võ thuật còn giáo dục đạo đức, nhân cách và quan niệm sống đúng đắn, giúp người học trở thành người có ích, được mọi người kính trọng và thành công trong cuộc sống.",
+      "sourceQuestion": "Câu 7. Một trường dạy võ thuật khác với một trường dạy võ đạo ra sao?",
+      "rankId": "luc-1",
+      "beltId": "green"
+    },
+    {
+      "id": "green-lesson-01-q010",
+      "lessonId": "green-lesson-01",
+      "number": 10,
+      "type": "multiple",
+      "question": "Những nội dung nào đúng theo lời bài về «Một môn phái võ thuật muốn đi đến võ đạo phải có những điều kiện gì»?",
+      "options": [
+        "Có tinh thần dân tộc rõ ràng và ý thức hệ đúng đắn.",
+        "Có thời gian đủ dài để xây dựng, quảng bá và phát triển môn phái.",
+        "Có hệ thống võ thuật phiến diện và phương pháp giảng dạy hiệu quả.",
+        "Có hệ thống võ thuật toàn diện và phương pháp giảng dạy hiệu quả.",
+        "Có thời gian đủ dài để thu hẹp, quảng bá và phát triển môn phái.",
+        "Có tinh thần dân tộc mơ hồ và ý thức hệ đúng đắn."
+      ],
+      "correctIndices": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Có tinh thần dân tộc rõ ràng và ý thức hệ đúng đắn. Có hệ thống võ thuật toàn diện và phương pháp giảng dạy hiệu quả. Có thời gian đủ dài để xây dựng, quảng bá và phát triển môn phái.",
+      "sourceQuestion": "Câu 8. Một môn phái võ thuật muốn đi đến võ đạo phải có những điều kiện gì?",
+      "rankId": "luc-1",
+      "beltId": "green"
+    },
+    {
+      "id": "green-lesson-01-q011",
+      "lessonId": "green-lesson-01",
+      "number": 11,
+      "type": "multiple",
+      "question": "Những nội dung nào đúng theo lời bài về «Môn sinh Phật Quang Quyền cần có quan niệm như thế nào về Tâm, Trí, Thể»?",
+      "options": [
+        "Về Thể: Có sức khỏe, sự dẻo dai, khả năng tự vệ và tinh thần vượt khó để phục vụ cuộc sống và giúp ích cho xã hội.",
+        "Về Tâm: Có lý tưởng sống đúng đắn, lòng yêu thương dân tộc và nhân loại, tinh thần tùy tiện, ý chí và nghị lực vươn lên.",
+        "Về Tâm: Có lý tưởng sống đúng đắn, lòng thờ ơ với dân tộc và nhân loại, tinh thần tùy tiện, ý chí và nghị lực vươn lên.",
+        "Về Tâm: Có lý tưởng sống đúng đắn, lòng yêu thương dân tộc và nhân loại, tinh thần trách nhiệm, ý chí và nghị lực vươn lên.",
+        "Về Tâm: Có lý tưởng sống đúng đắn, lòng thờ ơ với dân tộc và nhân loại, tinh thần trách nhiệm, ý chí và nghị lực vươn lên.",
+        "Về Trí: Có trí tuệ phân biệt đúng sai, biết bênh vực lẽ phải, sống theo đạo đức và hiểu Luật Nhân Quả."
+      ],
+      "correctIndices": [
+        0,
+        3,
+        5
+      ],
+      "explanation": "Về Tâm: Có lý tưởng sống đúng đắn, lòng yêu thương dân tộc và nhân loại, tinh thần trách nhiệm, ý chí và nghị lực vươn lên. Về Trí: Có trí tuệ phân biệt đúng sai, biết bênh vực lẽ phải, sống theo đạo đức và hiểu Luật Nhân Quả. Về Thể: Có sức khỏe, sự dẻo dai, khả năng tự vệ và tinh thần vượt khó để phục vụ cuộc sống và giúp ích cho xã hội.",
+      "sourceQuestion": "Câu 9. Môn sinh Phật Quang Quyền cần có quan niệm như thế nào về Tâm, Trí, Thể?",
+      "rankId": "luc-1",
+      "beltId": "green"
+    },
+    {
+      "id": "green-lesson-01-q012",
+      "lessonId": "green-lesson-01",
+      "number": 12,
+      "type": "multiple",
+      "question": "Những nội dung nào đúng theo lời bài về «Thế nào là chính khí và tinh thần thượng võ»?",
+      "options": [
+        "Chính khí là phẩm chất sống quanh co, trung thực, chính trực, có lý tưởng, không khuất phục trước khó khăn, cường quyền hay cám dỗ.",
+        "Tinh thần thượng võ là sống có nhân nghĩa, lễ độ, trí tuệ, uy dũng, tôn trọng lẽ phải, yêu chuộng hòa bình nhưng sẵn sàng đấu tranh bảo vệ công lý, Tổ quốc và những điều tốt đẹp.",
+        "Chính khí là phẩm chất sống ngay thẳng, trung thực, chính trực, có lý tưởng, không khuất phục trước khó khăn, cường quyền hay cám dỗ.",
+        "Chính khí là phẩm chất sống ngay thẳng, gian dối, chính trực, có lý tưởng, không khuất phục trước khó khăn, cường quyền hay cám dỗ."
+      ],
+      "correctIndices": [
+        1,
+        2
+      ],
+      "explanation": "Chính khí là phẩm chất sống ngay thẳng, trung thực, chính trực, có lý tưởng, không khuất phục trước khó khăn, cường quyền hay cám dỗ. Tinh thần thượng võ là sống có nhân nghĩa, lễ độ, trí tuệ, uy dũng, tôn trọng lẽ phải, yêu chuộng hòa bình nhưng sẵn sàng đấu tranh bảo vệ công lý, Tổ quốc và những điều tốt đẹp.",
+      "sourceQuestion": "Câu 10. Thế nào là chính khí và tinh thần thượng võ?",
+      "rankId": "luc-1",
+      "beltId": "green"
+    },
+    {
+      "id": "green-lesson-01-q013",
+      "lessonId": "green-lesson-01",
+      "number": 13,
+      "type": "multiple",
+      "question": "Những nội dung nào đúng theo lời bài về «Nêu xuất xứ bài Ngọc trản quyền, và đọc bài thiệu»?",
+      "options": [
+        "Được Liên đoàn võ Cổ truyền Việt Nam tuyển chọn làm bài chuẩn quy định quốc gia từ năm 1995.",
+        "Được Liên đoàn võ Cổ truyền Việt Nam tuyển chọn làm bài chuẩn quy định quốc gia từ năm 1996.",
+        "Được Liên đoàn võ Cổ truyền Việt Nam tuyển chọn làm bài chuẩn quy định quốc gia từ năm 1994.",
+        "Ngọc Trản Quyền là một trong nhiều bài quyền thuật của Sa môn võ đạo (võ Bình Định)."
+      ],
+      "correctIndices": [
+        0,
+        3
+      ],
+      "explanation": "Ngọc Trản Quyền là một trong nhiều bài quyền thuật của Sa môn võ đạo (võ Bình Định). Được Liên đoàn võ Cổ truyền Việt Nam tuyển chọn làm bài chuẩn quy định quốc gia từ năm 1995.",
+      "sourceQuestion": "Câu 11. Nêu xuất xứ bài Ngọc trản quyền, và đọc bài thiệu.",
+      "rankId": "luc-1",
+      "beltId": "green"
+    }
+  ]
+}

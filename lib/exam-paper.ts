@@ -354,7 +354,7 @@ export function formatSelectedAnswer(
       .join('; ');
   }
 
-  if (type === 'single' || type === 'scenario') {
+  if (type === 'single' || type === 'scenario' || type === 'scenario_single') {
     return typeof answer.selectedIndex === 'number'
       ? (question.options[answer.selectedIndex] ?? 'Chưa trả lời')
       : 'Chưa trả lời';

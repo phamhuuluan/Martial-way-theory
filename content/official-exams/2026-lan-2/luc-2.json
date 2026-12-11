@@ -1,0 +1,295 @@
+{
+  "rankId": "luc-2",
+  "beltId": "green",
+  "lessonId": "green-lesson-02",
+  "questions": [
+    {
+      "id": "green-lesson-02-q001",
+      "lessonId": "green-lesson-02",
+      "number": 1,
+      "type": "multiple",
+      "question": "Những nội dung nào được nêu đầy đủ và chính xác theo lời bài về «Vào thời nào nền võ đạo của dân tộc Việt Nam gần hình thành qua việc thành lập giảng võ đường»?",
+      "options": [
+        "Năm 1253, Giảng Võ Đường được thành lập song song với Quốc Học Viện.",
+        "Năm 1252, dưới triều nhà Trần, Giảng Võ Đường được thành lập song song với Quốc Học Viện.",
+        "Năm 1253, dưới triều nhà Trần, Giảng Võ Đường được thành lập song song với Quốc Học Viện.",
+        "Từ đó, nền võ đạo của dân tộc Việt Nam bắt đầu tiến gần đến sự hình thành."
+      ],
+      "correctIndices": [
+        2,
+        3
+      ],
+      "explanation": "Năm 1253, dưới triều nhà Trần, Giảng Võ Đường được thành lập song song với Quốc Học Viện. Từ đó, nền võ đạo của dân tộc Việt Nam bắt đầu tiến gần đến sự hình thành.",
+      "sourceQuestion": "Câu 1. Vào thời nào nền võ đạo của dân tộc Việt Nam gần hình thành qua việc thành lập giảng võ đường?",
+      "rankId": "luc-2",
+      "beltId": "green"
+    },
+    {
+      "id": "green-lesson-02-q002",
+      "lessonId": "green-lesson-02",
+      "number": 2,
+      "type": "multiple",
+      "question": "Trong nội dung «Thế nào là tính cách Tộc truyền và Bí truyền», những phương án nào trình bày đầy đủ và chính xác nhóm ý về «Tộc truyền; Bí truyền»?",
+      "options": [
+        "Tộc truyền: Chỉ dạy võ trong phạm vi thu hẹp, gồm những người trong dòng họ và một vài môn đệ tâm huyết, không truyền bá hạn chế.",
+        "Tộc truyền: Chỉ dạy võ trong phạm vi thu hẹp, gồm những người trong dòng họ hoặc một vài môn đệ tâm huyết, không truyền bá rộng rãi.",
+        "Tộc truyền: Chỉ dạy võ trong phạm vi thu hẹp, gồm những người trong dòng họ và một vài môn đệ tâm huyết, không truyền bá rộng rãi.",
+        "Bí truyền: Các võ sư thời xưa vẫn giữ lại một vài thế võ độc đáo để đề phòng trường hợp học trò phản thầy. Việc giảng dạy mang tính chất tình cảm và tùy hứng, không được xây dựng thành một chương trình huấn luyện quy mô, rõ rệt. Do đó, nhiều môn võ và thế võ độc đáo dần mai một theo thời gian, không phát triển được."
+      ],
+      "correctIndices": [
+        2,
+        3
+      ],
+      "explanation": "Tộc truyền: Chỉ dạy võ trong phạm vi thu hẹp, gồm những người trong dòng họ và một vài môn đệ tâm huyết, không truyền bá rộng rãi. Bí truyền: Các võ sư thời xưa vẫn giữ lại một vài thế võ độc đáo để đề phòng trường hợp học trò phản thầy. Việc giảng dạy mang tính chất tình cảm và tùy hứng, không được xây dựng thành một chương trình huấn luyện quy mô, rõ rệt. Do đó, nhiều môn võ và thế võ độc đáo dần mai một theo thời gian, không phát triển được.",
+      "sourceQuestion": "Câu 2. Hỏi: Thế nào là tính cách Tộc truyền và Bí truyền?",
+      "rankId": "luc-2",
+      "beltId": "green"
+    },
+    {
+      "id": "luc-2-2026-04",
+      "lessonId": "green-lesson-02",
+      "number": 4,
+      "type": "multiple",
+      "question": "Tinh thần võ đạo của Phật Quang Quyền chủ trương có mấy phần? Hãy chọn đủ các phần được nêu trong lời bài.",
+      "options": [
+        "Sống",
+        "Giúp người khác sống",
+        "Sống vì người khác",
+        "Sống cho gia đình và xã hội",
+        "Sống vì chính mình"
+      ],
+      "correctIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Tinh thần võ đạo của Phật Quang Quyền chủ trương có 3 phần: Sống. Giúp người khác sống. Sống vì người khác.",
+      "sourceQuestion": "Câu 3. Tinh thần võ đạo của Phật Quang Quyền chủ trương có mấy phần?",
+      "rankId": "luc-2",
+      "beltId": "green"
+    },
+    {
+      "id": "green-lesson-02-q005",
+      "lessonId": "green-lesson-02",
+      "number": 5,
+      "type": "multiple",
+      "question": "Trong nội dung «Tinh thần võ đạo của Phật Quang Quyền chủ trương về Sống với tất cả sức sống tiềm tàng trong tâm thân, luôn cố gắng kiện toàn bản thân trên ba phương diện Bi- Trí- Dũng, những phương án nào trình bày đầy đủ và chính xác”",
+      "options": [
+        "Trí: Có trí tuệ sáng suốt, hiểu đúng nhân quả, đạo lý và pháp luật.",
+        "Sống: Sống với tất cả sức sống tiềm tàng trong tâm thân, đôi khi cố gắng kiện toàn bản thân trên ba phương diện Bi – Trí – Dũng.",
+        "Bi: Có lòng yêu thương, vị tha rộng lớn, tâm hồn cao thượng, trở thành con người toàn diện để giúp ích cho gia đình và đất nước.",
+        "Dũng: Rèn luyện thân thể và ý chí bằng võ thuật để vượt qua sợ hãi, tạo nên nghị lực, bản lĩnh và tinh thần cống hiến cho quê hương, đất nước."
+      ],
+      "correctIndices": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Sống\nSống với tất cả sức sống tiềm tàng trong tâm thân, luôn cố gắng kiện toàn bản thân trên ba phương diện Bi – Trí – Dũng.\nBi: Có lòng yêu thương, vị tha rộng lớn, tâm hồn cao thượng, trở thành con người toàn diện để giúp ích cho gia đình và đất nước.\nTrí: Có trí tuệ sáng suốt, hiểu đúng nhân quả, đạo lý và pháp luật.\nDũng: Rèn luyện thân thể và ý chí bằng võ thuật để vượt qua sợ hãi, tạo nên nghị lực, bản lĩnh và tinh thần cống hiến cho quê hương, đất nước.",
+      "sourceQuestion": "Câu 3. Tinh thần võ đạo của Phật Quang Quyền chủ trương có mấy phần?",
+      "rankId": "luc-2",
+      "beltId": "green"
+    },
+    {
+      "id": "luc-2-2026-06",
+      "lessonId": "green-lesson-02",
+      "number": 6,
+      "type": "multiple",
+      "question": "Trong nội dung «Tinh thần võ đạo của Phật Quang Quyền, những phương án nào trình bày đầy đủ và chính xác nhóm ý về «Giúp người khác sống; Sống vì người khác »?",
+      "options": [
+        "Bi: Có lòng yêu thương, vị tha rộng lớn, tâm hồn cao thượng, trở thành con người toàn diện để giúp ích cho gia đình hoặc đất nước.",
+        "Giúp người khác sống: Không lấy sự kiện toàn của bản thân làm lợi thế để lấn át hay tranh giành quyền sống của người khác; biết tôn trọng, giúp đỡ và tạo điều kiện để mọi người cùng tiến bộ và có cuộc sống tốt đẹp hơn.",
+        "Đây là nhiệm vụ cao quý nhất của môn sinh Phật Quang Quyền. Người môn sinh phải biết hy sinh một phần quyền lợi vật chất và tinh thần của mình để phụng sự mọi người; khi cần thiết, có thể hy sinh cả bản thân vì lợi ích chung. Bởi cuộc sống của mỗi người luôn gắn liền và chịu sự hỗ trợ từ cộng đồng xã hội.",
+        "Sống: Sống với một phần sức sống tiềm tàng trong tâm thân, luôn cố gắng kiện toàn bản thân trên ba phương diện Bi – Trí – Dũng.",
+        "Sống: Sống với tất cả sức sống tiềm tàng trong tâm thân, đôi khi cố gắng kiện toàn bản thân trên ba phương diện Bi – Trí – Dũng.",
+        "Cuộc sống của mỗi người luôn gắn liền và chịu sự hỗ trợ từ cộng đồng xã hội."
+      ],
+      "correctIndices": [
+        1,
+        2,
+        5
+      ],
+      "explanation": "Giúp người khác sống\nKhông lấy sự kiện toàn của bản thân làm lợi thế để lấn át hay tranh giành quyền sống của người khác. Ngược lại, phải biết tôn trọng, giúp đỡ và tạo điều kiện để mọi người cùng tiến bộ và có cuộc sống tốt đẹp hơn.\nSống vì người khác.\nĐây là nhiệm vụ cao quý nhất của môn sinh Phật Quang Quyền. Người môn sinh phải biết hy sinh một phần quyền lợi vật chất và tinh thần của mình để phụng sự mọi người; khi cần thiết, có thể hy sinh cả bản thân vì lợi ích chung. Bởi cuộc sống của mỗi người luôn gắn liền và chịu sự hỗ trợ từ cộng đồng xã hội",
+      "rankId": "luc-2",
+      "beltId": "green"
+    },
+    {
+      "id": "green-lesson-02-q007",
+      "lessonId": "green-lesson-02",
+      "number": 7,
+      "type": "multiple",
+      "question": "«Hãy trình bày mục đích của Phật Quang Quyền»?",
+      "options": [
+        "Bảo tồn, phát triển hoặc quảng bá võ cổ truyền Việt Nam; nêu cao tinh thần thượng võ, bất khuất của dân tộc.",
+        "Bảo tồn, ngưng trệ và quảng bá võ cổ truyền Việt Nam; nêu cao tinh thần thượng võ, bất khuất của dân tộc.",
+        "thay thế, phát triển và quảng bá võ cổ truyền Việt Nam; nêu cao tinh thần thượng võ, bất khuất của dân tộc.",
+        "Huấn luyện môn sinh về Võ lực, Võ thuật và Võ đạo (đạo đức) trên tinh thần Bi – Trí – Dũng.",
+        "Không ngừng nghiên cứu, sáng tạo các bài quyền, thế võ nhằm góp phần xây dựng nền võ học Việt Nam ngày càng phong phú.",
+        "Bảo tồn, phát triển và quảng bá võ cổ truyền Việt Nam; nêu cao tinh thần thượng võ, bất khuất của dân tộc."
+      ],
+      "correctIndices": [
+        3,
+        4,
+        5
+      ],
+      "explanation": "Bảo tồn, phát triển và quảng bá võ cổ truyền Việt Nam; nêu cao tinh thần thượng võ, bất khuất của dân tộc. Không ngừng nghiên cứu, sáng tạo các bài quyền, thế võ nhằm góp phần xây dựng nền võ học Việt Nam ngày càng phong phú. Huấn luyện môn sinh về Võ lực, Võ thuật và Võ đạo (đạo đức) trên tinh thần Bi – Trí – Dũng.",
+      "sourceQuestion": "Câu 4. Hãy trình bày mục đích của Phật Quang Quyền?",
+      "rankId": "luc-2",
+      "beltId": "green"
+    },
+    {
+      "id": "green-lesson-02-q008",
+      "lessonId": "green-lesson-02",
+      "number": 8,
+      "type": "multiple",
+      "question": "«Về Võ lực, Phật Quang Quyền huấn luyện môn sinh ra sao»?",
+      "options": [
+        "Có khả năng chịu đựng khó khăn, đẩy lùi bệnh tật, giữ cho thân thể luôn tráng kiện và lành mạnh.",
+        "Một thân hình rắn rỏi, vững vàng, sức khỏe mau mệt và mạnh mẽ.",
+        "Một thân hình rắn rỏi, vững vàng, sức khỏe dẻo dai và mạnh mẽ.",
+        "Một thân hình rắn rỏi, vững vàng, sức khỏe dẻo dai hoặc mạnh mẽ."
+      ],
+      "correctIndices": [
+        0,
+        2
+      ],
+      "explanation": "Một thân hình rắn rỏi, vững vàng, sức khỏe dẻo dai và mạnh mẽ. Có khả năng chịu đựng khó khăn, đẩy lùi bệnh tật, giữ cho thân thể luôn tráng kiện và lành mạnh.",
+      "sourceQuestion": "Câu 5. Về Võ lực, Phật Quang Quyền huấn luyện môn sinh ra sao?",
+      "rankId": "luc-2",
+      "beltId": "green"
+    },
+    {
+      "id": "green-lesson-02-q009",
+      "lessonId": "green-lesson-02",
+      "number": 9,
+      "type": "multiple",
+      "question": "«Về Võ thuật, Phật Quang Quyền huấn luyện cho môn sinh như thế nào»?",
+      "options": [
+        "Kỹ thuật sử dụng sức mạnh tinh vi để tự vệ hữu hiệu.",
+        "Đạt đến một nghệ thuật cao quý nhằm phục vụ con người và sẵn sàng bênh vực lẽ có thể.",
+        "Đạt đến một nghệ thuật cao quý nhằm phục vụ con người và sẵn sàng bênh vực lẽ phải.",
+        "Đạt đến một nghệ thuật cao quý nhằm phục vụ con người hoặc sẵn sàng bênh vực lẽ phải."
+      ],
+      "correctIndices": [
+        0,
+        2
+      ],
+      "explanation": "Kỹ thuật sử dụng sức mạnh tinh vi để tự vệ hữu hiệu. Đạt đến một nghệ thuật cao quý nhằm phục vụ con người và sẵn sàng bênh vực lẽ phải.",
+      "sourceQuestion": "Câu 6. Về Võ thuật, Phật Quang Quyền huấn luyện cho môn sinh như thế nào?",
+      "rankId": "luc-2",
+      "beltId": "green"
+    },
+    {
+      "id": "green-lesson-02-q010",
+      "lessonId": "green-lesson-02",
+      "number": 10,
+      "type": "multiple",
+      "question": "«Về Võ Ðạo, PQQ huấn luyện cho môn sinh những gì»?",
+      "options": [
+        "Nếp sống đồng môn, truyền thống hy sinh và đức độ khoan dung, từ ái.",
+        "Tâm hồn cao thượng, ý chí quật cường, phong thái hào hiệp và tinh thần kỷ luật tự giác.",
+        "Phục vụ bản thân, gia đình, dân tộc và nhân loại.",
+        "Tâm hồn cao thượng, ý chí quật cường, phong thái hào hiệp hoặc tinh thần kỷ luật tự giác."
+      ],
+      "correctIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Tâm hồn cao thượng, ý chí quật cường, phong thái hào hiệp và tinh thần kỷ luật tự giác. Nếp sống đồng môn, truyền thống hy sinh và đức độ khoan dung, từ ái. Phục vụ bản thân, gia đình, dân tộc và nhân loại.",
+      "sourceQuestion": "Câu 7. Về Võ Ðạo, PQQ huấn luyện cho môn sinh những gì?",
+      "rankId": "luc-2",
+      "beltId": "green"
+    },
+    {
+      "id": "green-lesson-02-q011",
+      "lessonId": "green-lesson-02",
+      "number": 11,
+      "type": "multiple",
+      "question": "«Phật Quang Quyền hoạt động theo các tôn chỉ nào»?",
+      "options": [
+        "Luôn tích cực góp phần vào công cuộc giáo dục thanh thiếu niên.",
+        "Xây dựng tình thương yêu, kính trọng và kỷ luật trong môn phái, giúp môn sinh đoàn kết, nêu cao danh dự và hoàn thiện bản thân.",
+        "Mọi hoạt động đều không mang tính chất chính trị, Luôn tôn trọng các võ phái khác để cùng xây dựng nền võ học Việt Nam trong tinh thần võ hữu chân chính .",
+        "Lấy con người làm cứu cánh, lấy đạo đức, đạo hạnh làm phương châm, lấy kỹ thuật và ý chí quật cường làm phương tiện."
+      ],
+      "correctIndices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Lấy con người làm cứu cánh, lấy đạo đức, đạo hạnh làm phương châm, lấy kỹ thuật và ý chí quật cường làm phương tiện. Xây dựng tình thương yêu, kính trọng và kỷ luật trong môn phái, giúp môn sinh đoàn kết, nêu cao danh dự và hoàn thiện bản thân….",
+      "sourceQuestion": "Câu 8. Phật Quang Quyền hoạt động theo các tôn chỉ nào?",
+      "rankId": "luc-2",
+      "beltId": "green"
+    },
+    {
+      "id": "green-lesson-02-q013",
+      "lessonId": "green-lesson-02",
+      "number": 13,
+      "type": "multiple",
+      "question": "Trong nội dung «Thế nào là Đức của con nhà võ», những phương án nào trình bày đầy đủ và chính xác nhóm ý về «Sống nghĩa khí; Sẵn sàng giúp đỡ người khác»?",
+      "options": [
+        "Sẵn sàng giúp đỡ người khác, dám hy sinh vì việc nghĩa; sống quang minh chính đại, không gian dối, không xu nịnh.",
+        "Luôn giữ gìn danh dự bản thân, môn phái và góp phần phụng sự  môn phái,gia đình, xã hội, đất nước",
+        "Sống nghĩa khí, ngay thẳng, giữ chữ tín và lòng tự trọng.",
+        "Nói được làm được, giữ trọn lời hứa; không vì danh lợi mà làm điều trái đạo lý."
+      ],
+      "correctIndices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Sống nghĩa khí, ngay thẳng, giữ chữ tín và lòng tự trọng. Sẵn sàng giúp đỡ người khác, dám hy sinh vì việc nghĩa; sống quang minh chính đại, không gian dối, không xu nịnh…",
+      "sourceQuestion": "Câu 9. Thế nào là Đức của con nhà võ?",
+      "rankId": "luc-2",
+      "beltId": "green"
+    },
+    {
+      "id": "green-lesson-02-q015",
+      "lessonId": "green-lesson-02",
+      "number": 15,
+      "type": "multiple",
+      "question": "Trong nội dung «Thế nào là Đạo trong võ cổ truyền Việt Nam», những phương án nào trình bày đầy đủ và chính xác nhóm ý về «Những chuẩn mực đạo đức và cách; Võ đạo được xây dựng trên nền»?",
+      "options": [
+        "Người học võ không chỉ rèn luyện võ công mà còn phải tu dưỡng đạo đức, hoàn thiện nhân cách để trở thành người có ích cho gia đình, xã hội và đất nước.",
+        "Võ đạo được xây dựng trên nền tảng nhân, lễ, nghĩa, trí, tín, dũng.",
+        "Những chuẩn mực đạo đức và cách ứng xử của người học võ đối với thầy tổ, môn phái, đồng môn, võ lâm và xã hội.",
+        "Đề cao tinh thần tôn sư trọng đạo, uống nước nhớ nguồn, sống nghĩa tình, trung thực, trách nhiệm và phụng sự cộng đồng."
+      ],
+      "correctIndices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Những chuẩn mực đạo đức và cách ứng xử của người học võ đối với thầy tổ, môn phái, đồng môn, võ lâm và xã hội. Võ đạo được xây dựng trên nền tảng nhân, lễ, nghĩa, trí, tín, dũng….",
+      "sourceQuestion": "Câu 10. Thế nào là Đạo trong võ cổ truyền Việt Nam?",
+      "rankId": "luc-2",
+      "beltId": "green"
+    },
+    {
+      "id": "green-lesson-02-q017",
+      "lessonId": "green-lesson-02",
+      "number": 17,
+      "type": "multiple",
+      "question": "Trong nội dung «Hãy nêu xuất xứ bài Hùng Kê Quyền», những phương án nào trình bày đầy đủ và chính xác nhóm ý về «Hùng Kê Quyền là bài quyền gồm; Người đúc kết và sáng tạo bài»?",
+      "options": [
+        "Hùng Kê Quyền là bài quyền gồm 48 chiêu thức, được sáng tạo từ các thế đánh của gà chọi.",
+        "Sau khi nhà Tây Sơn suy vong, bài quyền tưởng như thất truyền. Tuy nhiên, truyền nhân của Hùng Kê Quyền vẫn còn được lưu giữ và truyền lại cho hậu thế, tiêu biểu là võ sư Ngô Bông ở Quảng Ngãi.",
+        "Người đúc kết và sáng tạo bài quyền là Đông Định Vương Nguyễn Lữ, em út trong Tây Sơn Tam Kiệt gồm Nguyễn Nhạc, Nguyễn Huệ và Nguyễn Lữ.",
+        "Hùng Kê Quyền là bài quyền gồm 47 chiêu thức, được sáng tạo từ các thế đánh của gà chọi."
+      ],
+      "correctIndices": [
+        0,
+        2
+      ],
+      "explanation": "Hùng Kê Quyền là bài quyền gồm 48 chiêu thức, được sáng tạo từ các thế đánh của gà chọi. Người đúc kết và sáng tạo bài quyền là Đông Định Vương Nguyễn Lữ, em út trong Tây Sơn Tam Kiệt gồm Nguyễn Nhạc, Nguyễn Huệ và Nguyễn Lữ….",
+      "sourceQuestion": "11. Câu: Hãy nêu xuất xứ bài Hùng Kê Quyền.",
+      "rankId": "luc-2",
+      "beltId": "green"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ import { buildRankBank } from './lib/exam-bank-build.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const quizDir = path.join(root, 'content', 'quizzes');
 const contentDir = path.join(root, 'content');
-const bankDir = path.join(contentDir, 'practice-bank');
+const bankDir = path.join(contentDir, 'practice');
 
 /** Một ngân hàng cho mỗi cấp có bài lý thuyết. Khớp promotionLessonId trong lib/belt-ranks.ts. */
 const RANK_LESSONS = [

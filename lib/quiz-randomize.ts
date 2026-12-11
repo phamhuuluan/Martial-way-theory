@@ -30,7 +30,7 @@ export function randomizeQuestionPresentation(
     return { ...question, itemsOrder: shuffleIndices(question.items?.length ?? 0, random) };
   }
 
-  if (type === 'single' || type === 'multiple' || type === 'scenario') {
+  if (type === 'single' || type === 'multiple' || type === 'scenario' || type === 'scenario_single') {
     return { ...question, optionsOrder: shuffleIndices(question.options.length, random) };
   }
 

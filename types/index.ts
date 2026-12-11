@@ -44,6 +44,7 @@ export type QuizQuestionType =
   | 'matching'
   | 'ordering'
   | 'scenario'
+  | 'scenario_single'
   | 'truefalse'
   | 'definition';
 
@@ -73,7 +74,7 @@ export interface QuizQuestion {
   correctOrder?: number[];
   /** Điền định nghĩa: câu đáp án mẫu để chấm độ khớp từ */
   sampleAnswer?: string;
-  /** Ngưỡng khớp từ của điền định nghĩa. Mặc định 0.65 */
+  /** Ngưỡng khớp từ của điền định nghĩa. Mặc định 0.6 */
   matchThreshold?: number;
   explanation?: string;
   sourceQuestion?: string;

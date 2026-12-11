@@ -18,13 +18,21 @@ import {
   type ExamSession,
 } from '@/lib/exam-results';
 
+export interface OfficialPaperSize {
+  rankId: string;
+  issuedCount: number;
+  configuredCount: number;
+  bankCount: number;
+}
+
 interface OfficialExamEntryProps {
-  paperRankIds: string[];
+  papers: OfficialPaperSize[];
 }
 
 let keptOpenSessions: ExamSession[] | null = null;
 
-export function OfficialExamEntry({ paperRankIds }: OfficialExamEntryProps) {
+export function OfficialExamEntry({ papers }: OfficialExamEntryProps) {
+  const paperRankIds = papers.map((paper) => paper.rankId);
   const router = useRouter();
   const rememberedSessions = (keptOpenSessions ?? peekExamSessions() ?? []).filter(
     (session) => session.status && session.id && session.name
@@ -143,6 +151,8 @@ export function OfficialExamEntry({ paperRankIds }: OfficialExamEntryProps) {
       if (requestId === lookupRequest.current) setLookingUp(false);
     }
   };
+
+  const foundPaper = found ? papers.find((item) => item.rankId === found.rankId) : undefined;
 
   const start = () => {
     if (!found) return;
@@ -269,6 +279,17 @@ export function OfficialExamEntry({ paperRankIds }: OfficialExamEntryProps) {
               <span className="text-text-secondary">Cấp đai: </span>
               {found.capDai}
             </p>
+            {foundPaper ? (
+              <p>
+                <span className="text-text-secondary">Số câu: </span>
+                {foundPaper.issuedCount} câu
+              </p>
+            ) : null}
+            {foundPaper && foundPaper.bankCount < foundPaper.configuredCount ? (
+              <p className="text-text-secondary">
+                Ngân hàng cấp này có {foundPaper.bankCount} câu, cần bổ sung để đủ {foundPaper.configuredCount} câu theo cấu hình.
+              </p>
+            ) : null}
             <p>
               <span className="text-text-secondary">Kỳ thi: </span>
               {found.examSessionName}

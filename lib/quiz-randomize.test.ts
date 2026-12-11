@@ -3,7 +3,7 @@ import {
   randomizeQuestionPresentation,
   randomizeQuizSession,
 } from '@/lib/quiz-randomize';
-import { isAnswerCorrect } from '@/lib/quiz-engine';
+import { formatCorrectAnswer, isAnswerCorrect } from '@/lib/quiz-engine';
 import type { QuizData, QuizQuestion } from '@/types';
 
 function createSeededRandom(seed: number) {
@@ -192,6 +192,38 @@ describe('randomizeQuestionPresentation', () => {
     expect(
       isAnswerCorrect(randomized, getCorrectAnswer(randomized))
     ).toBe(true);
+  });
+});
+
+describe('scenario questions', () => {
+  const scenario: QuizQuestion = {
+    id: 'q-scenario',
+    lessonId: 'lesson-1',
+    number: 8,
+    type: 'scenario_single',
+    question: 'Võ sinh sống đức độ sẽ làm gì?',
+    options: ['Phớt lờ', 'Giúp mọi người cùng tiến bộ', 'Chỉ trích', 'Cô lập'],
+    correctIndex: 1,
+  };
+
+  it('shuffles scenario options away from a fixed letter and still scores the same option', () => {
+    let sawDifferentOrder = false;
+
+    for (let seed = 0; seed < 40; seed++) {
+      const randomized = randomizeQuestionPresentation(scenario, createSeededRandom(seed));
+      expect(randomized.optionsOrder).toBeDefined();
+      expect(randomized.correctIndex).toBe(1);
+      expect(formatCorrectAnswer(randomized)).toBe('Giúp mọi người cùng tiến bộ');
+      expect(isAnswerCorrect(randomized, { selectedIndex: 1 })).toBe(true);
+      expect(isAnswerCorrect(randomized, { selectedIndex: randomized.optionsOrder?.[0] ?? 0 })).toBe(
+        randomized.optionsOrder?.[0] === 1
+      );
+      if (JSON.stringify(randomized.optionsOrder) !== JSON.stringify([0, 1, 2, 3])) {
+        sawDifferentOrder = true;
+      }
+    }
+
+    expect(sawDifferentOrder).toBe(true);
   });
 });
 

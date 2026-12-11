@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ExamLoadingOverlay } from '@/components/exam/ExamLoadingOverlay';
 import { OfficialExamWrapper } from '@/components/exam/OfficialExamWrapper';
-import { getExamConfig, getExamLevelName } from '@/lib/exam-config';
+import { examDrawCount, getExamConfig, getExamLevelName } from '@/lib/exam-config';
 import { getExamBank, listOfficialCatalog } from '@/lib/exam-bank';
 
 interface Props {
@@ -11,6 +11,7 @@ interface Props {
 }
 
 export function generateStaticParams() {
+  // Gồm 13 đề lần 2/2026 và các cấp từ Hoàng Đai trở lên trong cùng thư mục.
   return listOfficialCatalog().map((entry) => ({ rankId: entry.rankId }));
 }
 
@@ -37,7 +38,7 @@ export default async function OfficialRankPage({ params }: Props) {
         fullName={getExamLevelName(rankId)}
         beltId={config.beltId}
         durationMinutes={config.durationMinutes}
-        questionCount={config.questionCount}
+        questionCount={examDrawCount(config.questionCount, bank.questions.length)}
         questions={bank.questions}
       />
     </Suspense>

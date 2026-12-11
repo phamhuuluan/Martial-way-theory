@@ -10,13 +10,14 @@ import type { ExamBankFile } from '@/types/exam';
 
 export type ExamBankPurpose = 'practice' | 'official';
 
-const PRACTICE_BANK_DIR = path.join(process.cwd(), 'content', 'practice-bank');
+const PRACTICE_BANK_DIR = path.join(process.cwd(), 'content', 'practice');
 
 /**
- * Ngân hàng thi chính thức trong content/official-bank.
- * Ôn luyện dùng content/practice-bank.
+ * Ngân hàng thi chính thức kỳ 2/2026 trong content/official-exams/2026-lan-2.
+ * Ôn luyện dùng content/practice.
+ * Bộ JSON cũ nằm ở content/mock-exams và không được tab Thi đọc.
  */
-const OFFICIAL_BANK_DIR = path.join(process.cwd(), 'content', 'official-bank');
+const OFFICIAL_BANK_DIR = path.join(process.cwd(), 'content', 'official-exams', '2026-lan-2');
 
 function bankDirectory(purpose: ExamBankPurpose): string {
   return purpose === 'official' ? OFFICIAL_BANK_DIR : PRACTICE_BANK_DIR;

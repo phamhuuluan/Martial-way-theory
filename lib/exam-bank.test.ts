@@ -2,9 +2,9 @@ import fs from 'fs';
 import path from 'path';
 import { describe, expect, it } from 'vitest';
 import { BELT_RANKS } from '@/lib/belt-ranks';
-import { getExamBank, listPracticeCatalog } from '@/lib/exam-bank';
+import { getExamBank, listOfficialCatalog, listPracticeCatalog } from '@/lib/exam-bank';
 import { getExamConfig, getPracticeRanks } from '@/lib/exam-config';
-import { selectPracticeQuestions } from '@/lib/exam-paper';
+import { selectExamQuestions, selectPracticeQuestions } from '@/lib/exam-paper';
 import type { ExamBankQuestion } from '@/types/exam';
 
 function assertAnswerable(question: ExamBankQuestion) {
@@ -55,7 +55,7 @@ function assertAnswerable(question: ExamBankQuestion) {
   if (type === 'definition') {
     expect(question.sampleAnswer?.trim().length).toBeGreaterThan(0);
     expect(question.options).toEqual([]);
-    expect(question.matchThreshold ?? 0.65).toBeGreaterThanOrEqual(0.65);
+    expect(question.matchThreshold ?? 0.6).toBeGreaterThanOrEqual(0.6);
   }
 }
 
@@ -64,7 +64,7 @@ describe('exam banks', () => {
 
   it('stores one bank file per lesson rank and no color-wide bank', () => {
     const files = fs
-      .readdirSync(path.join(process.cwd(), 'content', 'practice-bank'))
+      .readdirSync(path.join(process.cwd(), 'content', 'practice'))
       .filter((file) => file.endsWith('.json'))
       .sort();
     expect(files).toEqual(ranks.map((rank) => `${rank.id}.json`).sort());
@@ -147,10 +147,64 @@ describe('exam banks', () => {
       questionCount: 25,
       durationMinutes: 30,
     });
-    expect(getExamBank('lam-1', 'official')?.questions).toEqual(getExamBank('lam-1', 'practice')?.questions);
+    const officialLam1 = getExamBank('lam-1', 'official');
+    expect(officialLam1?.questions.length).toBeGreaterThan(0);
+    expect(officialLam1?.lessonId).toBe('blue-lesson-01');
+    expect(officialLam1?.questions).not.toEqual(getExamBank('lam-1', 'practice')?.questions);
     expect(getExamBank('blue')).toBeNull();
     expect(brownBank?.questions.length).toBeGreaterThan(0);
     expect(getExamBank('chuan-hong')).toBeNull();
     expect(BELT_RANKS.find((rank) => rank.id === 'chuan-hong')?.promotionLessonId).toBeUndefined();
+  });
+
+  it('loads the 2026 papers plus the higher belts', () => {
+    const importedIds = [
+      'nau',
+      'lam-1',
+      'lam-2',
+      'lam-3',
+      'lam-4',
+      'luc-1',
+      'luc-2',
+      'luc-3',
+      'luc-4',
+      'hong-1',
+      'hong-2',
+      'hong-3',
+      'hong-4',
+    ];
+    const higherIds = ['hoang-1', 'hoang-2', 'hoang-3', 'hoang-4', 'chuan-bach', 'bach'];
+    const catalog = listOfficialCatalog();
+    expect(catalog.map((entry) => entry.rankId).sort()).toEqual(
+      [...importedIds, ...higherIds].sort()
+    );
+
+    for (const rankId of [...importedIds, ...higherIds]) {
+      const bank = getExamBank(rankId, 'official');
+      const config = getExamConfig(rankId);
+      expect(bank?.questions.length).toBeGreaterThan(0);
+      expect(selectExamQuestions(bank!.questions, config!.questionCount, () => 0)).toHaveLength(
+        Math.min(config!.questionCount, bank!.questions.length)
+      );
+    }
+
+    for (const rankId of importedIds) {
+      for (const question of getExamBank(rankId, 'official')?.questions ?? []) {
+        if (question.type === 'multiple' && (question.correctIndices?.length ?? 0) < 2) {
+          expect(question.correctIndices?.[0]).toBeGreaterThanOrEqual(0);
+          continue;
+        }
+        assertAnswerable(question);
+      }
+    }
+
+    expect(getExamBank('hoang-1', 'official')?.questions.length).toBe(50);
+    expect(getExamBank('bach', 'official')?.questions.length).toBe(72);
+    expect(getExamBank('hong-2', 'official')?.questions.length).toBe(21);
+
+    for (const entry of catalog) {
+      expect(entry.drawCount).toBe(Math.min(entry.questionCount, entry.bankCount));
+      expect(entry.drawCount).toBeLessThanOrEqual(entry.bankCount);
+    }
   });
 });

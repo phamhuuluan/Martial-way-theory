@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { isCandidateProfileComplete, isValidBirthDate } from '@/lib/candidate-profile';
 import { getExamConfig, getPracticeRanks } from '@/lib/exam-config';
+import { randomizeQuestionPresentation } from '@/lib/quiz-randomize';
 import {
   buildExamAttempt,
   examElapsedMs,
@@ -102,6 +103,34 @@ describe('selectExamQuestions', () => {
     const paper = selectExamQuestions(bank, 10, () => 0);
     expect(paper).toHaveLength(3);
     expect(new Set(paper.map((item) => item.id))).toEqual(new Set(['a', 'b', 'c']));
+  });
+
+  it('draws the configured count when the bank is equal or larger, without duplicate ids', () => {
+    const equalPaper = selectExamQuestions(bank, bank.length, () => 0.3);
+    expect(equalPaper).toHaveLength(bank.length);
+    expect(new Set(equalPaper.map((item) => item.id)).size).toBe(bank.length);
+
+    const largerBank = [
+      ...bank,
+      question({ id: 'd' }),
+      question({ id: 'e' }),
+    ];
+    const largerPaper = selectExamQuestions(largerBank, 3, () => 0.2);
+    expect(largerPaper).toHaveLength(3);
+    expect(new Set(largerPaper.map((item) => item.id)).size).toBe(3);
+  });
+
+  it('grades a shuffled question the same as the original when the answer follows the option', () => {
+    const source = question({
+      id: 'shuffle-grade',
+      options: ['Sai', 'Đúng', 'Nhiễu', 'Khác'],
+      correctIndex: 1,
+    });
+    const randomized = randomizeQuestionPresentation(source, () => 0.9);
+    const before = gradeExam([source], { 'shuffle-grade': { questionId: 'shuffle-grade', selectedIndex: 1 } });
+    const after = gradeExam([randomized], { 'shuffle-grade': { questionId: 'shuffle-grade', selectedIndex: 1 } });
+    expect(after.correctCount).toBe(before.correctCount);
+    expect(after.score).toBe(before.score);
   });
 
   it('covers different source questions before adding another variant', () => {

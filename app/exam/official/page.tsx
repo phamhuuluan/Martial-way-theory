@@ -9,11 +9,18 @@ export const metadata: Metadata = {
 };
 
 export default function ExamOfficialPage() {
-  const paperRankIds = listOfficialCatalog().map((entry) => entry.rankId);
+  const catalog = listOfficialCatalog();
 
   return (
     <ExamSection tab="official">
-      <OfficialExamEntry paperRankIds={paperRankIds} />
+      <OfficialExamEntry
+        papers={catalog.map((entry) => ({
+          rankId: entry.rankId,
+          issuedCount: entry.drawCount,
+          configuredCount: entry.questionCount,
+          bankCount: entry.bankCount,
+        }))}
+      />
     </ExamSection>
   );
 }

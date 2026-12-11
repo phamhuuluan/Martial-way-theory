@@ -1,0 +1,328 @@
+{
+  "rankId": "nau",
+  "beltId": "brown",
+  "lessonId": "brown-lesson-01",
+  "questions": [
+    {
+      "id": "nau-1-c01-01",
+      "lessonId": "brown-lesson-01",
+      "number": 1,
+      "type": "multiple",
+      "question": "Sáu lời thề của môn sinh Phật Quang Quyền gồm những nội dung nào?",
+      "options": [
+        "Tập võ để phụng sự đất nước.",
+        "Yêu thích rèn luyện giúp đời.",
+        "Tập võ để chiến thắng sự yếu đuối trong lòng mình và đạt được hạnh nhẫn nhục tận cùng.",
+        "Tập võ để học tập chánh pháp.",
+        "Tập võ để bênh vực người vô tội bị xem thường.",
+        "Rất trung thành với thầy tổ, rất chân thành với huynh đệ.",
+        "Tập võ để bênh vực kẻ vô tội bị ức hiếp.",
+        "Tập võ để chiến thắng sự sợ hãi trong lòng mình và đạt được hạnh nhẫn nhục tận cùng.",
+        "Tập võ để bảo vệ đất nước.",
+        "Tập võ để bảo vệ chánh pháp.",
+        "Rất trung thành với thầy tổ, rất tín nghĩa với huynh đệ.",
+        "Yêu thích lao động giúp đời."
+      ],
+      "correctIndices": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "explanation": "6 lời thế: Một, tập võ để chiến thắng sự sợ hãi trong lòng mình và đạt được hạnh nhẫn nhục tận cùng. Hai, tập võ để bênh vực kẻ vô tội bị ức hiếp. Ba, tập võ để bảo vệ chánh pháp. Bốn, tập võ để bảo vệ đất nước. Năm, rất trung thành với thầy tổ, rất tín nghĩa với huynh đệ. Sáu, yêu thích lao động giúp đời.",
+      "sourceQuestion": "Câu 1. Đọc thuộc 6 lời thế môn sinh Phật Quang Quyền (giám khảo có thể hỏi bất kỳ câu nào trong 6 câu).",
+      "rankId": "nau",
+      "beltId": "brown"
+    },
+    {
+      "id": "nau-1-c02-01",
+      "lessonId": "brown-lesson-01",
+      "number": 2,
+      "type": "single",
+      "question": "Phật Quang Quyền (PQQ) thành lập vào thời gian nào?",
+      "options": [
+        "Năm 1992, trong thời gian đầu xây dựng chùa Phật Quang.",
+        "Năm 1992, trong những ngày đầu hình thành chùa Phật Quang.",
+        "Năm 1992, trong những ngày đầu xây dựng môn phái Phật Quang Quyền.",
+        "Năm 1998, sau những ngày đầu hình thành chùa Phật Quang."
+      ],
+      "correctIndex": 1,
+      "explanation": "PQQ được thành lập: Năm 1992, trong những ngày đầu hình thành chùa chùa Phật Quang.",
+      "sourceQuestion": "Câu 2. Phật Quang Quyền (PQQ) thành lập ngày tháng năm nào? Do ai sáng lập, ý tưởng từ đâu mà lập ra môn võ này?",
+      "rankId": "nau",
+      "beltId": "brown"
+    },
+    {
+      "id": "nau-1-c02-02",
+      "lessonId": "brown-lesson-01",
+      "number": 3,
+      "type": "definition",
+      "question": "Môn phái Phật Quang Quyền do ai sáng lập?",
+      "options": [],
+      "sampleAnswer": "Võ sư Thượng tọa Thượng Chân hạ Quang, Viện chủ chùa Phật Quang.",
+      "matchThreshold": 0.6,
+      "explanation": "Môn phái PQQ do: Võ sư Thượng tọa Thượng Chân hạ Quang, Viện chủ chùa Phật Quang sáng lập nên.",
+      "sourceQuestion": "Câu 2. Phật Quang Quyền (PQQ) thành lập ngày tháng năm nào? Do ai sáng lập, ý tưởng từ đâu mà lập ra môn võ này?",
+      "rankId": "nau",
+      "beltId": "brown"
+    },
+    {
+      "id": "nau-1-c02-03",
+      "lessonId": "brown-lesson-01",
+      "number": 4,
+      "type": "multiple",
+      "question": "Ý tưởng và mong muốn nào đã dẫn đến việc lập ra môn phái Phật Quang Quyền?",
+      "options": [
+        "Xây dựng thế hệ văn võ song toàn, phụng sự Đạo pháp và đất nước.",
+        "Võ sư sáng tổ có cơ duyên tham học nhiều bậc tiền bối về võ thuật, từ đó truyền dạy những tinh hoa trong võ học.",
+        "Mong muốn phục dựng truyền thống võ học trong Phật giáo.",
+        "Giúp Tăng Ni và thanh thiếu niên rèn luyện sức khỏe, đạo đức và ý chí.",
+        "Xây dựng thế hệ văn võ song toàn, phụng sự Đạo pháp và dân tộc.",
+        "Mong muốn phục dựng truyền thống võ học trong Thiền môn.",
+        "Võ sư sáng tổ có cơ duyên tham học nhiều tiền bối võ thuật, từ đó đúc kết được những tinh hoa trong võ học.",
+        "Giúp Tăng Ni và thanh thiếu niên rèn luyện sức khỏe, đạo đức và bản lĩnh."
+      ],
+      "correctIndices": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "explanation": "Nguồn gốc ý tưởng: Võ sư sáng tổ lại có cơ duyên được tham học nhiều bậc tiền bối về võ thuật từ đó đúc kết được những tinh hoa trong võ học. Mong muốn phục dựng truyền thống võ học trong Thiền môn. Giúp Tăng Ni và thanh thiếu niên rèn luyện sức khỏe, đạo đức và bản lĩnh. Xây dựng thế hệ văn võ song toàn, phụng sự Đạo pháp và dân tộc.",
+      "sourceQuestion": "Câu 2. Phật Quang Quyền (PQQ) thành lập ngày tháng năm nào? Do ai sáng lập, ý tưởng từ đâu mà lập ra môn võ này?",
+      "rankId": "nau",
+      "beltId": "brown"
+    },
+    {
+      "id": "nau-1-c03-01",
+      "lessonId": "brown-lesson-01",
+      "number": 5,
+      "type": "definition",
+      "question": "Môn phái đã bái vị tôn giả nào làm Thái Tổ Sư của môn phái?",
+      "options": [],
+      "sampleAnswer": "Tôn giả Rahula (La Hầu La).",
+      "matchThreshold": 0.6,
+      "explanation": "Môn phái bái tôn giả Rahula (La Hầu La), một trong thập đại đệ tử của Đức Phật với danh hiệu Mật Hạnh Đệ Nhất Bảo hộ Tăng đoàn làm Thái Tổ Sư của môn phái.",
+      "sourceQuestion": "Câu 3. Môn phái đã bái vị tôn giả nào làm Thái Tổ Sư của môn phái?",
+      "rankId": "nau",
+      "beltId": "brown"
+    },
+    {
+      "id": "nau-1-c04-01",
+      "lessonId": "brown-lesson-01",
+      "number": 6,
+      "type": "single",
+      "question": "Võ sư sáng tổ Phật Quang Quyền sinh ngày tháng năm nào?",
+      "options": [
+        "Sinh ngày 9 tháng 12 năm 1959.",
+        "Sinh ngày 9 tháng 12 năm 1969.",
+        "Sinh ngày 29 tháng 10 năm 1959.",
+        "Sinh ngày 19 tháng 2 năm 1959."
+      ],
+      "correctIndex": 0,
+      "explanation": "Sinh ngày 9 tháng 12 năm 1959.",
+      "sourceQuestion": "Câu 4. Cho biết danh tính, ngày sinh của võ sư sáng tổ Phật Quang Quyền?",
+      "rankId": "nau",
+      "beltId": "brown"
+    },
+    {
+      "id": "nau-1-c05-01",
+      "lessonId": "brown-lesson-01",
+      "number": 7,
+      "type": "definition",
+      "question": "Chưởng môn hiện nay của môn phái Phật Quang Quyền là ai?",
+      "options": [],
+      "sampleAnswer": "Võ sư Đại Đức Thích Nghiêm Giám.",
+      "matchThreshold": 0.6,
+      "explanation": "Chưởng môn hiện nay PQQ là Võ sư Đại Đức Thích Nghiêm Giám.",
+      "sourceQuestion": "Câu 5. Chưởng môn hiện nay của môn phái là ai?",
+      "rankId": "nau",
+      "beltId": "brown"
+    },
+    {
+      "id": "nau-1-c06-01",
+      "lessonId": "brown-lesson-01",
+      "number": 8,
+      "type": "single",
+      "question": "Ý nghĩa lối chào bằng cách hai tay chắp vào nhau của môn phái là gì?",
+      "options": [
+        "Thể hiện tinh thần hòa bình, đoàn kết và nhắc nhở người võ sinh tu dưỡng nội tâm, không để Tham, Sân, Si chi phối tạo điều xấu ác.",
+        "Thể hiện tinh thần hòa bình và nhắc nhở người võ sinh tu dưỡng nội tâm",
+        "Thể hiện tinh thần hòa bình, đoàn kết và nhắc nhở người võ sinh tu dưỡng nội tâm.",
+        "Không để Tham, Sân, Si chi phối tạo điều xấu ác."
+      ],
+      "correctIndex": 0,
+      "explanation": "Môn phái dùng lối chào, giống như lối chào trong Phật giáo, hai tay chắp vào nhau. Thể hiện tinh thần hòa bình, đoàn kết và nhắc nhở người võ sinh tu dưỡng nội tâm, không để Tham, Sân, Si chi phối tạo điều xấu ác.",
+      "sourceQuestion": "Câu 6. Ý nghĩa lối chào của môn phái?",
+      "rankId": "nau",
+      "beltId": "brown"
+    },
+    {
+      "id": "nau-1-c07-01",
+      "lessonId": "brown-lesson-01",
+      "number": 9,
+      "type": "multiple",
+      "question": "Ba điều sơ khởi cần ghi nhớ về kỷ luật võ đường gồm những nội dung nào?",
+      "options": [
+        "Trong giờ tập phải chăm chỉ luyện tập, không làm việc riêng, đoàn kết, giúp đỡ đồng môn.",
+        "Gặp người trên hoặc huynh đệ đồng môn, phải chào theo lối chào của môn phái. Khi đến võ đường hoặc trước khi ra về phải chào tôn ảnh của Thái Tổ Sư, hoặc biểu tượng môn phái.",
+        "Đi tập đều đặn đúng giờ, nghỉ tập phải xin phép với võ sư hoặc huấn luyện viên phụ trách.",
+        "Đi tập đều đặn đúng giờ, nghỉ tập phải báo với võ sư hoặc huấn luyện viên phụ trách.",
+        "Trong giờ tập phải chăm chỉ luyện tập, không làm việc riêng, đoàn kết, nhắc nhở đồng môn.",
+        "Gặp người trên hoặc huynh đệ đồng môn, phải chào theo lối chào của môn phái. Khi đến võ đường và trước khi ra về phải chào tôn ảnh của Thái Tổ Sư, hoặc biểu tượng môn phái."
+      ],
+      "correctIndices": [
+        0,
+        2,
+        5
+      ],
+      "explanation": "Môn sinh Phật Quang Quyền cần ghi nhớ 3 điều sơ khởi sau đây về kỷ luật võ đường: Đi tập đều đặn đúng giờ... Trong giờ tập phải chăm chỉ... Gặp người trên hoặc huynh đệ đồng môn, phải chào... trước khi ra về phải chào tôn ảnh của Thái Tổ Sư...",
+      "sourceQuestion": "Câu 7. Có mấy điều sơ khởi cần ghi nhớ về kỷ luật võ đường?",
+      "rankId": "nau",
+      "beltId": "brown"
+    },
+    {
+      "id": "nau-1-c08-01",
+      "lessonId": "brown-lesson-01",
+      "number": 10,
+      "type": "multiple",
+      "question": "Quan niệm thông thường của người tập võ là tập võ để làm gì?",
+      "options": [
+        "Đấu tranh cho lẽ phải và phục vụ tổ quốc.",
+        "Bồi dưỡng đạo đức để rèn luyện, lao động, cống hiến.",
+        "Đấu tranh cho quyền lợi và phục vụ tổ quốc.",
+        "Tập võ là để tự vệ, và bảo vệ sức khỏe.",
+        "Rèn luyện khoẻ mạnh, tinh thần minh mẫn.",
+        "Bồi dưỡng đạo đức để học tập, lao động, cống hiến.",
+        "Rèn luyện khoẻ mạnh, trí tuệ minh mẫn.",
+        "Tập võ là để tự vệ, và bảo vệ sự sống."
+      ],
+      "correctIndices": [
+        0,
+        5,
+        6,
+        7
+      ],
+      "explanation": "Có 4 điều cần ghi nhớ: 1. Tập võ là để tự vệ, và bảo vệ sự sống 2. Rèn luyện khoẻ mạnh, trí tuệ minh mẫn 3. Bồi dưỡng đạo đức để học tập, lao động, cống hiến 4. Đấu tranh cho lẽ phải và phục vụ tổ quốc.",
+      "sourceQuestion": "Câu 8. Quan niệm thông thường của người tập võ ra sao? tập võ để làm gì",
+      "rankId": "nau",
+      "beltId": "brown"
+    },
+    {
+      "id": "nau-1-c09-01",
+      "lessonId": "brown-lesson-01",
+      "number": 11,
+      "type": "multiple",
+      "question": "Quan niệm dụng võ của võ sinh Phật Quang Quyền gồm những điểm nào?",
+      "options": [
+        "Bảo vệ chánh pháp, và Tổ quốc.",
+        "Tôn trọng lẽ phải.",
+        "Không gây hấn, không thử võ với người hoặc môn phái khác.",
+        "Không gây hấn, hạn chế thử võ với người hoặc môn phái khác.",
+        "Không chủ động thượng đài.",
+        "Chỉ dùng võ để tự vệ, giúp đỡ người thân.",
+        "Không thượng đài.",
+        "Bảo vệ đạo pháp, và Tổ quốc.",
+        "Đấu tranh cho lẽ phải.",
+        "Chỉ dùng võ để tự vệ, bảo vệ người thân."
+      ],
+      "correctIndices": [
+        2,
+        6,
+        7,
+        8,
+        9
+      ],
+      "explanation": "Quan niệm dụng võ của môn sinh Phật Quang Quyền có 5 điểm: Không thượng đài. Không gây hấn... Chỉ dùng võ để tự vệ... Đấu tranh cho lẽ phải. Bảo vệ đạo pháp, và Tổ quốc.",
+      "sourceQuestion": "Câu 9. Quan niệm dụng võ của võ sinh Phật Quang Quyền ra sao?",
+      "rankId": "nau",
+      "beltId": "brown"
+    },
+    {
+      "id": "nau-1-c10-01",
+      "lessonId": "brown-lesson-01",
+      "number": 12,
+      "type": "multiple",
+      "question": "Võ sinh Phật Quang Quyền được phép dụng võ trong các trường hợp nào?",
+      "options": [
+        "Quyền lợi bị đe dọa.",
+        "Lên tiếng cho lẽ phải.",
+        "Danh dự bị xúc phạm.",
+        "Danh dự của người thân bị xúc phạm.",
+        "Bênh vực lẽ phải.",
+        "Quyền sống bị đe dọa."
+      ],
+      "correctIndices": [
+        2,
+        4,
+        5
+      ],
+      "explanation": "Chỉ dụng võ trong 3 trường hợp: Danh dự bị xúc phạm. Quyền sống bị đe dọa. Bênh vực lẽ phải.",
+      "sourceQuestion": "Câu 10. Võ sinh Phật Quang Quyền (VSPQQ) được phép dụng võ trong các trường hợp nào? VS PQQ không được phép thượng đài?",
+      "rankId": "nau",
+      "beltId": "brown"
+    },
+    {
+      "id": "nau-1-c10-02",
+      "lessonId": "brown-lesson-01",
+      "number": 13,
+      "type": "single",
+      "question": "Vì sao Võ sinh Phật Quang Quyền không được phép thượng đài?",
+      "options": [
+        "Vì thượng đài dễ tạo tâm hiếu thắng.",
+        "Vì thượng đài dễ tạo tâm hiếu thắng, hiếu chiến. Phật Quang Quyền hướng đến rèn luyện đạo đức, xây dựng con người và phụng sự xã hội hơn là thi đấu thể thao.",
+        "Vì thượng đài dễ tạo tâm hiếu chiến. Phật Quang Quyền hướng đến việc tu hành",
+        "Vì thượng đài dễ tạo tâm hiếu thắng, hiếu chiến. Phật Quang Quyền hướng đến rèn luyện đạo đức và xây dựng con người hơn là thi đấu thể thao."
+      ],
+      "correctIndex": 1,
+      "explanation": "Vì sao không được thượng đài? Thượng đài dễ tạo tâm hiếu thắng, hiếu chiến. Phật Quang Quyền hướng đến rèn luyện đạo đức, xây dựng con người và phụng sự xã hội hơn là thi đấu thể thao.",
+      "sourceQuestion": "Câu 10. Võ sinh Phật Quang Quyền (VSPQQ) được phép dụng võ trong các trường hợp nào? VS PQQ không được phép thượng đài?",
+      "rankId": "nau",
+      "beltId": "brown"
+    },
+    {
+      "id": "nau-1-c11-01",
+      "lessonId": "brown-lesson-01",
+      "number": 14,
+      "type": "multiple",
+      "question": "Võ sinh và Môn sinh khác nhau như thế nào?",
+      "options": [
+        "Võ sinh là những người mới tập võ, chưa làm lễ nhập môn.",
+        "Môn sinh là những người đã qua một thời gian rèn luyện võ thuật, đạt Hoàng Đai Nhất Cấp; riêng Tu sĩ trong môn phái PQQ thì từ Hồng đai trở đi; được công nhận về võ thuật và đã làm lễ nhập môn.",
+        "Võ sinh là những người mới tập võ, đang chuẩn bị làm lễ nhập môn.",
+        "Môn sinh là những người đã qua một thời gian rèn luyện võ thuật, đạt Hoàng Đai Nhất Cấp; riêng Tu sĩ trong môn phái PQQ thì từ Hồng đai trở đi; được môn phái công nhận về đạo đức và đã làm lễ nhập môn."
+      ],
+      "correctIndices": [
+        0,
+        3
+      ],
+      "explanation": "Võ sinh là những người mới tập võ, chưa làm lễ nhập môn. Môn sinh là những người đã qua một thời gian rèn luyện võ thuật, đạt được cấp đai Hoàng Đai Nhất Cấp... được sự công nhận về đạo đức của môn phái và đã làm lễ nhập môn.",
+      "sourceQuestion": "Câu 11. Võ sinh và Môn sinh khác nhau như thế nào?",
+      "rankId": "nau",
+      "beltId": "brown"
+    },
+    {
+      "id": "nau-1-c12-01",
+      "lessonId": "brown-lesson-01",
+      "number": 15,
+      "type": "multiple",
+      "question": "Trong đại gia đình Phật Quang Quyền, các môn sinh đối xử nhau ra sao?",
+      "options": [
+        "Đoàn kết, yêu thương, tin cậy, kính trọng nhường nhịn và giúp đỡ lẫn nhau, xem như người thân trong gia đình.",
+        "Cùng rèn luyện để trở thành người giỏi và tiến bộ hơn.",
+        "Đoàn kết, yêu thương, tin cậy, kính trọng lẫn nhau, xem như những người bạn trong võ đường.",
+        "Cùng rèn luyện để trở thành người tốt và hoàn thiện hơn."
+      ],
+      "correctIndices": [
+        0,
+        3
+      ],
+      "explanation": "Trong đại gia đình Phật Quang Quyền, các môn sinh phải: Đoàn kết, yêu Thương, Tin cậy, kính trọng nhường nhịn và giúp đỡ lẫn nhau xem như người thân trong gia đình. Cùng rèn luyện để trở thành người tốt và hoàn thiện hơn.",
+      "sourceQuestion": "Câu 12. Trong đại gia đình Phật Quang Quyền, các môn sinh đối xử nhau ra sao?",
+      "rankId": "nau",
+      "beltId": "brown"
+    }
+  ]
+}

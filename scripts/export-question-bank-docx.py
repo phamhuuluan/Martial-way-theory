@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Export toàn bộ ngân hàng câu hỏi lý thuyết chính thức của website Phật Quang Quyền
-(`content/official-bank/*.json`) ra các file Microsoft Word (.docx) chuẩn A4,
+(`content/official-exams/2026-lan-2/*.json`) ra các file Microsoft Word (.docx) chuẩn A4,
 kèm báo cáo kiểm tra và đối soát (`exports/question-bank/question-bank-audit.md`).
 
 Không yêu cầu cài thêm bất kỳ thư viện bên ngoài nào (chỉ sử dụng thư viện chuẩn Python 3).
@@ -20,8 +20,8 @@ from typing import Any
 from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parent.parent
-OFFICIAL_BANK_DIR = ROOT / "content" / "official-bank"
-PRACTICE_BANK_DIR = ROOT / "content" / "practice-bank"
+OFFICIAL_BANK_DIR = ROOT / "content" / "official-exams" / "2026-lan-2"
+PRACTICE_BANK_DIR = ROOT / "content" / "practice"
 QUIZ_DIR = ROOT / "content" / "quizzes"
 CONTENT_DIR = ROOT / "content"
 EXPORT_DIR = ROOT / "exports" / "question-bank"
@@ -946,7 +946,7 @@ def build_belt_docx(spec: dict[str, Any], bank_data: dict[str, Any], out_path: P
             f"{exam_q} câu hỏi (hệ thống rút ngẫu nhiên ưu tiên phủ đều các câu lý thuyết gốc; đối với bài có câu điền Lời thiệu, mỗi đề thi rút tối đa 01 câu điền Lời thiệu).",
         ),
         ("Thời gian làm bài chính thức:", f"{duration} phút."),
-        ("Nguồn dữ liệu hệ thống:", f"content/official-bank/{spec['rank_id']}.json (bài học {lesson_id})."),
+        ("Nguồn dữ liệu hệ thống:", f"content/official-exams/2026-lan-2/{spec['rank_id']}.json (bài học {lesson_id})."),
     ]
     for b_label, b_val in info_bullets:
         doc.add_paragraph(
@@ -1001,7 +1001,7 @@ def build_belt_docx(spec: dict[str, Any], bank_data: dict[str, Any], out_path: P
         ),
         (
             "2. Các phương án trả lời (A, B, C, D...):",
-            "Là danh sách các lựa chọn hiển thị cho thí sinh. Lưu ý quan trọng: Trong dữ liệu gốc của ngân hàng câu hỏi, đáp án đúng thường được lưu ở vị trí đầu tiên (phương án A, hoặc A, B, C...) để thuận tiện kiểm tra đối chiếu; khi thi thực tế trên website, hệ thống tự động xáo trộn ngẫu nhiên thứ tự các phương án ở mỗi lượt làm bài.",
+            "Là danh sách các lựa chọn in trong tài liệu này và lưu trong ngân hàng câu hỏi. Thứ tự A, B, C, D ở đây khớp với đáp án đúng phía dưới và với bảng tổng hợp ở Phần IV. Khi thí sinh làm bài trên website, hệ thống xáo trộn thứ tự phương án ở mỗi lượt thi, rồi chấm theo nội dung phương án chứ không theo chữ cái cố định.",
         ),
         (
             "3. Đáp án đúng:",
@@ -1013,7 +1013,7 @@ def build_belt_docx(spec: dict[str, Any], bank_data: dict[str, Any], out_path: P
         ),
         (
             "5. Câu hỏi tự viết định nghĩa ngắn:",
-            "Không có phương án A, B, C, D; thí sinh tự nhập một câu trả lời ngắn. Hệ thống chấm tự động dựa trên tỷ lệ khớp từ khóa so với “Đáp án tham khảo” (đạt khi khớp từ 65% tổng số từ của đáp án tham khảo trở lên, không phân biệt chữ hoa/thường và dấu câu).",
+            "Không có phương án A, B, C, D; thí sinh tự nhập một câu trả lời ngắn. Hệ thống tính đúng khi bài làm chứa ít nhất 60% số từ của đáp án tham khảo. Chữ hoa, chữ thường và dấu câu không làm đổi kết quả.",
         ),
         (
             "6. Câu hỏi điền câu thơ Lời thiệu:",
@@ -1293,7 +1293,7 @@ def build_belt_docx(spec: dict[str, Any], bank_data: dict[str, Any], out_path: P
         # ---------------------------------------------------------------------
         elif c_type == "definition":
             sample_ans = nfc(q.get("sampleAnswer", "")).strip()
-            threshold = q.get("matchThreshold", 0.65)
+            threshold = q.get("matchThreshold", 0.6)
             threshold_pct = int(round(float(threshold) * 100))
             quick_answer_summary.append(
                 (q_num_str, type_badge, f"Đáp án mẫu (khớp ≥ {threshold_pct}%): {sample_ans}")
@@ -1544,16 +1544,24 @@ def build_belt_docx(spec: dict[str, Any], bank_data: dict[str, Any], out_path: P
     scoring_rules = [
         (
             "1. Cách tính điểm đề thi chính thức:",
-            f"Mỗi đề thi lấy {exam_q} câu từ ngân hàng {total_q} câu, làm bài trong {duration} phút. "
-            "Điểm bài thi được quy đổi theo thang điểm 10 (làm tròn 01 chữ số thập phân): "
-            "Điểm = (Số câu trả lời đúng hoàn toàn / Tổng số câu của đề) × 10.",
+            (
+                f"Mỗi đề thi lấy {min(exam_q, total_q)} câu"
+                + (
+                    f", là toàn bộ ngân hàng hiện có. Cấu hình môn phái là {exam_q} câu; ngân hàng đang thiếu {exam_q - total_q} câu và cần được bổ sung trước khi phát đủ số câu cấu hình. "
+                    if total_q < exam_q
+                    else f" từ ngân hàng {total_q} câu. "
+                )
+                + f"Thời gian làm bài {duration} phút. "
+                "Điểm bài thi được quy đổi theo thang điểm 10 (làm tròn 01 chữ số thập phân): "
+                "Điểm = (Số câu trả lời đúng hoàn toàn / Tổng số câu của đề) × 10."
+            ),
         ),
         (
             "2. Nguyên tắc chấm từng dạng câu hỏi:",
             "Câu chọn 01 đáp án, Đúng/Sai và Tình huống: chọn đúng phương án quy định được 1 điểm thô. "
             "Câu chọn nhiều đáp án: phải chọn đúng và đủ tất cả phương án đúng (không thừa, không thiếu) mới được tính đúng. "
             "Câu điền Lời thiệu: tất cả các vị trí trống trong bài thiệu phải được ghép đúng câu thơ tương ứng. "
-            "Câu tự viết định nghĩa ngắn: câu trả lời của thí sinh đạt từ 65% số từ khóa của đáp án tham khảo trở lên (sau khi chuẩn hóa chữ thường và bỏ dấu câu) được tính đúng.",
+            "Câu tự viết định nghĩa ngắn: bài làm chứa ít nhất 60% số từ của đáp án tham khảo, sau khi chuẩn hóa chữ thường và bỏ dấu câu, được tính đúng.",
         ),
     ]
     for s_title, s_desc in scoring_rules:
@@ -1701,7 +1709,7 @@ def audit_and_write_report(export_results: list[dict[str, Any]], report_path: Pa
         if len(locs) > 1:
             duplicate_stem_items.append(f"{' & '.join(locs)}: `{stem[:90]}...`")
 
-    # Đối chiếu thêm số câu ở practice-bank và quizzes để báo cáo truy vết đầy đủ nguồn dữ liệu
+    # Đối chiếu thêm số câu ở practice và quizzes để báo cáo truy vết đầy đủ nguồn dữ liệu
     practice_total = 0
     quiz_total = 0
     for r in export_results:
@@ -1728,18 +1736,18 @@ def audit_and_write_report(export_results: list[dict[str, Any]], report_path: Pa
     lines.append("")
     lines.append("Qua kiểm tra toàn bộ mã nguồn (`lib/exam-bank.ts`, `lib/exam-config.ts`, `lib/exam-paper.ts`, `lib/belt-ranks.ts`, `app/exam/official/[rankId]/page.tsx`), hệ thống hiện có **03 tầng dữ liệu câu hỏi** tách biệt:")
     lines.append("")
-    lines.append(f"1. **Ngân hàng thi chính thức (`content/official-bank/*.json` — {total_exported} câu / 19 file):**")
+    lines.append(f"1. **Ngân hàng thi chính thức (`content/official-exams/2026-lan-2/*.json` — {total_exported} câu / 19 file):**")
     lines.append("   - Được nạp bởi `getExamBank(rankId, 'official')` tại route `/exam/official/[rankId]`.")
     lines.append("   - **Đây là bộ ngân hàng câu hỏi chính thức duy nhất khớp chính xác 100% với tổng số 647 câu hỏi và toàn bộ thông số từng cấp đai.**")
-    lines.append(f"2. **Ngân hàng ôn luyện (`content/practice-bank/*.json` — {practice_total} câu / 19 file):**")
+    lines.append(f"2. **Ngân hàng ôn luyện (`content/practice/*.json` — {practice_total} câu / 19 file):**")
     lines.append("   - Được sinh tự động bởi `scripts/sync-exam-bank.mjs` phục vụ chế độ ôn tập tự do không giới hạn thời gian (`/exam/practice/[rankId]`), không dùng cho kỳ thi chính thức.")
     lines.append(f"3. **Trắc nghiệm cuối bài học (`content/quizzes/*.json` — {quiz_total} câu / 19 file):**")
     lines.append("   - Phục vụ kiểm tra ngắn sau khi đọc từng bài học lý thuyết MDX (`/world/[belt]/[lessonSlug]`).")
     lines.append("")
     lines.append("> **Kết luận xác minh Mục 18 (Chuẩn Bạch Đai và Bạch Đai):**")
-    lines.append("> Trong dữ liệu thực tế (`lib/belt-ranks.ts` và `content/official-bank/`), đây là **02 bộ ngân hàng hoàn toàn độc lập**:")
-    lines.append("> - `content/official-bank/chuan-bach.json` (**Chuẩn Bạch Đai** — bài `white-lesson-01`): **54 câu hỏi** (thi 25 câu / 30 phút) → Xuất ra `18_Chuan_Bach_Dai.docx`.")
-    lines.append("> - `content/official-bank/bach.json` (**Bạch Đai** — bài `white-lesson-02`): **72 câu hỏi** (thi 25 câu / 30 phút) → Xuất ra `19_Bach_Dai.docx`.")
+    lines.append("> Trong dữ liệu thực tế (`lib/belt-ranks.ts` và `content/mock-exams/`), đây là **02 bộ ngân hàng hoàn toàn độc lập**:")
+    lines.append("> - `content/mock-exams/chuan-bach.json` (**Chuẩn Bạch Đai** — bài `white-lesson-01`): **54 câu hỏi** (thi 25 câu / 30 phút) → Xuất ra `18_Chuan_Bach_Dai.docx`.")
+    lines.append("> - `content/mock-exams/bach.json` (**Bạch Đai** — bài `white-lesson-02`): **72 câu hỏi** (thi 25 câu / 30 phút) → Xuất ra `19_Bach_Dai.docx`.")
     lines.append("> Tổng số file DOCX xuất ra theo đúng thực tế là **19 file**.")
     lines.append("")
     lines.append("---")
@@ -1858,14 +1866,14 @@ def audit_and_write_report(export_results: list[dict[str, Any]], report_path: Pa
     lines.append("#### 4.6. Một số lỗi chính tả nhẹ trong dữ liệu gốc (đã giữ nguyên, ghi nhận để Ban chuyên môn rà soát)")
     lines.append("- `nau` — Câu 01 (`nau-1-c01-01`), Câu 16 (`nau-1-c01-02`): trường `sourceQuestion` / `explanation` ghi *\"6 lời thế\"* (chính tả chuẩn: *\"6 lời thề\"*).")
     lines.append("- `nau` — Câu 02 (`nau-1-c02-01`): trường `explanation` lặp chữ *\"chùa chùa Phật Quang\"*.")
-    lines.append("- Thứ tự phương án trong JSON gốc: Ở tất cả 298 câu `single`, 2 câu `scenario`/`scenario_single` và 240 câu `multiple`, phương án đúng đang nằm ở các vị trí đầu tiên của mảng `options` (`A`, hoặc `A, B, ...`) vì website thực hiện đảo ngẫu nhiên thứ tự phương án khi thí sinh mở đề thi. Điều này đã được giải thích rõ tại **Phần II** của mỗi file Word.")
+    lines.append("- Thứ tự phương án trong JSON là thứ tự in trên file Word. Đáp án đúng đã được phân bổ giữa các chữ cái, không dồn ở phương án A. Khi thí sinh làm bài trên website, hệ thống vẫn xáo trộn thứ tự phương án ở mỗi lượt thi.")
     lines.append("")
     lines.append("---")
     lines.append("")
     lines.append("## 5. Hướng dẫn đối chiếu từ dữ liệu gốc sang file Word")
     lines.append("")
     lines.append("- Mỗi câu hỏi trong Phần III của file `.docx` giữ nguyên **thứ tự câu (`Câu 01` → hết)** và hiển thị rõ **Mã câu (`id`)** cùng **Câu lý thuyết gốc (`sourceQuestion`)** ở dòng tham chiếu cuối câu.")
-    lines.append("- Thứ tự các phương án `A, B, C, D...` trong file Word ánh xạ **1–1 theo đúng thứ tự mảng `options[0], options[1], options[2]...`** trong file `content/official-bank/<rankId>.json`.")
+    lines.append("- Thứ tự các phương án `A, B, C, D...` trong file Word ánh xạ **1–1 theo đúng thứ tự mảng `options[0], options[1], options[2]...`** trong file `content/official-exams/2026-lan-2/<rankId>.json`.")
     lines.append("- Khi Ban chuyên môn chỉnh sửa nội dung trên file Word và gửi lại, kỹ thuật viên có thể tra cứu chính xác từng câu qua `Mã câu` để cập nhật lại JSON mà không lo lệch câu hỏi hay nhầm phương án.")
     lines.append("")
 

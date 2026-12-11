@@ -1,0 +1,416 @@
+{
+  "rankId": "hong-3",
+  "beltId": "red",
+  "lessonId": "red-lesson-03",
+  "questions": [
+    {
+      "id": "hong-3-c01-01",
+      "lessonId": "red-lesson-03",
+      "number": 1,
+      "type": "multiple",
+      "question": "Tu thân theo quan niệm Phật Quang Quyền gồm những phương diện nào?",
+      "options": [
+        "Rèn giũa tài năng",
+        "Trau dồi đạo hạnh",
+        "Hàm dưỡng tinh thần",
+        "Mở mang kiến thức",
+        "Trau dồi đức hạnh",
+        "Mở rộng kiến thức",
+        "Rèn luyện tài năng",
+        "Hàm dưỡng ý chí"
+      ],
+      "correctIndices": [
+        3,
+        4,
+        6,
+        7
+      ],
+      "explanation": "Tu thân là thường xuyên rèn luyện trên bốn phương diện: hàm dưỡng ý chí, mở mang kiến thức, trau dồi đức hạnh, rèn luyện tài năng.",
+      "sourceQuestion": "Câu 1. Quan niệm của môn sinh Phật Quang Quyền về tu thân ra sao?",
+      "rankId": "hong-3",
+      "beltId": "red"
+    },
+    {
+      "id": "hong-3-c02-01",
+      "lessonId": "red-lesson-03",
+      "number": 2,
+      "type": "single",
+      "question": "Võ sinh Phật Quang Quyền phải tề gia như thế nào?",
+      "options": [
+        "Tổ chức gia đình hợp lý, đặt đúng quan hệ, trách nhiệm, cách đối xử; kính trên, nhường dưới, yêu thương, quan tâm, giúp đỡ; sắp xếp cuộc sống hài hòa để cùng tiến bộ và thực hiện lý tưởng tốt đẹp.",
+        "Tổ chức gia đình hài hòa, đặt đúng quan hệ, bổn phận, cách đối xử; kính trên, nhường dưới, yêu thương, quan tâm",
+        "Tổ chức và xây dựng gia đình một cách hợp lý, đặt đúng mối quan hệ, bổn phận và cách đối xử giữa các thành viên để gia đình được hòa thuận, ổn định và hạnh phúc. Người võ sinh Phật Quang Quyền phải biết kính trên, nhường dưới, yêu thương, quan tâm và giúp đỡ lẫn nhau; đồng thời sắp xếp cuộc sống gia đình hài hòa để mọi người cùng tiến bộ và có điều kiện thực hiện những lý tưởng tốt đẹp của mình"
+      ],
+      "correctIndex": 2,
+      "explanation": "Đáp án đúng bao quát định nghĩa tề gia và cách thực hành theo lời bài.",
+      "sourceQuestion": "Câu 2. Võ sinh Phật Quang Quyền phải tề gia như thế nào?",
+      "rankId": "hong-3",
+      "beltId": "red"
+    },
+    {
+      "id": "hong-3-c03-01",
+      "lessonId": "red-lesson-03",
+      "number": 4,
+      "type": "multiple",
+      "question": "Những nhận định nào đúng về tình nghĩa thầy trò hiện nay?",
+      "options": [
+        "Môn sinh phải tôn sư trọng đạo, kính trọng và biết ơn thầy cô.",
+        "Người học qua nhiều thầy cô nên sự biết ơn không sâu đậm như trước.",
+        "Ngày xưa thầy dạy cả chữ, đạo lý, nhân cách, cách cư xử nên tình nghĩa sâu nặng.",
+        "Môn sinh phải kính thầy trọng đạo, tôn trọng và biết ơn thầy cô.",
+        "Đã suy giảm do tư tưởng cá nhân, khoa học kỹ thuật và thay đổi của nền giáo dục.",
+        "Ngày xưa thầy dạy cả chữ, đạo đức, nhân cách, cách cư xử nên tình nghĩa sâu nặng.",
+        "Đã suy giảm do tư tưởng tự do, khoa học kỹ thuật và thay đổi của nền giáo dục.",
+        "Người học qua nhiều thầy cô nên sự gắn bó không sâu đậm như trước."
+      ],
+      "correctIndices": [
+        0,
+        5,
+        6,
+        7
+      ],
+      "explanation": "Bốn phương án đúng khai thác đủ nguyên nhân, sự khác biệt xưa–nay và thái độ của môn sinh.",
+      "sourceQuestion": "Câu 3. Môn sinh Phật Quang Quyền suy nghĩ sao về tình nghĩa thầy trò hiện nay?",
+      "rankId": "hong-3",
+      "beltId": "red"
+    },
+    {
+      "id": "hong-3-c04-01",
+      "lessonId": "red-lesson-03",
+      "number": 5,
+      "type": "multiple",
+      "question": "Muốn tình thầy trò thiêng liêng, thân thiết, thầy và trò phải làm gì?",
+      "options": [
+        "Thầy có đạo đức, phẩm cách, tác phong mẫu mực và tinh thần phục vụ cao cả.",
+        "Thầy thành thật, tận tâm dạy dỗ, yêu thương và quan tâm học trò.",
+        "Thầy chân thật, tận tâm dạy dỗ, yêu thương và quan tâm học trò.",
+        "Trò trung thực, tôn kính, biết ơn và thực hành điều thầy chỉ dạy để làm rạng danh thầy.",
+        "Thầy có đạo đức, tư cách, tác phong mẫu mực và tinh thần phục vụ cao cả.",
+        "Trò chân thành, tôn kính, biết ơn và thực hành điều thầy chỉ dạy để làm rạng danh thầy."
+      ],
+      "correctIndices": [
+        1,
+        3,
+        4
+      ],
+      "explanation": "Tình thầy trò tùy thuộc tư cách và cách cư xử của cả thầy lẫn trò; ba ý đúng giữ nguyên lời bài.",
+      "sourceQuestion": "Câu 4. Muốn tình thầy trò được thiêng liêng thân thiết, thầy trò phải đối xử với nhau ra sao?",
+      "rankId": "hong-3",
+      "beltId": "red"
+    },
+    {
+      "id": "hong-3-c05-01",
+      "lessonId": "red-lesson-03",
+      "number": 6,
+      "type": "single",
+      "question": "Quan niệm đúng về tình bạn là gì?",
+      "options": [
+        "Con người không thể tách rời xã hội nên cần bạn để giúp việc, chia sẻ vui buồn, hỗ trợ cuộc sống; phải sáng suốt chọn bạn để tránh ảnh hưởng xấu cho bản thân và cộng đồng.",
+        "Con người không thể tách rời xã hội nên cần bạn để giúp việc, chia sẻ buồn vui, hỗ trợ cuộc sống; phải sáng suốt chọn bạn để tránh ảnh hưởng xấu cho bản thân và cộng đồng.",
+        "Con người không thể tách rời cộng đồng nên cần bạn để giúp việc, chia sẻ vui buồn, hỗ trợ cuộc sống; phải sáng suốt chọn bạn để tránh ảnh hưởng xấu cho bản thân và cộng đồng.",
+        "Con người không thể tách rời xã hội nên cần bạn để giúp việc, chia sẻ vui buồn, hỗ trợ đời sống; phải sáng suốt chọn bạn để tránh ảnh hưởng xấu cho bản thân và cộng đồng."
+      ],
+      "correctIndex": 0,
+      "explanation": "Đáp án đúng bám đủ nhu cầu có bạn, ích lợi của bạn và yêu cầu sáng suốt chọn bạn.",
+      "sourceQuestion": "5/:  Quan niệm về tình bạn của môn sinh Phật Quang Quyền ra sao? Có mấy loại bạn? Hảy giải thích đại cương?",
+      "rankId": "hong-3",
+      "beltId": "red"
+    },
+    {
+      "id": "hong-3-c05-02",
+      "lessonId": "red-lesson-03",
+      "number": 7,
+      "type": "multiple",
+      "question": "Chọn đúng các loại bạn và ý nghĩa theo lời bài.",
+      "options": [
+        "Bạn đồng chí: cùng chí hướng, cùng lý tưởng và mục đích.",
+        "Bạn đồng chí: cùng khuynh hướng, cùng lý tưởng và mục đích.",
+        "Bạn đồng sự: cùng làm chung một công việc.",
+        "Bạn đồng môn: cùng học một thầy, một lớp hoặc một môn phái.",
+        "Bạn đồng sự: cùng làm chung một nghề.",
+        "Bạn đồng nghiệp: cùng làm một việc.",
+        "Bạn đồng đạo: cùng tôn giáo, nếp sống hoặc quan niệm sống.",
+        "Bạn tâm giao: cùng tâm hồn, cùng chí hướng, đồng cam cộng khổ.",
+        "Bạn tâm giao: cùng tâm hồn, cùng khuynh hướng, đồng cam cộng khổ.",
+        "Bạn đồng đạo: cùng đạo lý, nếp sống hoặc quan niệm sống.",
+        "Bạn đồng môn: cùng học một thầy, một trường hoặc một môn phái.",
+        "Bạn đồng nghiệp: cùng làm một nghề."
+      ],
+      "correctIndices": [
+        0,
+        2,
+        6,
+        8,
+        10,
+        11
+      ],
+      "explanation": "Sáu cặp đúng giữ nguyên định nghĩa của từng loại bạn.",
+      "sourceQuestion": "5/:  Quan niệm về tình bạn của môn sinh Phật Quang Quyền ra sao? Có mấy loại bạn? Hảy giải thích đại cương?",
+      "rankId": "hong-3",
+      "beltId": "red"
+    },
+    {
+      "id": "hong-3-c06-01",
+      "lessonId": "red-lesson-03",
+      "number": 9,
+      "type": "single",
+      "question": "Tình bạn nào cao quý nhất và vì sao?",
+      "options": [
+        "Bạn tâm giao, vì có đồng cảm, hiểu biết sâu sắc, chân thành, cùng chia sẻ vui buồn, hoạn nạn, luôn nghĩ cho nhau và xem bạn như chính mình.",
+        "Bạn tâm giao, vì có đồng cảm, thấu hiểu sâu sắc, chân thật, cùng chia sẻ vui buồn, hoạn nạn, luôn nghĩ cho nhau và xem bạn như chính mình.",
+        "Bạn tâm giao, vì có đồng cảm, thấu hiểu sâu sắc, chân thành, cùng chia sẻ vui buồn, hoạn nạn, luôn nghĩ cho nhau và xem bạn như chính mình.",
+        "Bạn tâm giao, vì có đồng điệu, thấu hiểu sâu sắc, chân thành, cùng chia sẻ vui buồn, hoạn nạn, luôn nghĩ cho nhau và xem bạn như chính mình."
+      ],
+      "correctIndex": 2,
+      "explanation": "Bạn tâm giao là cao quý nhất với đầy đủ đặc điểm trong đáp án đúng.",
+      "sourceQuestion": "Câu 6. Tình bạn nào cao quý nhất trong tất cả các loại bạn?",
+      "rankId": "hong-3",
+      "beltId": "red"
+    },
+    {
+      "id": "hong-3-c07-01",
+      "lessonId": "red-lesson-03",
+      "number": 10,
+      "type": "multiple",
+      "question": "Muốn có bạn tâm giao, ta phải cư xử thế nào?",
+      "options": [
+        "Động viên, giúp bạn tiến bộ; hỗ trợ khi khó khăn; chân thành khuyên ngăn khi sai.",
+        "Khuyến khích, giúp bạn tiến bộ; hỗ trợ khi khó khăn; chân thành khuyên ngăn khi sai.",
+        "Sống chân thật, thủy chung và đôn hậu với bạn.",
+        "Sống chân thành, thủy chung và đôn hậu với bạn.",
+        "Hiểu bạn về tài năng, đức độ, tình cảm và chí hướng.",
+        "Hiểu bạn về tài năng, phẩm chất, tình cảm và chí hướng."
+      ],
+      "correctIndices": [
+        1,
+        3,
+        4
+      ],
+      "explanation": "Ba phương án đúng khai thác đủ cách xây dựng tình bạn tâm giao.",
+      "sourceQuestion": "Câu 7. Muốn có bạn tâm giao, phải cư xử với bạn ra sao?",
+      "rankId": "hong-3",
+      "beltId": "red"
+    },
+    {
+      "id": "hong-3-c09-01",
+      "lessonId": "red-lesson-03",
+      "number": 11,
+      "type": "multiple",
+      "question": "Ba bước xử lý khi bạn đồng môn đánh nhau bị thua nhưng bạn mình sai là gì?",
+      "options": [
+        "Phân tích lỗi sai; nếu bạn ngoan cố thì báo người có trách nhiệm giáo dục, xử lý.",
+        "Nếu đối phương vẫn tấn công sau lời xin lỗi, can thiệp trên tinh thần bảo vệ để giữ an toàn cho bạn.",
+        "Can gián; nhã nhặn, chững chạc thay mặt bạn chủ động xin lỗi đối phương.",
+        "Phân tích cái sai; nếu bạn ngoan cố thì báo người có trách nhiệm giáo dục, xử lý.",
+        "Nếu đối phương vẫn tấn công sau lời xin lỗi, can thiệp trên tinh thần tự vệ để bảo vệ an toàn cho bạn.",
+        "Can ngăn; nhã nhặn, chững chạc thay mặt bạn chủ động xin lỗi đối phương."
+      ],
+      "correctIndices": [
+        3,
+        4,
+        5
+      ],
+      "explanation": "Ba bước đúng là giảng hòa và nhận lỗi, giáo dục đồng môn, tự vệ cứu bạn.",
+      "sourceQuestion": "Câu 9. Khi thấy bạn đồng môn đánh nhau bị thua, ta tới can thiệp mới biết bạn sai, thì ta nên làm gì?",
+      "rankId": "hong-3",
+      "beltId": "red"
+    },
+    {
+      "id": "hong-3-c10-02",
+      "lessonId": "red-lesson-03",
+      "number": 13,
+      "type": "multiple",
+      "question": "Khi nào có thể tha thứ cho kẻ thù?",
+      "options": [
+        "Khi họ biết nhận lỗi, sửa đổi.",
+        "Khi họ có nghĩa khí, biết điều phải trái.",
+        "Khi họ biết hối lỗi, sửa đổi.",
+        "Khi họ có nghĩa tình, biết điều phải trái.",
+        "Khi họ đã yếu thế.",
+        "Khi họ đã thất thế."
+      ],
+      "correctIndices": [
+        1,
+        2,
+        5
+      ],
+      "explanation": "Ba trường hợp được nêu trực tiếp trong lời bài.",
+      "sourceQuestion": "Câu 10. Thế nào là kẻ thù? Trường hợp nào có thể tha thứ kẻ thù?",
+      "rankId": "hong-3",
+      "beltId": "red"
+    },
+    {
+      "id": "hong-3-c11-01",
+      "lessonId": "red-lesson-03",
+      "number": 14,
+      "type": "multiple",
+      "question": "Tình nghĩa đồng bào phát sinh từ đâu và dẫn đến trách nhiệm gì?",
+      "options": [
+        "Vì chung cội nguồn, dân tộc và cùng xây dựng, bảo vệ đất nước nên phải thương yêu, đoàn kết, giúp đỡ nhau.",
+        "Từ ý thức quốc gia, dân tộc.",
+        "Vì chung nguồn gốc, dân tộc và cùng xây dựng, bảo vệ đất nước nên phải thương yêu, đoàn kết, giúp đỡ nhau.",
+        "Từ ý thức đất nước, dân tộc.",
+        "Từ tình cảm quê hương, đất nước.",
+        "Từ tình yêu quê hương, đất nước."
+      ],
+      "correctIndices": [
+        0,
+        1,
+        5
+      ],
+      "explanation": "Ba ý đúng bao quát nguồn phát sinh và động cơ thương yêu, bao bọc, giúp đỡ lẫn nhau.",
+      "sourceQuestion": "Câu 11. Ðộng cơ nào thúc đẩy người trong một nước phải thương yêu, bao bọc, giúp đỡ lẫn nhau?",
+      "rankId": "hong-3",
+      "beltId": "red"
+    },
+    {
+      "id": "hong-3-c12-01",
+      "lessonId": "red-lesson-03",
+      "number": 15,
+      "type": "single",
+      "question": "Tổ quốc được hiểu như thế nào?",
+      "options": [
+        "Đất nước do tổ tiên dựng nên, bảo vệ, để lại; tài sản chung của dân tộc qua hàng trăm năm",
+        "Đất nước do tổ tiên xây dựng, bảo vệ, để lại; tài sản chung của dân tộc qua hàng nghìn năm, không thuộc riêng cá nhân, dòng họ, tổ chức hay chế độ; thiêng liêng, cao quý, bất khả xâm phạm.",
+        "Đất nước do tiền nhân xây dựng, bảo vệ, để lại; tài sản chung của dân tộc qua hàng nghìn năm, không thuộc riêng cá nhân, dòng họ, tổ chức hay chế độ; thiêng liêng, cao quý, bất khả xâm phạm.",
+        "Đất nước do tổ tiên xây dựng, gìn giữ, để lại; tài sản chung của dân tộc qua hàng nghìn năm, thuộc của dòng tộc"
+      ],
+      "correctIndex": 1,
+      "explanation": "Đáp án đúng giữ đầy đủ các thành tố của định nghĩa Tổ quốc.",
+      "sourceQuestion": "Câu 12. Tổ quốc là gì? Hai tiếng tổ quốc đã gợi lên trong lòng ta những gì?",
+      "rankId": "hong-3",
+      "beltId": "red"
+    },
+    {
+      "id": "hong-3-c12-02",
+      "lessonId": "red-lesson-03",
+      "number": 16,
+      "type": "multiple",
+      "question": "Hai tiếng Tổ quốc gợi lên ba nội dung nào?",
+      "options": [
+        "Trách nhiệm giữ gìn, xây dựng, làm phong phú di sản tổ tiên để lại.",
+        "Lòng tri ân sâu sắc đối với cội nguồn và công ơn tiền nhân dựng nước, giữ nước.",
+        "Đạo đức cao cả: tình yêu Tổ quốc là cội nguồn từ bi, động lực tu tập, luyện võ, cống hiến cho giống nòi.",
+        "Trách nhiệm bảo vệ, xây dựng, làm phong phú di sản tổ tiên để lại.",
+        "Đạo đức tâm linh: tình yêu Tổ quốc là cội nguồn từ bi, động lực tu tập, luyện võ, cống hiến cho giống nòi.",
+        "Lòng biết ơn sâu sắc đối với cội nguồn và công ơn tiền nhân dựng nước, giữ nước."
+      ],
+      "correctIndices": [
+        3,
+        4,
+        5
+      ],
+      "explanation": "Ba nội dung là lòng biết ơn, trách nhiệm phụng sự và đạo đức tâm linh cao cả.",
+      "sourceQuestion": "Câu 12. Tổ quốc là gì? Hai tiếng tổ quốc đã gợi lên trong lòng ta những gì?",
+      "rankId": "hong-3",
+      "beltId": "red"
+    },
+    {
+      "id": "hong-3-c13-01",
+      "lessonId": "red-lesson-03",
+      "number": 17,
+      "type": "multiple",
+      "question": "Quan niệm về tình nhân loại gồm những ý nào?",
+      "options": [
+        "Yêu nước, giữ độc lập nhưng không cực đoan, kỳ thị hay xem thường dân tộc khác.",
+        "Phục vụ quê hương, dân tộc là bước đầu phục vụ nhân loại.",
+        "Tôn trọng khác biệt văn hóa, cộng đồng, quan điểm; xây dựng đoàn kết, hữu nghị, hòa bình, hạnh phúc.",
+        "Yêu nước, giữ chủ quyền nhưng không cực đoan, kỳ thị hay xem thường dân tộc khác.",
+        "Phục vụ đồng bào, dân tộc là bước đầu phục vụ nhân loại.",
+        "Tình yêu thương rộng lớn; mọi người bình đẳng về nhân phẩm, trách nhiệm, quyền lợi.",
+        "Tôn trọng khác biệt văn hóa, xã hội, quan điểm; xây dựng đoàn kết, hữu nghị, hòa bình, hạnh phúc.",
+        "Tình thương yêu rộng lớn; mọi người bình đẳng về nhân phẩm, trách nhiệm, quyền lợi."
+      ],
+      "correctIndices": [
+        0,
+        4,
+        6,
+        7
+      ],
+      "explanation": "Bốn phương án đúng khai thác đủ toàn bộ quan niệm tình nhân loại trong lời bài.",
+      "sourceQuestion": "Câu 13. Môn sinh Phật Quang Quyền quan niệm ra sao về tình nhân loại?",
+      "rankId": "hong-3",
+      "beltId": "red"
+    },
+    {
+      "id": "hong-3-c14-01",
+      "lessonId": "red-lesson-03",
+      "number": 18,
+      "type": "definition",
+      "question": "Kết thân riêng là gì?",
+      "options": [],
+      "sampleAnswer": "Kết thân riêng là chỉ gần gũi, quan tâm và ưu ái một vài người mà thờ ơ hoặc xa cách với những người khác trong tập thể.",
+      "matchThreshold": 0.6,
+      "explanation": "Định nghĩa bám nguyên lời bài.",
+      "sourceQuestion": "Câu 14. Hỏi:Kết thân riêng là gì?",
+      "rankId": "hong-3",
+      "beltId": "red"
+    },
+    {
+      "id": "hong-3-c15-01",
+      "lessonId": "red-lesson-03",
+      "number": 19,
+      "type": "single",
+      "question": "Kết thân riêng gây tác hại gì?",
+      "options": [
+        "Dẫn đến ưu ái, chia bè phái, mất đoàn kết và công bằng; tình cảm riêng chi phối khiến nhìn nhận thiếu khách quan.",
+        "Dẫn đến thiên vị, tạo phe nhóm, mất đoàn kết và công bằng; tình cảm riêng chi phối khiến nhìn nhận thiếu khách quan.",
+        "Dẫn đến thiên vị, chia bè phái, mất đoàn kết và công bằng; tình cảm riêng chi phối khiến nhìn nhận thiếu khách quan.",
+        "Dẫn đến thiên vị, chia bè phái, mất thân ái và công bằng; tình cảm riêng chi phối khiến nhìn nhận thiếu khách quan."
+      ],
+      "correctIndex": 2,
+      "explanation": "Đáp án đúng giữ đủ tác hại được nêu trong lời bài.",
+      "sourceQuestion": "Câu 15. Hỏi: Tác hại của việc kết thân riêng đối với người môn sinh Phật Quang Quyền là gì?",
+      "rankId": "hong-3",
+      "beltId": "red"
+    },
+    {
+      "id": "hong-3-c16-01",
+      "lessonId": "red-lesson-03",
+      "number": 20,
+      "type": "multiple",
+      "question": "Thực hành tinh thần không kết thân riêng như thế nào?",
+      "options": [
+        "Cư xử hòa nhã, kính trọng, quan tâm mọi người công bằng.",
+        "Quý trọng người có đức hạnh nhưng không thiên vị, không tạo phe nhóm.",
+        "Quý trọng người có đạo đức nhưng không thiên vị, không tạo phe nhóm.",
+        "Đặt lợi ích chung của tập thể trên tình cảm riêng tư.",
+        "Đặt quyền lợi chung của tập thể trên tình cảm riêng tư.",
+        "Cư xử hòa nhã, tôn trọng, quan tâm mọi người công bằng."
+      ],
+      "correctIndices": [
+        1,
+        3,
+        5
+      ],
+      "explanation": "Ba phương án đúng bao quát toàn bộ cách thực hành trong lời bài.",
+      "sourceQuestion": "Câu 16. Hỏi: Người môn sinh Phật Quang Quyền thực hành tinh thần không kết thân riêng như thế nào?",
+      "rankId": "hong-3",
+      "beltId": "red"
+    },
+    {
+      "id": "hong-3-c17-01",
+      "lessonId": "red-lesson-03",
+      "number": 21,
+      "type": "multiple",
+      "question": "Xuất xứ nào của Thái Sơn Côn là chính xác?",
+      "options": [
+        "Được Hội Võ thuật Cổ truyền Việt Nam đưa vào chương trình huấn luyện, thi đấu thống nhất toàn quốc.",
+        "Được Liên đoàn Võ thuật Cổ truyền Việt Nam đưa vào chương trình huấn luyện, thi đấu thống nhất toàn quốc.",
+        "Trích từ tư liệu võ học cổ chữ Hán–Nôm, sưu tầm tại võ đường Phan Thọ, xã Bình Nghi, huyện Tây Sơn, tỉnh Bình Định; lời thiệu do Đào Thống ký tên.",
+        "Trích từ tư liệu võ thuật cổ chữ Hán–Nôm, sưu tầm tại võ đường Phan Thọ, xã Bình Nghi, huyện Tây Sơn, tỉnh Bình Định; lời thiệu do Đào Thống ký tên.",
+        "Khẳng định đặc trưng võ thuật, văn hóa, địa danh Tây Sơn–Bình Định và được phổ biến trong nhiều môn phái võ cổ truyền Bình Định.",
+        "Khẳng định đặc trưng võ học, văn hóa, địa danh Tây Sơn–Bình Định và được phổ biến trong nhiều môn phái võ cổ truyền Bình Định."
+      ],
+      "correctIndices": [
+        1,
+        3,
+        4
+      ],
+      "explanation": "Ba phương án đúng khai thác đủ xuất xứ, giá trị và việc phổ biến bài côn.",
+      "sourceQuestion": "Câu 17. NÊU XUẤT XỨ VÀ LỜI THIỆU BÀI QUYỀN QUY ĐỊNH THÁI CƠN CÔN:",
+      "rankId": "hong-3",
+      "beltId": "red"
+    }
+  ]
+}

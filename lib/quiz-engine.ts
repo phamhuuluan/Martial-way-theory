@@ -82,7 +82,7 @@ export function isDefinitionQuestion(question: QuizQuestion): boolean {
   return getQuestionType(question) === 'definition';
 }
 
-export const DEFINITION_MATCH_THRESHOLD = 0.65;
+export const DEFINITION_MATCH_THRESHOLD = 0.6;
 
 export function definitionTokens(value: string): string[] {
   const normalized = value
@@ -129,7 +129,7 @@ export function isDefinitionAnswerCorrect(
 
 export function isSingleChoiceQuestion(question: QuizQuestion): boolean {
   const type = getQuestionType(question);
-  return type === 'single' || type === 'scenario';
+  return type === 'single' || type === 'scenario' || type === 'scenario_single';
 }
 
 export function getCorrectIndices(question: QuizQuestion): number[] {
@@ -345,7 +345,7 @@ export function formatCorrectAnswer(question: QuizQuestion): string {
     return TRUE_FALSE_OPTIONS[index] ?? '';
   }
 
-  if (type === 'multiple' || type === 'single' || type === 'scenario') {
+  if (type === 'multiple' || isSingleChoiceQuestion(question)) {
     return getCorrectIndices(question)
       .map((index) => question.options[index])
       .join('; ');

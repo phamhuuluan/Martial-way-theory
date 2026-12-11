@@ -76,6 +76,23 @@ describe('hasExcessiveIncorrectSelections', () => {
   });
 });
 
+describe('fill questions', () => {
+  const poem: QuizQuestion = {
+    id: 'q-poem',
+    lessonId: 'lesson',
+    number: 1,
+    type: 'poem',
+    question: 'Điền các câu còn thiếu trong lời thiệu.',
+    options: ['câu ba', 'câu một', 'câu hai'],
+    blanks: ['câu một', 'câu hai'],
+  };
+
+  it('accepts blanks in order and rejects a swapped order', () => {
+    expect(isAnswerCorrect(poem, { fillAnswers: [1, 2] })).toBe(true);
+    expect(isAnswerCorrect(poem, { fillAnswers: [2, 1] })).toBe(false);
+  });
+});
+
 describe('true/false questions', () => {
   const trueFalseQuestion: QuizQuestion = {
     id: 'q-tf',
@@ -128,13 +145,17 @@ describe('calculateScore with partial multi-select credit', () => {
     expect(result.wrongQuestions).toEqual(['q-multi']);
   });
 
-  it('scores a written definition by word overlap of at least 65 percent', () => {
-    const sample = 'Chưởng môn hiện nay là Võ sư Đại Đức Thích Nghiêm Giám.';
-    expect(definitionWordMatch(sample, sample)).toBe(1);
+  it('scores a written definition by word overlap of at least 60 percent', () => {
+    const sample = 'một hai ba bốn năm sáu bảy tám chín mười';
+    expect(isDefinitionAnswerCorrect(sample, 'một hai ba bốn năm sáu')).toBe(true);
+    expect(isDefinitionAnswerCorrect(sample, 'một hai ba bốn năm')).toBe(false);
+
+    const named = 'Chưởng môn hiện nay là Võ sư Đại Đức Thích Nghiêm Giám.';
+    expect(definitionWordMatch(named, named)).toBe(1);
     expect(
-      isDefinitionAnswerCorrect(sample, 'võ sư đại đức thích nghiêm giám là chưởng môn hiện nay')
+      isDefinitionAnswerCorrect(named, 'võ sư đại đức thích nghiêm giám là chưởng môn hiện nay')
     ).toBe(true);
-    expect(isDefinitionAnswerCorrect(sample, 'Thích Nghiêm Giám là chưởng môn')).toBe(false);
+    expect(isDefinitionAnswerCorrect(named, 'Thích Nghiêm Giám là chưởng môn')).toBe(false);
 
     const question: QuizQuestion = {
       id: 'q-def',
@@ -143,18 +164,32 @@ describe('calculateScore with partial multi-select credit', () => {
       type: 'definition',
       question: 'Chưởng môn hiện nay là ai?',
       options: [],
-      sampleAnswer: sample,
-      matchThreshold: 0.65,
+      sampleAnswer: named,
+      matchThreshold: 0.6,
     };
     expect(isAnswerCorrect(question, { textAnswer: 'CHƯỞNG MÔN hiện nay là võ sư Đại Đức Thích Nghiêm Giám!' })).toBe(
       true
     );
     expect(isAnswerCorrect(question, { textAnswer: 'một người khác' })).toBe(false);
+    expect(
+      isAnswerCorrect(question, {
+        textAnswer: 'Chưởng môn hiện nay là Võ sư Đại Đức Thích Nghiêm Giám và xem thường người trên',
+      })
+    ).toBe(true);
   });
 
   it('keeps strict correctness for multi-select', () => {
     expect(
       isAnswerCorrect(multipleQuestion, { selectedIndices: [0, 1] })
+    ).toBe(false);
+    expect(
+      isAnswerCorrect(multipleQuestion, { selectedIndices: [0, 2] })
+    ).toBe(false);
+    expect(
+      isAnswerCorrect(multipleQuestion, { selectedIndices: [0, 1, 2, 3] })
+    ).toBe(false);
+    expect(
+      isAnswerCorrect(multipleQuestion, { selectedIndices: [4] })
     ).toBe(false);
     expect(
       isAnswerCorrect(multipleQuestion, { selectedIndices: [0, 1, 2] })
