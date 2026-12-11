@@ -6,15 +6,6 @@ export interface ContinuousExamDesk {
   active: boolean;
 }
 
-export interface OfficialResultRef {
-  examSessionId: string;
-  candidateNumber: string;
-  submittedAt: string;
-  score: number;
-  outcome?: string;
-  mode?: string;
-}
-
 export function normalizeCandidateNumber(value: string): string {
   return value.trim().toUpperCase();
 }
@@ -55,25 +46,6 @@ export function pauseContinuousExam(): void {
   const current = readContinuousExam();
   if (!current) return;
   writeContinuousExam({ ...current, active: false });
-}
-
-/** Bản ghi chính thức mới nhất của đúng kỳ và đúng số báo danh. */
-export function latestOfficialResult(
-  rows: OfficialResultRef[],
-  examSessionId: string,
-  candidateNumber: string
-): OfficialResultRef | null {
-  const sessionId = examSessionId.trim();
-  const number = normalizeCandidateNumber(candidateNumber);
-  if (!sessionId || !number) return null;
-  let latest: OfficialResultRef | null = null;
-  for (const row of rows) {
-    if (row.mode && row.mode !== 'official') continue;
-    if (row.examSessionId !== sessionId) continue;
-    if (normalizeCandidateNumber(row.candidateNumber) !== number) continue;
-    if (!latest || row.submittedAt > latest.submittedAt) latest = row;
-  }
-  return latest;
 }
 
 /** Chỉ chuyển thí sinh khi bản ghi của lượt này đã có trên máy chủ. */

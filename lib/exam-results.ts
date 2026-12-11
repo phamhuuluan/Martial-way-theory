@@ -227,7 +227,7 @@ function loadExamResults(url: string, query?: ExamResultQuery, timeoutMs = 15_00
     const script = document.createElement('script');
     const timer = window.setTimeout(() => {
       cleanup();
-      reject(new Error(LOAD_ERROR));
+      reject(Object.assign(new Error(LOAD_ERROR), { timeout: true }));
     }, Math.max(1, timeoutMs));
 
     const callbacks = window as unknown as Record<string, unknown>;
@@ -310,6 +310,7 @@ export function rosterCandidateSnapshot(found: ExamLookup): ExamCandidateSnapsho
 }
 
 const LOOKUP_CONNECTION_ERROR = 'Không kết nối được để tra cứu số báo danh. Hãy thử lại.';
+const LOOKUP_TIMEOUT_ERROR = 'Tra cứu số báo danh mất quá lâu. Hãy thử lại.';
 const lookupFlights = new Map<string, Promise<ExamLookup>>();
 
 async function lookupExamCandidateOnce(
@@ -323,7 +324,10 @@ async function lookupExamCandidateOnce(
       examSessionId,
       candidateNumber,
     });
-  } catch {
+  } catch (error) {
+    if (error && typeof error === 'object' && (error as { timeout?: boolean }).timeout) {
+      throw new Error(LOOKUP_TIMEOUT_ERROR);
+    }
     throw new Error(LOOKUP_CONNECTION_ERROR);
   }
   if (payload && typeof payload === 'object' && (payload as { ok?: unknown }).ok === false) {

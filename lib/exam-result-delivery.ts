@@ -106,7 +106,8 @@ function updateEntry(id: string, patch: Partial<ExamResultDelivery>): ExamResult
 }
 
 /** Giữ nguyên bản ghi đã tạo. Gửi lại không tính điểm lần nữa và không đổi id. */
-export function queueExamResult(attempt: ExamAttempt): ExamResultDelivery {
+export function queueExamResult(attempt: ExamAttempt): ExamResultDelivery | null {
+  if (attempt.mode === 'official' && !attempt.examSessionId?.trim()) return null;
   const items = readMap();
   const existing = items[attempt.id];
   if (existing) return existing;

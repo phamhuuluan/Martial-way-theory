@@ -5,15 +5,11 @@ import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 import { ExamLoadingOverlay } from '@/components/exam/ExamLoadingOverlay';
 import {
-  latestOfficialResult,
   normalizeCandidateNumber,
   readContinuousExam,
   writeContinuousExam,
-  type OfficialResultRef,
 } from '@/lib/continuous-exam';
-import { formatExamTimestamp } from '@/lib/exam-paper';
 import {
-  fetchExamResults,
   fetchExamSessions,
   lookupExamCandidate,
   peekExamSessions,
@@ -25,8 +21,6 @@ import {
 interface OfficialExamEntryProps {
   paperRankIds: string[];
 }
-
-type PriorCheck = 'idle' | 'checking' | 'clear' | 'taken' | 'error';
 
 let keptOpenSessions: ExamSession[] | null = null;
 
@@ -49,8 +43,6 @@ export function OfficialExamEntry({ paperRankIds }: OfficialExamEntryProps) {
   const [deskName, setDeskName] = useState(() => readContinuousExam()?.examSessionName ?? '');
   const [candidateNumber, setCandidateNumber] = useState('');
   const [found, setFound] = useState<ExamLookup | null>(null);
-  const [prior, setPrior] = useState<PriorCheck>('idle');
-  const [priorResult, setPriorResult] = useState<OfficialResultRef | null>(null);
 
   const selected = sessions.find((session) => session.id === selectedId) ?? null;
 
@@ -112,8 +104,6 @@ export function OfficialExamEntry({ paperRankIds }: OfficialExamEntryProps) {
   const resetLookup = () => {
     lookupRequest.current += 1;
     setFound(null);
-    setPrior('idle');
-    setPriorResult(null);
     setLookingUp(false);
   };
 
@@ -124,27 +114,6 @@ export function OfficialExamEntry({ paperRankIds }: OfficialExamEntryProps) {
     setDeskName(examSessionName);
     writeContinuousExam({ examSessionId, examSessionName, active });
     setDeskActive(active);
-  };
-
-  const checkPrior = async (candidate: ExamLookup, requestId: number) => {
-    setPrior('checking');
-    setPriorResult(null);
-    try {
-      const rows = await fetchExamResults({
-        action: 'listResults',
-        examSessionId: candidate.examSessionId,
-        candidateNumber: candidate.candidateNumber,
-      });
-      if (requestId !== lookupRequest.current) return;
-      const taken = latestOfficialResult(rows, candidate.examSessionId, candidate.candidateNumber);
-      setPrior(taken ? 'taken' : 'clear');
-      setPriorResult(taken);
-      setError('');
-    } catch {
-      if (requestId !== lookupRequest.current) return;
-      setPrior('error');
-      setError('Không kiểm tra được bài thi đã có. Hãy thử lại.');
-    }
   };
 
   const lookup = async () => {
@@ -159,8 +128,6 @@ export function OfficialExamEntry({ paperRankIds }: OfficialExamEntryProps) {
     setLookingUp(true);
     setError('');
     setFound(null);
-    setPrior('idle');
-    setPriorResult(null);
     try {
       const candidate = await lookupExamCandidate(selectedId, number);
       if (requestId !== lookupRequest.current) return;
@@ -169,7 +136,6 @@ export function OfficialExamEntry({ paperRankIds }: OfficialExamEntryProps) {
         return;
       }
       setFound(candidate);
-      await checkPrior(candidate, requestId);
     } catch (err: unknown) {
       if (requestId !== lookupRequest.current) return;
       setError(err instanceof Error ? err.message : 'Không tra được số báo danh.');
@@ -179,7 +145,7 @@ export function OfficialExamEntry({ paperRankIds }: OfficialExamEntryProps) {
   };
 
   const start = () => {
-    if (!found || prior !== 'clear') return;
+    if (!found) return;
     rememberExamLookup(found);
     rememberDesk(true);
     const params = new URLSearchParams({
@@ -187,13 +153,6 @@ export function OfficialExamEntry({ paperRankIds }: OfficialExamEntryProps) {
       sbd: found.candidateNumber,
     });
     router.push(`/exam/official/${found.rankId}?${params.toString()}`);
-  };
-
-  const clearForNextNumber = () => {
-    resetLookup();
-    setCandidateNumber('');
-    setError('');
-    inputRef.current?.focus();
   };
 
   return (
@@ -315,40 +274,9 @@ export function OfficialExamEntry({ paperRankIds }: OfficialExamEntryProps) {
               {found.examSessionName}
             </p>
 
-            {prior === 'checking' && <p className="text-text-secondary">Đang kiểm tra bài thi đã có…</p>}
-            {prior === 'taken' && priorResult && (
-              <div className="rounded-lg bg-warning/10 p-4 text-warning-foreground">
-                <p>Số báo danh này đã có bài thi chính thức trong kỳ.</p>
-                <p className="mt-1">
-                  Điểm {priorResult.score.toFixed(1)} / 10
-                  {priorResult.outcome === 'exited' ? ' · Đã kết thúc vì rời trang' : ' · Đã nộp'}
-                  {priorResult.submittedAt ? ` · ${formatExamTimestamp(priorResult.submittedAt)}` : ''}
-                </p>
-                <p className="mt-1">Không mở bài mới và không ghi đè kết quả cũ.</p>
-              </div>
-            )}
-            {prior === 'error' && (
-              <Button
-                type="button"
-                variant="secondary"
-                className="w-full"
-                onClick={() => {
-                  void checkPrior(found, lookupRequest.current);
-                }}
-              >
-                Kiểm tra lại bài đã có
-              </Button>
-            )}
-            {prior === 'clear' && (
-              <Button variant="primary" className="w-full" onClick={start}>
-                Bắt đầu thi
-              </Button>
-            )}
-            {prior === 'taken' && (
-              <Button type="button" variant="primary" className="w-full" onClick={clearForNextNumber}>
-                Nhập số báo danh khác
-              </Button>
-            )}
+            <Button variant="primary" className="w-full" onClick={start}>
+              Bắt đầu thi
+            </Button>
           </div>
         )}
       </div>

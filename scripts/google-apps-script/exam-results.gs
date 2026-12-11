@@ -5,7 +5,7 @@
  * Sau khi sửa: Deploy > Manage deployments > Edit > New version > Deploy.
  *
  * Phần quy tắc phía dưới khớp scripts/lib/exam-sheet-rules.mjs.
- * Cache danh sách kỳ thi và võ sinh: 4 giờ, mỗi kỳ một chỉ mục.
+ * Danh sách kỳ thi và bảng đai có thể nhớ 4 giờ. Tra cứu võ sinh đọc đúng một dòng, không cache.
  * Kết quả thi không được cache.
  */
 
@@ -320,95 +320,6 @@ function normalizeSbd(value) {
   return text(value).toUpperCase();
 }
 
-function candidateShardTail(number) {
-  var value = normalizeSbd(number);
-  if (value.length >= 2) return value.slice(-2);
-  return value || '_';
-}
-
-function buildCandidateShards(rows) {
-  var shards = {};
-  var counts = {};
-  for (var i = 0; i < rows.length; i++) {
-    var row = rows[i];
-    var sessionId = text(row.examSessionId);
-    var number = normalizeSbd(row.candidateNumber);
-    if (!sessionId || !number) continue;
-    counts[sessionId] = (counts[sessionId] || 0) + 1;
-    if (!shards[sessionId]) shards[sessionId] = {};
-    var tail = candidateShardTail(number);
-    if (!shards[sessionId][tail]) shards[sessionId][tail] = { rows: {}, dups: {} };
-    var shard = shards[sessionId][tail];
-    if (shard.rows[number]) {
-      shard.dups[number] = true;
-      continue;
-    }
-    shard.rows[number] = [
-      text(row.fullName),
-      text(row.club),
-      text(row.address),
-      text(row.birthYear),
-      text(row.gender),
-      text(row.capDai),
-      text(row.rankId),
-    ];
-  }
-  return { counts: counts, shards: shards };
-}
-
-function lookupCandidateShard(built, sessionId, number) {
-  var session = built.shards[text(sessionId)] || {};
-  var key = normalizeSbd(number);
-  var shard = session[candidateShardTail(key)];
-  if (!shard || !shard.rows[key]) return null;
-  if (shard.dups[key]) return { duplicate: true };
-  var packed = shard.rows[key];
-  return {
-    duplicate: false,
-    candidateNumber: key,
-    fullName: packed[0],
-    club: packed[1],
-    address: packed[2],
-    birthYear: packed[3],
-    gender: packed[4],
-    capDai: packed[5],
-    rankId: packed[6],
-  };
-}
-
-function planSessionCache(sessionShards, maxBytes) {
-  var limit = maxBytes || CACHE_KEY_BYTES;
-  var tails = {};
-  var pieces = [];
-  var names = Object.keys(sessionShards || {});
-  for (var i = 0; i < names.length; i++) {
-    var tail = names[i];
-    var body = sessionShards[tail];
-    var raw = JSON.stringify(body);
-    if (raw.length <= limit) {
-      tails[tail] = 'shard';
-      pieces.push({ name: tail, body: body, bytes: raw.length, tooBig: false });
-      continue;
-    }
-    tails[tail] = 'one';
-    var numbers = Object.keys(body.rows || {});
-    for (var n = 0; n < numbers.length; n++) {
-      var number = numbers[n];
-      var one = { rows: {}, dups: {} };
-      one.rows[number] = body.rows[number];
-      if (body.dups && body.dups[number]) one.dups[number] = true;
-      var oneRaw = JSON.stringify(one);
-      pieces.push({
-        name: '1:' + number,
-        body: one,
-        bytes: oneRaw.length,
-        tooBig: oneRaw.length > limit,
-      });
-    }
-  }
-  return { tails: tails, pieces: pieces };
-}
-
 function filterResultRows(rows, query) {
   var sessionId = text(query && query.examSessionId);
   var candidateNumber = text(query && query.candidateNumber);
@@ -421,7 +332,7 @@ function filterResultRows(rows, query) {
     var id = text(row.id);
     if (!id || seen[id]) continue;
     if (sessionId && text(row.examSessionId) !== sessionId) continue;
-    if (candidateNumber && text(row.candidateNumber) !== candidateNumber) continue;
+    if (candidateNumber && normalizeSbd(row.candidateNumber) !== normalizeSbd(candidateNumber)) continue;
     var submittedAt = text(row.submittedAt);
     if (from && submittedAt < from) continue;
     if (to && submittedAt >= to) continue;
@@ -494,18 +405,15 @@ function candidateIdentity(row) {
  * - results: mọi bài thi thật, khóa id. Bài ôn luyện không ghi vào đây.
  *   attemptData nằm cuối và không đi theo listResults.
  * - belt_rank_map: capDai, rankId.
- * Sheet cũ (exam_results và sheet từng kỳ) không bị xóa. Menu Kỳ thi >
- * Chuyển dữ liệu cũ sang bảng chuẩn chỉ sao chép. Chạy lại thì bỏ qua dòng đã có.
- *
  * GET:
  * - getExamSessions: kỳ đang mở.
- * - lookupCandidate: một thí sinh trong đúng kỳ.
+ * - lookupCandidate: một thí sinh trong đúng kỳ, đọc một dòng theo examSessionId + candidateNumber.
  * - hasAttempt: { stored: true | false }.
  * - listResults: tóm tắt, lọc examSessionId, candidateNumber và from/to. from tính vào, to không tính. Không gửi attemptData.
  * - getAttemptData: một ô attemptData.
  * POST lưu một bài vào results. Trùng id thì không ghi thêm.
- * CacheService chỉ nhớ kỳ thi, bảng đai và danh sách thí sinh trong 60 giây.
- * Kết quả không được cache. Ghi dùng LockService.
+ * CacheService chỉ nhớ danh sách kỳ thi và bảng đai trong 4 giờ.
+ * Kết quả và danh sách võ sinh không được cache. Ghi dùng LockService.
  */
 
 var RESULTS = 'results';
@@ -602,11 +510,29 @@ function openBook() {
     ss: ss,
     found: {},
     headers: {},
-    zone: ss.getSpreadsheetTimeZone(),
+    zone: '',
+    zoneFetched: false,
     sessionList: null,
     byId: {},
     byName: {},
   };
+}
+
+function bookZone(book) {
+  if (book.zoneFetched) return book.zone || 'UTC';
+  book.zone = book.ss.getSpreadsheetTimeZone();
+  book.zoneFetched = true;
+  return book.zone || 'UTC';
+}
+
+function headerInWidth(sheet, width) {
+  var limit = Math.min(width, Math.max(sheet.getMaxColumns(), 1));
+  var names = sheet.getRange(1, 1, 1, limit).getValues()[0].map(text);
+  var last = 0;
+  for (var i = 0; i < names.length; i++) {
+    if (names[i]) last = i + 1;
+  }
+  return last ? names.slice(0, last) : [];
 }
 
 function sheetByName(book, name) {
@@ -790,19 +716,6 @@ function bumpVersion(name) {
   }
 }
 
-function candidateVersionName(sessionId) {
-  return 'candVer:' + text(sessionId);
-}
-
-function bumpCandidateSession(sessionId) {
-  var id = text(sessionId);
-  if (!id) {
-    cacheLog('invalidate-unknown', { sheet: CANDIDATES });
-    return;
-  }
-  bumpVersion(candidateVersionName(id));
-}
-
 function fillCache(label, readHit, load) {
   var started = Date.now();
   var hit = readHit();
@@ -885,15 +798,22 @@ function readSessions(book) {
 
 function readSessionSummaries(book) {
   var sheet = sheetByName(book, SESSIONS);
-  if (!sheet || sheet.getLastRow() < 2) return [];
-  var header = headerNames(book, sheet);
+  if (!sheet) return [];
+  var lastRow = sheet.getLastRow();
+  if (lastRow < 2) return [];
+  var header = headerInWidth(sheet, 8);
   var idCol = header.indexOf('id');
   var nameCol = header.indexOf('name');
   var statusCol = header.indexOf('status');
+  if (idCol < 0 || nameCol < 0) {
+    header = headerNames(book, sheet);
+    idCol = header.indexOf('id');
+    nameCol = header.indexOf('name');
+    statusCol = header.indexOf('status');
+  }
   if (idCol < 0 || nameCol < 0) return [];
-  var lastCol = Math.max(idCol, nameCol, statusCol);
-  var height = sheet.getLastRow() - 1;
-  var values = sheet.getRange(2, 1, height, lastCol + 1).getValues();
+  var width = Math.max(idCol, nameCol, statusCol) + 1;
+  var values = sheet.getRange(2, 1, lastRow - 1, width).getValues();
   var list = [];
   for (var i = 0; i < values.length; i++) {
     var id = text(values[i][idCol]);
@@ -1071,7 +991,7 @@ function legacyRoster(book, sheetName) {
       fullName: text(values[i][nameCol]),
       club: clubCol >= 0 ? text(values[i][clubCol]) : '',
       address: addressCol >= 0 ? text(values[i][addressCol]) : '',
-      birthYear: yearText(values[i][yearCol], book.zone),
+      birthYear: yearText(values[i][yearCol], bookZone(book)),
       gender: genderCol >= 0 ? text(values[i][genderCol]) : '',
       capDai: text(values[i][beltCol]),
     };
@@ -1155,7 +1075,7 @@ function sessionCandidateRows(book, sessionId) {
       fullName: cols.fullName >= 0 ? text(values[i][cols.fullName]) : '',
       club: cols.club >= 0 ? text(values[i][cols.club]) : '',
       address: cols.address >= 0 ? text(values[i][cols.address]) : '',
-      birthYear: yearText(birth, book.zone),
+      birthYear: yearText(birth, bookZone(book)),
       gender: cols.gender >= 0 ? text(values[i][cols.gender]) : '',
       capDai: cols.capDai >= 0 ? text(values[i][cols.capDai]) : '',
       rankId: cols.rankId >= 0 ? text(values[i][cols.rankId]) : '',
@@ -1164,149 +1084,179 @@ function sessionCandidateRows(book, sessionId) {
   return rows;
 }
 
-function candidatePrefix(sessionId, version) {
-  return 'cand4:' + version + ':' + text(sessionId) + ':';
-}
-
-function resolveCachedCandidate(prefix, flag, sessionId, number) {
-  var norm = normalizeSbd(number);
-  var tail = candidateShardTail(norm);
-  var mode = flag.tails && flag.tails[tail];
-  if (!mode) return { count: flag.count || 0, found: null, evicted: false };
-  var shard = scriptCacheGet(prefix + (mode === 'one' ? '1:' + norm : tail));
-  if (!shard) return { count: flag.count || 0, found: null, evicted: true };
-  var built = { shards: {} };
-  built.shards[text(sessionId)] = {};
-  built.shards[text(sessionId)][tail] = shard;
+function candidateFromValues(header, values, book) {
+  var col = indexMap(header);
+  var birth = pick(values, col, 'birthYear');
   return {
-    count: flag.count || 0,
-    found: lookupCandidateShard(built, sessionId, norm),
-    evicted: false,
+    examSessionId: text(pick(values, col, 'examSessionId')),
+    candidateNumber: normalizeSbd(pick(values, col, 'candidateNumber')),
+    fullName: text(pick(values, col, 'fullName')),
+    club: text(pick(values, col, 'club')),
+    address: text(pick(values, col, 'address')),
+    birthYear: isDate(birth) ? yearText(birth, bookZone(book)) : text(birth),
+    gender: text(pick(values, col, 'gender')),
+    capDai: text(pick(values, col, 'capDai')),
+    rankId: text(pick(values, col, 'rankId')),
   };
 }
 
-function writeCandidateCache(sessionId) {
-  var versionName = candidateVersionName(sessionId);
-  var version = cacheVersion(versionName);
+/**
+ * Tìm đúng dòng của một kỳ. Không dựng index và không ghi cache.
+ * reads: số lần chạm Spreadsheet sau khi đã mở file.
+ */
+function findSessionCandidate(book, sessionId, number) {
   var started = Date.now();
-  var rows = sessionCandidateRows(openBook(), sessionId);
-  cacheLog('sheet', {
-    label: 'candidates:' + sessionId,
-    ms: Date.now() - started,
-    reads: 2,
-    rows: rows.length,
-  });
-  var built = buildCandidateShards(rows);
-  if (cacheVersion(versionName) !== version) {
-    cacheLog('stale-fill', { label: 'candidates:' + sessionId });
-    return { built: built, flag: null };
+  var sheet = sheetByName(book, CANDIDATES);
+  if (!sheet) {
+    return { empty: true, rows: [], reads: 1, scannedRows: 0, cols: 0, matches: 0, ms: Date.now() - started };
   }
-  var plan = planSessionCache(built.shards[sessionId] || {}, CACHE_KEY_BYTES);
-  var prefix = candidatePrefix(sessionId, version);
-  var stored = true;
-  var bytes = 0;
-  for (var i = 0; i < plan.pieces.length; i++) {
-    var piece = plan.pieces[i];
-    bytes += piece.bytes;
-    if (piece.tooBig || !scriptCachePut(prefix + piece.name, piece.body)) stored = false;
+  var lastRow = sheet.getLastRow();
+  if (lastRow < 2) {
+    return { empty: true, rows: [], reads: 2, scannedRows: 0, cols: 0, matches: 0, ms: Date.now() - started };
   }
-  var flag = { ok: true, count: built.counts[sessionId] || 0, tails: plan.tails };
-  if (stored && !scriptCachePut(prefix + 'ok', flag)) stored = false;
-  if (!stored) {
-    cacheLog('put-fail', { label: 'candidates:' + sessionId, bytes: bytes, keys: plan.pieces.length });
-    return { built: built, flag: null };
+  var header = headerInWidth(sheet, 12);
+  var numberCol = header.indexOf('candidateNumber');
+  var sessionCol = header.indexOf('examSessionId');
+  var reads = 3;
+  if (numberCol < 0 || sessionCol < 0) {
+    header = headerNames(book, sheet);
+    numberCol = header.indexOf('candidateNumber');
+    sessionCol = header.indexOf('examSessionId');
+    reads += 1;
   }
-  cacheLog('put', { label: 'candidates:' + sessionId, bytes: bytes, keys: plan.pieces.length + 1 });
-  return { built: built, flag: flag };
-}
-
-function readCandidateCache(sessionId, number) {
-  var prefix = candidatePrefix(sessionId, cacheVersion(candidateVersionName(sessionId)));
-  var flag = scriptCacheGet(prefix + 'ok');
-  if (!flag || !flag.ok) return null;
-  var resolved = resolveCachedCandidate(prefix, flag, sessionId, number);
-  if (resolved.evicted) return null;
-  return { fromCache: true, resolved: resolved };
-}
-
-function resolveLiveCandidate(sessionId, number) {
-  var loaded = fillCache(
-    'candidates:' + sessionId,
-    function () {
-      return readCandidateCache(sessionId, number);
-    },
-    function () {
-      return writeCandidateCache(sessionId);
-    }
-  );
-  if (loaded && loaded.fromCache) return loaded.resolved;
-  if (loaded && loaded.built) {
+  if (numberCol < 0 || sessionCol < 0) {
     return {
-      count: loaded.built.counts[sessionId] || 0,
-      found: lookupCandidateShard(loaded.built, sessionId, number),
+      empty: false,
+      error: 'Danh sách thí sinh thiếu cột số báo danh hoặc kỳ thi.',
+      reads: reads,
+      scannedRows: lastRow - 1,
+      cols: 0,
+      matches: 0,
+      ms: Date.now() - started,
     };
   }
-  return { count: 0, found: null };
+  var wanted = normalizeSbd(number);
+  var matches = sheet
+    .getRange(2, numberCol + 1, lastRow - 1, 1)
+    .createTextFinder(wanted)
+    .matchEntireCell(true)
+    .matchCase(false)
+    .findAll();
+  reads += 1;
+  var width = Math.max(numberCol, sessionCol);
+  var fields = ['fullName', 'club', 'address', 'birthYear', 'gender', 'capDai', 'rankId'];
+  for (var f = 0; f < fields.length; f++) {
+    var at = header.indexOf(fields[f]);
+    if (at > width) width = at;
+  }
+  width += 1;
+  var rows = [];
+  for (var i = 0; i < matches.length; i++) {
+    var values = sheet.getRange(matches[i].getRow(), 1, 1, width).getValues()[0];
+    reads += 1;
+    if (text(values[sessionCol]) !== sessionId) continue;
+    if (normalizeSbd(values[numberCol]) !== wanted) continue;
+    rows.push(candidateFromValues(header, values, book));
+    if (rows.length > 1) break;
+  }
+  return {
+    empty: false,
+    rows: rows,
+    reads: reads,
+    scannedRows: lastRow - 1,
+    cols: width,
+    matches: matches.length,
+    ms: Date.now() - started,
+  };
 }
 
 function lookupCandidate(sessionId, candidateNumber) {
+  var started = Date.now();
   if (!sessionId) return { ok: false, error: 'Thiếu kỳ thi.' };
   var number = normalizeSbd(candidateNumber);
   if (!number) return { ok: false, error: 'Thiếu số báo danh.' };
-  var sessions = sessionCatalog();
-  var session = findSession(sessions, sessionId);
+  var book = openBook();
+  var sessionStarted = Date.now();
+  var session = findSession(readSessionSummaries(book), sessionId);
+  var sessionMs = Date.now() - sessionStarted;
   if (!session) return { ok: false, error: 'Không tìm thấy kỳ thi.' };
   if (!session.status) return { ok: false, error: 'Kỳ thi chưa mở.' };
-  var resolved = resolveLiveCandidate(sessionId, number);
-  if (resolved.count > 0) {
-    if (resolved.found && resolved.found.duplicate) {
-      return { ok: false, error: 'Số báo danh bị trùng trong kỳ thi này.' };
+  var found = findSessionCandidate(book, sessionId, number);
+  var beltMs = 0;
+  var usedBelt = false;
+  var payload;
+  if (found.error) payload = { ok: false, error: found.error };
+  else if (found.rows.length > 1) payload = { ok: false, error: 'Số báo danh bị trùng trong kỳ thi này.' };
+  else if (found.rows.length === 1) {
+    var belts = { map: {}, bad: {} };
+    if (!found.rows[0].rankId) {
+      usedBelt = true;
+      var beltStarted = Date.now();
+      belts = beltCatalog();
+      beltMs = Date.now() - beltStarted;
     }
-    if (!resolved.found) return { ok: false, error: 'Không tìm thấy số báo danh trong kỳ thi này.' };
-    return candidateResponse(session, resolved.found, beltCatalog());
-  }
-  var book = openBook();
-  session.rosterSheet = sessionRosterName(book, sessionId);
-  return lookupLegacy(book, session, number);
+    payload = candidateResponse(session, found.rows[0], belts);
+  } else if (found.empty) {
+    session.rosterSheet = sessionRosterName(book, sessionId);
+    payload = session.rosterSheet
+      ? lookupLegacy(book, session, number)
+      : { ok: false, error: 'Không tìm thấy số báo danh trong kỳ thi này.' };
+  } else payload = { ok: false, error: 'Không tìm thấy số báo danh trong kỳ thi này.' };
+  cacheLog('lookup', {
+    ms: Date.now() - started,
+    sessionMs: sessionMs,
+    findMs: found.ms || 0,
+    beltMs: beltMs,
+    belt: usedBelt,
+    reads: found.reads || 0,
+    scannedRows: found.scannedRows || 0,
+    cols: found.cols || 0,
+    matches: found.matches || 0,
+    found: !!(payload && payload.ok),
+  });
+  return payload;
 }
 
 function resultSheet(book) {
   return ensureTable(book, RESULTS, RESULT_HEADERS);
 }
 
+function resultObjectFromValues(header, values, zone) {
+  var col = indexMap(header);
+  var dateOfBirth = pick(values, col, 'dateOfBirth');
+  return {
+    id: text(pick(values, col, 'id')),
+    examSessionId: text(pick(values, col, 'examSessionId')),
+    examSessionName: text(pick(values, col, 'examSessionName')),
+    mode: text(pick(values, col, 'mode')),
+    candidateNumber: text(pick(values, col, 'candidateNumber')),
+    fullName: text(pick(values, col, 'fullName')),
+    rankId: text(pick(values, col, 'rankId')),
+    paperName: text(pick(values, col, 'paperName')),
+    score: Number(pick(values, col, 'score')),
+    correctCount: Number(pick(values, col, 'correctCount')),
+    totalQuestions: Number(pick(values, col, 'totalQuestions')),
+    startedAt: instant(pick(values, col, 'startedAt')),
+    submittedAt: instant(pick(values, col, 'submittedAt')),
+    durationMs: Number(pick(values, col, 'durationMs')),
+    club: text(pick(values, col, 'club')),
+    dojo: text(pick(values, col, 'dojo')),
+    dateOfBirth: isDate(dateOfBirth)
+      ? Utilities.formatDate(dateOfBirth, zone, 'yyyy-MM-dd')
+      : text(dateOfBirth),
+    coach: text(pick(values, col, 'coach')),
+    outcome: text(pick(values, col, 'outcome')),
+    exitedAt: instant(pick(values, col, 'exitedAt')),
+  };
+}
+
 function resultObjects(book) {
   var sheet = sheetByName(book, RESULTS);
   if (!sheet) return [];
   var table = readTable(sheet, 'attemptData');
-  var col = indexMap(table.header);
   var out = [];
   for (var i = 0; i < table.rows.length; i++) {
-    var row = table.rows[i];
-    var dateOfBirth = pick(row, col, 'dateOfBirth');
-    out.push({
-      id: text(pick(row, col, 'id')),
-      examSessionId: text(pick(row, col, 'examSessionId')),
-      examSessionName: text(pick(row, col, 'examSessionName')),
-      mode: text(pick(row, col, 'mode')),
-      candidateNumber: text(pick(row, col, 'candidateNumber')),
-      fullName: text(pick(row, col, 'fullName')),
-      rankId: text(pick(row, col, 'rankId')),
-      paperName: text(pick(row, col, 'paperName')),
-      score: Number(pick(row, col, 'score')),
-      correctCount: Number(pick(row, col, 'correctCount')),
-      totalQuestions: Number(pick(row, col, 'totalQuestions')),
-      startedAt: instant(pick(row, col, 'startedAt')),
-      submittedAt: instant(pick(row, col, 'submittedAt')),
-      durationMs: Number(pick(row, col, 'durationMs')),
-      club: text(pick(row, col, 'club')),
-      dojo: text(pick(row, col, 'dojo')),
-      dateOfBirth: isDate(dateOfBirth)
-        ? Utilities.formatDate(dateOfBirth, book.zone, 'yyyy-MM-dd')
-        : text(dateOfBirth),
-      coach: text(pick(row, col, 'coach')),
-      outcome: text(pick(row, col, 'outcome')),
-      exitedAt: instant(pick(row, col, 'exitedAt')),
-    });
+    out.push(resultObjectFromValues(table.header, table.rows[i], bookZone(book)));
   }
   return out;
 }
@@ -1438,6 +1388,7 @@ function doPost(e) {
     var record = normalizeResultRecord(body);
     if (!record) return respond({ ok: false, error: 'Dữ liệu không hợp lệ.' });
     if (record.mode === 'practice') return respond({ ok: true, skipped: true });
+    if (!text(record.examSessionId)) return respond({ ok: false, error: 'Thiếu mã kỳ thi.' });
     var lock = LockService.getScriptLock();
     var held = false;
     try {
@@ -1536,7 +1487,7 @@ function writeReport(name, rows) {
 }
 
 function importPlan(book, sheet, sessionId, decisionNumber, allowGenerate) {
-  var matrix = stagingMatrix(sheet, book.zone);
+  var matrix = stagingMatrix(sheet, bookZone(book));
   return planCandidateImport({
     header: matrix.header,
     rows: matrix.rows,
@@ -1549,7 +1500,6 @@ function importPlan(book, sheet, sessionId, decisionNumber, allowGenerate) {
 }
 
 function nhapDanhSachThiSinh() {
-  ensureRowDeleteTrigger();
   var ui = SpreadsheetApp.getUi();
   var source = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
   if (isSystemSheet(source.getName())) {
@@ -1606,7 +1556,6 @@ function nhapDanhSachThiSinh() {
       return;
     }
     applyCandidateRecords(book, planned.records);
-    if (planned.records.length) bumpCandidateSession(sessionId);
   } catch (error) {
     ui.alert('Không nhập được danh sách: ' + error);
     return;
@@ -1645,7 +1594,6 @@ function nhapDanhSachThiSinh() {
 
 
 function createExamSession() {
-  ensureRowDeleteTrigger();
   var ui = SpreadsheetApp.getUi();
   var response = ui.prompt('Tạo kỳ thi', 'Nhập tên kỳ thi:', ui.ButtonSet.OK_CANCEL);
   if (response.getSelectedButton() !== ui.Button.OK) return;
@@ -1758,49 +1706,6 @@ function assignNewSessionIds(e) {
   }
 }
 
-function bumpEditedCandidates(e) {
-  var sheet = e.range.getSheet();
-  var width = Math.max(sheet.getLastColumn(), 1);
-  var header = sheet.getRange(1, 1, 1, width).getValues()[0];
-  var col = -1;
-  for (var i = 0; i < header.length; i++) {
-    if (text(header[i]) === 'examSessionId') {
-      col = i;
-      break;
-    }
-  }
-  if (col < 0) {
-    cacheLog('invalidate-unknown', { sheet: CANDIDATES });
-    return;
-  }
-  var start = e.range.getRow();
-  var last = start + e.range.getNumRows() - 1;
-  var first = Math.max(start, 2);
-  if (last < 2) return;
-  var values = sheet.getRange(first, col + 1, last - first + 1, 1).getValues();
-  var ids = {};
-  for (var r = 0; r < values.length; r++) {
-    var id = text(values[r][0]);
-    if (id) ids[id] = true;
-  }
-  if (
-    e.oldValue &&
-    e.range.getNumRows() === 1 &&
-    e.range.getNumColumns() === 1 &&
-    e.range.getColumn() === col + 1
-  ) {
-    var previous = text(e.oldValue);
-    if (previous) ids[previous] = true;
-  }
-  var found = false;
-  for (var key in ids) {
-    if (!Object.prototype.hasOwnProperty.call(ids, key)) continue;
-    bumpCandidateSession(key);
-    found = true;
-  }
-  if (!found) cacheLog('invalidate-unknown', { sheet: CANDIDATES });
-}
-
 function onEdit(e) {
   if (!e || !e.range) return;
   var name = e.range.getSheet().getName();
@@ -1809,54 +1714,14 @@ function onEdit(e) {
     assignNewSessionIds(e);
     return;
   }
-  if (name === CANDIDATES) bumpEditedCandidates(e);
-  else if (name === BELT_MAP) bumpVersion('beltsVersion');
+  if (name === BELT_MAP) bumpVersion('beltsVersion');
 }
 
-function ensureRowDeleteTrigger() {
-  try {
-    var triggers = ScriptApp.getProjectTriggers();
-    for (var i = 0; i < triggers.length; i++) {
-      if (triggers[i].getHandlerFunction() === 'onExamSheetChange') return;
-    }
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    if (!ss) return;
-    ScriptApp.newTrigger('onExamSheetChange').forSpreadsheet(ss).onChange().create();
-    cacheLog('trigger', { name: 'onExamSheetChange' });
-  } catch (error) {
-    cacheLog('trigger-fail', { name: 'onExamSheetChange' });
-  }
-}
-
-function onExamSheetChange(e) {
-  if (!e || (e.changeType !== 'REMOVE_ROW' && e.changeType !== 'REMOVE_GRID')) return;
-  try {
-    var book = openBook();
-    var sheet = sheetByName(book, CANDIDATES);
-    if (!sheet || sheet.getLastRow() < 2) {
-      cacheLog('invalidate-unknown', { sheet: CANDIDATES, change: e.changeType });
-      return;
-    }
-    var header = headerNames(book, sheet);
-    var col = header.indexOf('examSessionId');
-    if (col < 0) return;
-    var values = sheet.getRange(2, col + 1, sheet.getLastRow() - 1, 1).getValues();
-    var ids = {};
-    for (var i = 0; i < values.length; i++) {
-      var id = text(values[i][0]);
-      if (id) ids[id] = true;
-    }
-    for (var key in ids) {
-      if (Object.prototype.hasOwnProperty.call(ids, key)) bumpCandidateSession(key);
-    }
-    cacheLog('invalidate-row-delete', { sessions: Object.keys(ids).length });
-  } catch (error) {
-    cacheLog('invalidate-fail', { sheet: CANDIDATES });
-  }
+function onExamSheetChange() {
+  // Trigger cũ chỉ dùng để xóa cache võ sinh. Tra cứu không còn cache nên không đọc Sheet.
 }
 
 function onOpen() {
-  ensureRowDeleteTrigger();
   try {
     SpreadsheetApp.getUi()
       .createMenu('Kỳ thi')

@@ -35,6 +35,8 @@ function attempt(id: string, score = 8): ExamAttempt {
     score,
     questions: [],
     outcome: 'submitted',
+    examSessionId: 'KT006',
+    examSessionName: 'Kỳ thi sơ đẳng, trung đẳng - VĐ Thắng Quang',
   };
 }
 
@@ -64,6 +66,11 @@ afterEach(() => {
 });
 
 describe('exam result delivery', () => {
+  it('does not queue an official result that has no exam session', () => {
+    expect(queueExamResult({ ...attempt('no-session'), examSessionId: '' })).toBeNull();
+    expect(readExamResultDelivery('no-session')).toBeNull();
+  });
+
   it('keeps the first scored record and sends that same payload', async () => {
     queueExamResult(attempt('score-lock', 8));
     queueExamResult(attempt('score-lock', 1));
